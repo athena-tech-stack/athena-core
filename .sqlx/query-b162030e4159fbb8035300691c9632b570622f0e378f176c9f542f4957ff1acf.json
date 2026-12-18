@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inspector_bundle_references SET is_current = false, retained_until = now() + interval '15 minutes' WHERE binding_id = $1 AND is_current",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b162030e4159fbb8035300691c9632b570622f0e378f176c9f542f4957ff1acf"
+}

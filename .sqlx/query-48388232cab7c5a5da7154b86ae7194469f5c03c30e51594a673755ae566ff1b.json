@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.lifecycle_generation AS \"lifecycle_generation!\" FROM session_transcripts transcript JOIN athena_sessions session ON session.id = transcript.session_id WHERE transcript.id = $1 AND transcript.ended_at IS NULL AND session.archived_at IS NULL AND session.archive_operation_id IS NULL AND transcript.lifecycle_generation = session.lifecycle_generation FOR SHARE OF session",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lifecycle_generation!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "48388232cab7c5a5da7154b86ae7194469f5c03c30e51594a673755ae566ff1b"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (\n           EXISTS(SELECT 1 FROM authoring_contexts WHERE workspace_id = $1 AND branch_name = $2 AND retired_at IS NOT NULL)\n           AND NOT EXISTS(SELECT 1 FROM authoring_contexts WHERE workspace_id = $1 AND branch_name = $2 AND retired_at IS NULL)\n         ) AS \"retired_only!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "retired_only!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "68d81ddfbfa9fab3d89380f5f748e23a1f8214d995bc2a27b6469e91f0013a7a"
+}

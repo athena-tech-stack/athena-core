@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET input_artifact_ids = '[]'::jsonb WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "296a8bc88c4f1c4a48885b2a6343c9c6909382aecddf92ac45b98d3b48283642"
+}

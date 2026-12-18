@@ -1,0 +1,593 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "LabOutput": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "lab": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "creator_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "team_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "default_branch": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "daemon_status": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "updated_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "capabilities": {
+                  "type": "object",
+                  "properties": {
+                    "can_manage_sessions": {
+                      "type": "boolean"
+                    },
+                    "can_manage_notes": {
+                      "type": "boolean"
+                    },
+                    "can_update_lab": {
+                      "type": "boolean"
+                    },
+                    "can_delete_lab": {
+                      "type": "boolean"
+                    },
+                    "can_view_access": {
+                      "type": "boolean"
+                    },
+                    "can_view_roles": {
+                      "type": "boolean"
+                    },
+                    "can_view_api_credentials": {
+                      "type": "boolean"
+                    },
+                    "can_manage_access": {
+                      "type": "boolean"
+                    },
+                    "can_manage_roles": {
+                      "type": "boolean"
+                    },
+                    "can_manage_api_credentials": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "can_manage_sessions",
+                    "can_manage_notes",
+                    "can_update_lab",
+                    "can_delete_lab",
+                    "can_view_access",
+                    "can_view_roles",
+                    "can_view_api_credentials",
+                    "can_manage_access",
+                    "can_manage_roles",
+                    "can_manage_api_credentials"
+                  ],
+                  "additionalProperties": false
+                },
+                "initial_session_id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "required": [
+                "id",
+                "creator_id",
+                "team_id",
+                "name",
+                "slug",
+                "default_branch",
+                "created_at",
+                "daemon_status",
+                "description",
+                "updated_at",
+                "capabilities"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "lab"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "labs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "creator_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "team_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "default_branch": {
+                    "type": "string"
+                  },
+                  "created_at": {
+                    "type": "string"
+                  },
+                  "daemon_status": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "updated_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "capabilities": {
+                    "type": "object",
+                    "properties": {
+                      "can_manage_sessions": {
+                        "type": "boolean"
+                      },
+                      "can_manage_notes": {
+                        "type": "boolean"
+                      },
+                      "can_update_lab": {
+                        "type": "boolean"
+                      },
+                      "can_delete_lab": {
+                        "type": "boolean"
+                      },
+                      "can_view_access": {
+                        "type": "boolean"
+                      },
+                      "can_view_roles": {
+                        "type": "boolean"
+                      },
+                      "can_view_api_credentials": {
+                        "type": "boolean"
+                      },
+                      "can_manage_access": {
+                        "type": "boolean"
+                      },
+                      "can_manage_roles": {
+                        "type": "boolean"
+                      },
+                      "can_manage_api_credentials": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "can_manage_sessions",
+                      "can_manage_notes",
+                      "can_update_lab",
+                      "can_delete_lab",
+                      "can_view_access",
+                      "can_view_roles",
+                      "can_view_api_credentials",
+                      "can_manage_access",
+                      "can_manage_roles",
+                      "can_manage_api_credentials"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "initial_session_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "id",
+                  "creator_id",
+                  "team_id",
+                  "name",
+                  "slug",
+                  "default_branch",
+                  "created_at",
+                  "daemon_status",
+                  "description",
+                  "updated_at",
+                  "capabilities"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "labs",
+            "total"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "lab_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "deleted": {
+              "const": true
+            }
+          },
+          "required": [
+            "lab_id",
+            "deleted"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "LabPeoplePage": {
+      "type": "object",
+      "properties": {
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "user_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "display_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "user_id",
+              "display_name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "next_offset": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "people",
+        "next_offset"
+      ],
+      "additionalProperties": false
+    },
+    "CustomLabRole": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lab_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "usage_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mcp_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "lab_id",
+        "name",
+        "description",
+        "actions",
+        "usage_count",
+        "mcp_tools",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false
+    },
+    "BuiltInLabRole": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "admin",
+            "editor",
+            "viewer"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mcp_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "role",
+        "name",
+        "description",
+        "actions",
+        "mcp_tools"
+      ],
+      "additionalProperties": false
+    },
+    "LabActionCatalogItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "is_read_only": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "group",
+        "label",
+        "is_read_only"
+      ],
+      "additionalProperties": false
+    },
+    "LabRoleOutput": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "built_in_roles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BuiltInLabRole"
+              }
+            },
+            "custom_roles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CustomLabRole"
+              }
+            },
+            "action_catalog": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LabActionCatalogItem"
+              }
+            }
+          },
+          "required": [
+            "built_in_roles",
+            "custom_roles",
+            "action_catalog"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "role": {
+              "$ref": "#/$defs/CustomLabRole"
+            }
+          },
+          "required": [
+            "role"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "role_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "deleted": {
+              "const": true
+            }
+          },
+          "required": [
+            "role_id",
+            "deleted"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "LabRoleRef": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "built_in"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "editor",
+                "viewer"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "role"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "custom"
+            },
+            "role_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "kind",
+            "role_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "AssignableLabRolesOutput": {
+      "type": "object",
+      "properties": {
+        "caller_role_name": {
+          "type": "string"
+        },
+        "caller_role": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/LabRoleRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "$ref": "#/$defs/LabRoleRef"
+              },
+              "name": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "action_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "assignable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "role",
+              "name",
+              "actions",
+              "action_count",
+              "assignable"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "caller_role_name",
+        "caller_role",
+        "roles"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

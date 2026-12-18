@@ -1,0 +1,113 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH candidates AS (\n            SELECT id, node_id, parent_node_id, parent_attempt_id, attempt_number,\n                   status, resolution, started_at, completed_at, system_retry_count, block_retry_count, placement_failures,\n                   error_message IS NOT NULL AS has_error,\n                   row_number() OVER (PARTITION BY btrim(node_id) ORDER BY attempt_number DESC, id DESC) AS retry_rank\n            FROM execution_attempts\n            WHERE run_id = $1\n              AND CASE WHEN $2::boolean THEN\n                parent_attempt_id IS NOT DISTINCT FROM $3::uuid\n                AND parent_node_id IS NOT DISTINCT FROM $4::text\n                AND ($5::text IS NULL OR node_id = $5)\n                AND btrim(node_id) <> ''\n              ELSE node_id = $5 AND ($3::uuid IS NULL OR parent_attempt_id = $3) END\n        ), selected AS MATERIALIZED (\n            SELECT * FROM candidates\n            WHERE (NOT $2 OR retry_rank = 1) AND ($6::text IS NULL OR status = $6)\n        ), page AS (\n            SELECT * FROM selected ORDER BY node_id COLLATE \"C\", attempt_number, id LIMIT $7 OFFSET $8\n        )\n        SELECT totals.total AS \"total!\", page.id AS \"id?\", page.node_id AS \"node_id?\",\n               page.parent_node_id, page.parent_attempt_id,\n               page.attempt_number AS \"attempt_number?\", page.status AS \"status?\",\n               page.resolution AS \"resolution?\", page.started_at, page.completed_at,\n               page.has_error AS \"has_error?\",\n               page.system_retry_count AS \"system_retry_count?\", page.block_retry_count AS \"block_retry_count?\", page.placement_failures AS \"placement_failures?\",\n               (SELECT count(DISTINCT btrim(child.node_id)) FROM execution_attempts child\n                WHERE child.run_id = $1 AND child.parent_attempt_id = page.id\n                  AND child.parent_node_id = page.node_id AND btrim(child.node_id) <> '') AS \"child_count!\"\n        FROM (SELECT count(*) AS total FROM selected) totals\n        LEFT JOIN page ON true\n        ORDER BY page.node_id COLLATE \"C\", page.attempt_number, page.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "node_id?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "parent_node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "parent_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "attempt_number?",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "status?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "resolution?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "started_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "completed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "has_error?",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 11,
+        "name": "system_retry_count?",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 12,
+        "name": "block_retry_count?",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 13,
+        "name": "placement_failures?",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 14,
+        "name": "child_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bool",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      null,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "04e9faed01dfd4b508ecef40b33ab1df91171ad64a88546a50aaa4b26c1ae789"
+}

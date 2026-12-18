@@ -1,0 +1,68 @@
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+
+FROM ghcr.io/astral-sh/uv:0.11.21@sha256:ff07b86af50d4d9391d9daf4ff89ce427bc544f9aae87057e69a1cc0aa369946 AS uv
+
+FROM python:3.11-slim-bookworm@sha256:d29f48a31a8b408ed19272ca1e7b10ebae13b240a27e862d3d4217c528e2e0c3 AS python-builder
+
+COPY --from=uv /uv /usr/local/bin/uv
+
+WORKDIR /src
+COPY release-sdk/ /src/sdk/
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    UV_COMPILE_BYTECODE=0 \
+    UV_LINK_MODE=copy
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv venv --python /usr/local/bin/python /opt/athena/venv && \
+    uv pip sync --python /opt/athena/venv/bin/python --require-hashes /src/sdk/requirements.txt && \
+    uv pip install --python /opt/athena/venv/bin/python --no-deps --no-index /src/sdk/*.whl && \
+    uv pip check --python /opt/athena/venv/bin/python
+
+FROM registry.k8s.io/kubectl:v1.34.1@sha256:59bafa07ff3a6d4b417e7633ddb9d79a9606ca98bf64bac080b3e65748669250 AS kubectl
+
+FROM python:3.11-slim-bookworm@sha256:d29f48a31a8b408ed19272ca1e7b10ebae13b240a27e862d3d4217c528e2e0c3 AS runtime
+
+ARG ATHENA_SOURCE_REVISION=unknown
+ARG ATHENA_SOURCE_REPOSITORY=https://github.com/athena-tech-stack/athena-monolith
+ARG TARGETARCH
+
+LABEL org.opencontainers.image.title="Athena compute" \
+    org.opencontainers.image.licenses="Apache-2.0" \
+    org.opencontainers.image.description="Athena Rust endpoint and disposable Python user-code runtime" \
+    org.opencontainers.image.revision="${ATHENA_SOURCE_REVISION}" \
+    org.opencontainers.image.source="${ATHENA_SOURCE_REPOSITORY}"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    openssh-client \
+    tini \
+    && rm -rf /var/lib/apt/lists/* /var/log/apt/* \
+    && rm -f /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+
+COPY --from=uv /uv /usr/local/bin/uv
+COPY --from=python-builder /opt/athena/venv /opt/athena/venv
+COPY --chmod=0755 release-binary/${TARGETARCH}/athena /usr/local/bin/athena
+COPY --from=kubectl /bin/kubectl /usr/local/bin/kubectl.real
+COPY docker/kubectl-incluster.sh /usr/local/bin/kubectl
+COPY packages/athena-sdk/python/LICENSE packages/athena-sdk/python/NOTICE /usr/share/licenses/athena/
+
+RUN groupadd --gid 10001 athena && \
+    useradd --uid 10001 --gid 10001 --create-home --shell /bin/bash athena && \
+    install -d -o athena -g athena /athena/workspace && \
+    install -d -o root -g root -m 0555 /etc/athena-git && \
+    chmod 0755 /usr/local/bin/athena /usr/local/bin/kubectl /usr/local/bin/kubectl.real && \
+    /usr/local/bin/athena --version && \
+    /usr/local/bin/kubectl version --client=true
+
+ENV HOME=/home/athena \
+    PATH=/opt/athena/venv/bin:/usr/local/bin:/usr/bin:/bin \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+USER 10001:10001
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["athena", "--version"]

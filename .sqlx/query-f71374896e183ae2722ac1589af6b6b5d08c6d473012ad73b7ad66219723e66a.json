@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM lab_roles WHERE id = $1 AND lab_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f71374896e183ae2722ac1589af6b6b5d08c6d473012ad73b7ad66219723e66a"
+}

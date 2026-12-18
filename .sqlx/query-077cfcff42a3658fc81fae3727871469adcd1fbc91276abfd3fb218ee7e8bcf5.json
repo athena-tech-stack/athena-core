@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_transcripts (id, session_id, user_id, ordinal, starter_preview, status, pending_directive_count, model_route_id, ended_at) SELECT $1, $2, user_id, 2, 'Historical transcript', 'idle', 0, $3, now() FROM session_transcripts WHERE id = $4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "077cfcff42a3658fc81fae3727871469adcd1fbc91276abfd3fb218ee7e8bcf5"
+}

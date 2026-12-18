@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT transcript.user_id, session.lab_id, CASE WHEN directive.source_gate_firing_id IS NOT NULL OR directive.kind = 'system_event' THEN 'gate_wake' ELSE 'interactive' END AS turn_source FROM session_turns turn JOIN session_transcripts transcript ON transcript.id = turn.transcript_id JOIN athena_sessions session ON session.id = turn.session_id LEFT JOIN session_directives directive ON directive.id = turn.source_directive_id WHERE turn.id = $1 AND transcript.session_id = session.id) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3013cdb064867ce077968b4438a65ab6cc5c5f275076dd15858003ceabb6a53c"
+}

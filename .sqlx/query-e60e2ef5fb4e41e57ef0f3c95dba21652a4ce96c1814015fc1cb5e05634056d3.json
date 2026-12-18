@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT consecutive_errors, EXTRACT(EPOCH FROM next_tick_at - statement_timestamp())::double precision AS delay FROM run_schedules WHERE run_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "consecutive_errors",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "delay",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "e60e2ef5fb4e41e57ef0f3c95dba21652a4ce96c1814015fc1cb5e05634056d3"
+}

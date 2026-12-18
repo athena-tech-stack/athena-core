@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM session_directives WHERE transcript_id = $1 AND status = 'processing' ORDER BY started_at ASC NULLS LAST, created_at ASC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "83b2743b57266f748f978b88d18f9da503cff1df1acf9deee4f8491c7da45a7f"
+}

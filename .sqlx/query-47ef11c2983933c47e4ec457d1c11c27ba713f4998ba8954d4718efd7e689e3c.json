@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT authoring_context_id, selection_version, authoring_compute_pool_id, authoring_pool_version, target_compute_endpoint_id, connection_generation, target_repository_mount_path, target_repository_remote_name, branch_name, head_sha FROM session_attachment_initialization_intents WHERE id = $1 AND command_id = $2 AND claim_token = $3 AND session_id = $4 AND attachment_id = $5 AND user_id = $6 AND workspace_id = $7 AND status = 'dispatching' AND lease_expires_at > now() FOR UPDATE) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "47ef11c2983933c47e4ec457d1c11c27ba713f4998ba8954d4718efd7e689e3c"
+}

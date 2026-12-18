@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT artifact_id FROM runtime_call_input_lineage WHERE runtime_call_id = $1 AND input_path = 'artifact'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "artifact_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "2bfbc32aa55fa8efd6d0d180cb85d3418b9d9a4ef67399f221727f0c2b7c6cbe"
+}

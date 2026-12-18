@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT session.id FROM athena_sessions session WHERE session.id = $1 OR EXISTS ( SELECT 1 FROM session_attachments attachment WHERE attachment.session_id = session.id AND attachment.selected_authoring_context_id = $2 AND attachment.preferred_compute_endpoint_id = ( SELECT compute_endpoint_id FROM context_materialization_bindings WHERE id = $3) ) ORDER BY session.id FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a75bc9f8ce62162255535491168d3b5404b5a0795112af450a1daaa73096d985"
+}

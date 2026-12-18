@@ -1,0 +1,161 @@
+syntax = "proto3";
+
+package athena.run.v1;
+
+import "athena/common/v1/errors.proto";
+import "athena/execution/v1/output.proto";
+import "google/protobuf/timestamp.proto";
+
+// RunStatus is the authoritative lifecycle state of one workflow Run.
+enum RunStatus {
+  RUN_STATUS_UNSPECIFIED = 0;
+  RUN_STATUS_PREPARING = 1;
+  RUN_STATUS_CREATED = 2;
+  RUN_STATUS_RUNNING = 3;
+  RUN_STATUS_PAUSED = 4;
+  RUN_STATUS_KILLING = 5;
+  RUN_STATUS_SUCCEEDED = 6;
+  RUN_STATUS_FAILED = 7;
+  RUN_STATUS_KILLED = 8;
+}
+
+// RequestedRunSource is the caller's structural workflow source selector.
+message RequestedRunSource {
+  oneof source {
+    AttachmentSelector attachment = 1;
+    PublishedBranchSelector published_branch = 2;
+    PublishedCommitSelector published_commit = 3;
+  }
+}
+
+// AttachmentSelector names the caller's exact selected attachment.
+message AttachmentSelector {
+  string source_id = 1;
+  uint64 selection_version = 2;
+}
+
+// PublishedBranchSelector asks admission to resolve one published branch.
+message PublishedBranchSelector {
+  string repo_url = 1;
+  string branch_name = 2;
+}
+
+// PublishedCommitSelector selects one exact published commit.
+message PublishedCommitSelector {
+  string repo_url = 1;
+  string commit_sha = 2;
+}
+
+// RunLaunchSource is durable source provenance after admission.
+message RunLaunchSource {
+  oneof source {
+    PublishedRunLaunchSource published = 1;
+    AttachmentRunLaunchSource attachment = 2;
+  }
+}
+
+// PublishedRunLaunchSource preserves requested and resolved repository facts.
+message PublishedRunLaunchSource {
+  string repo_id = 1;
+  string repo_url = 2;
+  oneof requested_ref {
+    string branch_name = 3;
+    string requested_commit_sha = 4;
+  }
+  string resolved_commit_sha = 5;
+}
+
+// PreparingAttachmentRevision is the fenced mutable state observed before
+// Publish-and-Run finalizes immutable bytes.
+message PreparingAttachmentRevision {
+  string observed_head_sha = 1;
+  bool is_dirty = 2;
+}
+
+// PublishedAttachmentRevision is the exact immutable attachment revision.
+message PublishedAttachmentRevision {
+  string commit_sha = 1;
+}
+
+// AttachmentRunLaunchSource preserves attachment placement and exact revision
+// provenance without exposing session-private transcript state.
+message AttachmentRunLaunchSource {
+  string attachment_id = 1;
+  string workspace_id = 2;
+  string authoring_context_id = 3;
+  string repo_id = 4;
+  string repo_url = 5;
+  string branch_name = 6;
+  oneof revision {
+    PreparingAttachmentRevision preparing = 7;
+    PublishedAttachmentRevision published = 8;
+  }
+}
+
+// RunCapabilities is the canonical lifecycle-action projection. Clients do not
+// reconstruct action policy from status values.
+message RunCapabilities {
+  bool can_start = 1;
+  bool can_pause = 2;
+  bool can_resume = 3;
+  bool can_kill = 4;
+}
+
+// RunSnapshot is compact authoritative state. resource_version is monotonic
+// within one Run and allows clients to discard stale updates.
+message RunSnapshot {
+  string run_id = 1;
+  string lab_id = 2;
+  string workflow_key = 3;
+  RunLaunchSource launch_source = 4;
+  uint64 resource_version = 5;
+  RunStatus status = 6;
+  bool is_terminal = 7;
+  optional athena.common.v1.Failure failure = 8;
+  repeated string held_node_ids = 9;
+  google.protobuf.Timestamp created_at = 10;
+  optional google.protobuf.Timestamp started_at = 11;
+  optional google.protobuf.Timestamp completed_at = 12;
+  RunCapabilities capabilities = 13;
+  optional string pause_input_schema_json = 14;
+  optional string pause_review_id = 15;
+  map<string, string> held_review_ids = 16;
+  map<string, string> held_input_schemas_json = 17;
+}
+
+// SnapshotComplete closes the initial WatchRuns snapshot set.
+message SnapshotComplete {}
+
+// RunDeleted reports that a watched Run is no longer visible.
+message RunDeleted {
+  string run_id = 1;
+}
+
+// WatchRunsResponse carries state snapshots, the initial barrier, or deletion.
+message WatchRunsResponse {
+  oneof update {
+    RunSnapshot snapshot = 1;
+    SnapshotComplete snapshot_complete = 2;
+    RunDeleted run_deleted = 3;
+  }
+}
+
+// RunOutputPage is one bounded page of a terminal Run result.
+message RunOutputPage {
+  oneof result {
+    athena.execution.v1.ExecutionOutputPage outputs = 1;
+    TerminalRunError error = 2;
+  }
+}
+
+// TerminalRunError carries a failed or killed terminal result.
+message TerminalRunError {
+  RunStatus status = 1;
+  athena.common.v1.Failure failure = 2;
+}
+
+// RunMetric carries the latest finite value for an exact metric name. Presence
+// distinguishes a recorded zero from no matching metric.
+message RunMetric {
+  optional double value = 1;
+}

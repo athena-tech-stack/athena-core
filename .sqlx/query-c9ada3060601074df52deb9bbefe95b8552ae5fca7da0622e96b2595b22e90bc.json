@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT authority_kind, authority_role, authority_custom_role_id, principal_credential_id FROM runs WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "authority_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "authority_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "authority_custom_role_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "principal_credential_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "c9ada3060601074df52deb9bbefe95b8552ae5fca7da0622e96b2595b22e90bc"
+}

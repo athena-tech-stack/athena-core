@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE artifacts SET producer_attempt_id = $1, node_id = 'metrics' WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a1c9af2f5c51db6a4bf7b51737d84357877264c2b7dc72900d8f9262dac08064"
+}

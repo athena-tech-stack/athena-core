@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO credentials (id, lab_id, name, is_active, encrypted_value, created_by) VALUES ($1, $2, 'typed-error', true, $3, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c60f0db5f4612077920a57ac9017c16a0d0f154aa1594a99c52b35931533b380"
+}

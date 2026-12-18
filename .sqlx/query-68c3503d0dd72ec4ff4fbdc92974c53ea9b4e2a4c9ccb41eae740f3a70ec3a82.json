@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = 'completed' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "68c3503d0dd72ec4ff4fbdc92974c53ea9b4e2a4c9ccb41eae740f3a70ec3a82"
+}

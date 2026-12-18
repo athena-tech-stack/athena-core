@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT (\n            SELECT COUNT(*) AS \"value!\" FROM artifacts\n            WHERE lab_id = $1 AND content_hash = $2 AND source_kind = 'managed'\n        ) + (\n            SELECT COUNT(*) AS \"value!\" FROM execution_output_references reference\n            JOIN execution_outputs output ON output.id = reference.execution_output_id\n            WHERE output.lab_id = $1 AND reference.content_hash = $2 AND output.deleted_at IS NULL\n        ) + (\n            SELECT COUNT(*) AS \"value!\"\n            FROM runtime_call_input_uploads input\n            JOIN artifact_uploads upload ON upload.id = input.upload_id\n            WHERE upload.lab_id = $1\n              AND upload.expected_content_hash = $2\n              AND upload.status = 'finalized'\n              AND input.value_ref IS NOT NULL\n        ) + (\n            SELECT COUNT(*) AS \"value!\"\n            FROM run_input_lineage input\n            JOIN artifact_uploads upload ON upload.id = input.upload_id\n            WHERE upload.lab_id = $1\n              AND upload.expected_content_hash = $2\n              AND upload.status = 'finalized'\n        ) + (\n            SELECT COUNT(*) AS \"value!\"\n            FROM execution_input_lineage input\n            JOIN artifact_uploads upload ON upload.id = input.upload_id\n            WHERE upload.lab_id = $1\n              AND upload.expected_content_hash = $2\n              AND upload.status = 'finalized'\n        ) AS \"reference_count!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "reference_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a0e52107d3c1110370887df23fde2a3ac30b6e9509f1801f322044a78ddc3f47"
+}

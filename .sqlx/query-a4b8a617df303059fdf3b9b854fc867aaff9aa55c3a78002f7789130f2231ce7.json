@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT lab_id, repo_url, name FROM workspaces WHERE id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a4b8a617df303059fdf3b9b854fc867aaff9aa55c3a78002f7789130f2231ce7"
+}

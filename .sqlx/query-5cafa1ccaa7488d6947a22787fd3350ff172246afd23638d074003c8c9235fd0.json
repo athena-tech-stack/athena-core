@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT launch_id, connection_generation, worker_limit FROM compute_endpoints WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "launch_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "worker_limit",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "5cafa1ccaa7488d6947a22787fd3350ff172246afd23638d074003c8c9235fd0"
+}

@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO usage_ledger (id, usage_identity, user_id, team_id, lab_id, session_id, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, reasoning_output_tokens, num_turns, cost_usd, model_id, model_route_id, inference_connection_id, reported, metering_period, usage_details, usage_budget_status, turn_source, created_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, false, $17, $18, $19, $20, now()) ON CONFLICT (usage_identity) DO NOTHING RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Numeric",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Json",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "aa129328eb7579569803cd44b43123167f89a8db6882aefbf9d5d595bc4fbc98"
+}

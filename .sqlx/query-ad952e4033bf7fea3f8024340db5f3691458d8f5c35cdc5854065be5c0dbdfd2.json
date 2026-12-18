@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT node_environment, placement_backends FROM execution_attempts WHERE compute_pool_id = $1 AND status = 'pending_placement'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "node_environment",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "placement_backends",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "ad952e4033bf7fea3f8024340db5f3691458d8f5c35cdc5854065be5c0dbdfd2"
+}

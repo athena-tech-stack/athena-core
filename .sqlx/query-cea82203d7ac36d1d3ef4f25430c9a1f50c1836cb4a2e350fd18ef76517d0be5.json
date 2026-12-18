@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT session.lab_id, COUNT(attachment.id)::bigint FROM athena_sessions session LEFT JOIN session_attachments attachment ON attachment.session_id = session.id WHERE session.id = $1 GROUP BY session.lab_id) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "cea82203d7ac36d1d3ef4f25430c9a1f50c1836cb4a2e350fd18ef76517d0be5"
+}

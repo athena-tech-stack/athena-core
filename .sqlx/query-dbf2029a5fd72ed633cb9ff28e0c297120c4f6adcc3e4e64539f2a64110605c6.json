@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT status, pause_gate, pause_review_id FROM runs WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "pause_gate",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 2,
+        "name": "pause_review_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "dbf2029a5fd72ed633cb9ff28e0c297120c4f6adcc3e4e64539f2a64110605c6"
+}

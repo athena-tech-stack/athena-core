@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.user_id FROM session_transcripts transcript WHERE transcript.session_id = $1 AND transcript.id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "78f6ceb6782f6fc10a2f8cddbf44656775ec877ff41cd9d4a1d21b51d2535585"
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET status = $2, connection_owner_id = $3, connection_generation = $4, revoked_at = $5, connection_lease_expires_at = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Int8",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b088e15c366be6e8036731cf5ee642649eea4e77b827f3e03bccf8e43bcd4374"
+}

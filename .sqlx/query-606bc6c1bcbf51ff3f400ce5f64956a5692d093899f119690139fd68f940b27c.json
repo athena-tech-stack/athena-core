@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT head.branch_name, head.commit_sha FROM published_branch_heads head JOIN published_snapshots snapshot ON snapshot.lab_id = head.lab_id AND snapshot.repo_id = head.repo_id AND snapshot.commit_sha = head.commit_sha WHERE head.lab_id = $1 AND head.repo_id = $2 ORDER BY head.branch_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "branch_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "commit_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "606bc6c1bcbf51ff3f400ce5f64956a5692d093899f119690139fd68f940b27c"
+}

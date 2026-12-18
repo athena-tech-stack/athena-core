@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT dispatch_id AS \"dispatch_id!\"\n        FROM execution_attempts\n        WHERE compute_endpoint_id = $1\n          AND claimed_connection_generation = $2\n          AND dispatch_id IS NOT NULL\n          AND status = 'killing'\n        ORDER BY created_at ASC, id ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "dispatch_id!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "425a7bc7948a3ad077198491bde26c0edfa78f4a73839f26419e56e45d475cd7"
+}

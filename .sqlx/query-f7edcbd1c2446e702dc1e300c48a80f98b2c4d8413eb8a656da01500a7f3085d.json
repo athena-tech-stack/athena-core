@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turn_calls SET state = 'ready', started_at = NULL WHERE id = $1 AND turn_id = $2 AND state = 'running'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f7edcbd1c2446e702dc1e300c48a80f98b2c4d8413eb8a656da01500a7f3085d"
+}

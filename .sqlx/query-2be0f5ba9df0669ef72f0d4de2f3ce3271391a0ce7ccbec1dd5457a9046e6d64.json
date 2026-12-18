@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "LOCK TABLE events, artifacts, compiled_execution_plans, execution_attempts IN ACCESS EXCLUSIVE MODE",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "2be0f5ba9df0669ef72f0d4de2f3ce3271391a0ce7ccbec1dd5457a9046e6d64"
+}

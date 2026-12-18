@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO code_bundle_uploads (id, lab_id, repo_url, commit_sha, expected_content_hash, expected_size_bytes, storage_key, status, created_by, promotion_claim_id, promotion_claim_expires_at) VALUES ($1, $2, $3, $4, $5, 60, $6, $7, $8, $9, $10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "97aac83f69f4f0f0ed113b5371da19f35e40d985849e20c2cfc3aff122f16960"
+}

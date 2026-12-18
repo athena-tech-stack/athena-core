@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT commit_sha FROM published_branch_heads WHERE lab_id = $1 AND repo_id = $2 AND branch_name = $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "commit_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "50ad7213cbae4191771dc1f5877ee576ffd1c6c38dad7e1c74e79161f51aa5bb"
+}

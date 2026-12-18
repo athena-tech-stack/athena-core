@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations SET last_seen_at = NULL WHERE materialization_binding_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "26d284feec8e5157cab8a7189ffb1a76ee4f675a3470562b13bf1567b689f22d"
+}

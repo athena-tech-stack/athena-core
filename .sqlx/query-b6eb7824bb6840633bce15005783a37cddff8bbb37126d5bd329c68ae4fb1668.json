@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM inference_admission_requests WHERE id = $1 AND admitted_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b6eb7824bb6840633bce15005783a37cddff8bbb37126d5bd329c68ae4fb1668"
+}

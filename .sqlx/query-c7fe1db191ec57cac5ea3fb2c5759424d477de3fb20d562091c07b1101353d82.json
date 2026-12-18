@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT command_scope, request_digest FROM core_control_idempotency_keys WHERE request_id = $1 AND command_kind = 'request_node_kill' AND run_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "command_scope",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "request_digest",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "c7fe1db191ec57cac5ea3fb2c5759424d477de3fb20d562091c07b1101353d82"
+}

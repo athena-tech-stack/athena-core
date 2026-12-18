@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO context_materialization_bindings (id, authoring_context_id, compute_endpoint_id, workspace_id, binding_kind, binding_state, materialized_path) VALUES ($1, $2, $3, $4, 'repository_root', 'active', '/repos/projector')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "729f0c83d909decb88d51b4ea17f81cfe9a014bfd1bb6815c265508aad989538"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT status, staging_key, promotion_claim_id FROM artifact_uploads WHERE id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ccfd8b68ab42975e45f76f4f7107a3d551324ccf1bdb2df318c8efc17067e54d"
+}

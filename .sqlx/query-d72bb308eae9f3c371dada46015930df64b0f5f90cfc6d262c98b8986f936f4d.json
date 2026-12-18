@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = $2, started_at = CASE WHEN $4 THEN NULL ELSE started_at END, completed_at = CASE WHEN $4 THEN NULL ELSE now() END WHERE id = $1 AND transcript_id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d72bb308eae9f3c371dada46015930df64b0f5f90cfc6d262c98b8986f936f4d"
+}

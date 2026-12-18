@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO teams (id, name, slug) VALUES ($1, 'Credential Rotation', $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "69fe796d0ce880113196afa5a876813cc0f53d7775ab4ea176d167c9bf1e15f3"
+}

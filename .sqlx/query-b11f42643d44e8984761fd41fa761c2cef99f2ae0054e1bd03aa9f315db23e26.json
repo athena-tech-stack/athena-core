@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO model_route_pricing (id, model_route_id, input_rate_per_m, output_rate_per_m, cache_read_rate_per_m, cache_write_rate_per_m, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, now(), now()) ON CONFLICT (model_route_id) DO UPDATE SET input_rate_per_m = EXCLUDED.input_rate_per_m, output_rate_per_m = EXCLUDED.output_rate_per_m, cache_read_rate_per_m = EXCLUDED.cache_read_rate_per_m, cache_write_rate_per_m = EXCLUDED.cache_write_rate_per_m, updated_at = now() RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Numeric",
+        "Numeric",
+        "Numeric",
+        "Numeric"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b11f42643d44e8984761fd41fa761c2cef99f2ae0054e1bd03aa9f315db23e26"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(SUM(cost_usd), 0)::numeric AS \"total!\" FROM usage_ledger WHERE team_id = $1 AND user_id = $2 AND created_at >= now() - ($3 || ' days')::interval",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total!",
+        "type_info": "Numeric"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d4fb2f02b41175c1259ce68818855ca2efbced9e57103d4d82db2ef25d85a2f5"
+}

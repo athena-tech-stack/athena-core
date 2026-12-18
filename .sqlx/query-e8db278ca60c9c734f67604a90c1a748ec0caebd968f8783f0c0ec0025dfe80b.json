@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_outbound_commands SET accepted_at = COALESCE(accepted_at, now()), result_id = $2, result_proto = $3, completed_at = now(), last_error = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e8db278ca60c9c734f67604a90c1a748ec0caebd968f8783f0c0ec0025dfe80b"
+}

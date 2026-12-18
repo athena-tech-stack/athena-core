@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET status = 'pending_placement' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a7128d2e628c0e87d5527030aa1d9a2135899dc323e2751c849bb1a9df918d72"
+}

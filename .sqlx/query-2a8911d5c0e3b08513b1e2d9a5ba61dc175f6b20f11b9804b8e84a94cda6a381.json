@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_directives (id, transcript_id, kind, status, payload, created_at) SELECT gen_random_uuid(), $1, kind, 'pending', jsonb_build_object('content', repeat('x', 8192)), '2020-01-01'::timestamptz + (n % 4) * interval '1 second' FROM unnest($2::text[]) kind CROSS JOIN generate_series(1, 64) n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2a8911d5c0e3b08513b1e2d9a5ba61dc175f6b20f11b9804b8e84a94cda6a381"
+}

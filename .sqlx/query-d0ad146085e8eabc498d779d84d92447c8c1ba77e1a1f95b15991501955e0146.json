@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding.id, binding.authoring_context_id, context.branch_name FROM context_materialization_bindings binding JOIN authoring_contexts context ON context.id = binding.authoring_context_id WHERE binding.compute_endpoint_id = $1 AND binding.workspace_id = $2 AND binding.binding_state = 'active' AND binding.released_at IS NULL AND ($3::uuid IS NULL OR binding.authoring_context_id = $3) ORDER BY CASE WHEN binding.binding_kind = 'repository_root' THEN 0 ELSE 1 END, binding.bound_at DESC, binding.id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "branch_name",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "d0ad146085e8eabc498d779d84d92447c8c1ba77e1a1f95b15991501955e0146"
+}

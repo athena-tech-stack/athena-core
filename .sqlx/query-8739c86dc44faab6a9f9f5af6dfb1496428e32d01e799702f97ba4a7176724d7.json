@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inspector_bundles SET status = 'pending', lease_id = NULL, lease_expires_at = NULL WHERE lab_id = $1 AND revision = $2 AND upload_id = $3 AND lease_id = $4 AND status = 'validating'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8739c86dc44faab6a9f9f5af6dfb1496428e32d01e799702f97ba4a7176724d7"
+}

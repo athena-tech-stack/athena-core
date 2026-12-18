@@ -1,0 +1,80 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH ranked AS (\n            SELECT id, run_sequence,\n                   ROW_NUMBER() OVER (ORDER BY run_sequence)::bigint AS ordinal\n            FROM events\n            WHERE run_id = $1\n              AND event_type = 'metric'\n              AND event_name = $2\n              AND node_id IS NOT DISTINCT FROM $3::text\n              AND run_sequence <= $4\n        ), cardinality AS (\n            SELECT COUNT(*)::bigint AS source_point_count\n            FROM ranked\n        ), selected_ordinals AS (\n            SELECT DISTINCT CASE\n                       WHEN cardinality.source_point_count = 1 THEN 1::bigint\n                       ELSE 1 + ROUND(\n                           sample_index::numeric * (cardinality.source_point_count - 1)\n                           / (LEAST($5::bigint, cardinality.source_point_count) - 1)\n                       )::bigint\n                   END AS ordinal, cardinality.source_point_count\n            FROM cardinality\n            CROSS JOIN LATERAL generate_series(\n                0::bigint,\n                GREATEST(LEAST($5::bigint, cardinality.source_point_count) - 1, 0)\n            ) AS sample_index\n            WHERE cardinality.source_point_count > 0\n        ), selected AS MATERIALIZED (\n            SELECT ranked.id, ranked.run_sequence, selected_ordinals.source_point_count\n            FROM ranked JOIN selected_ordinals USING (ordinal)\n            LIMIT $5\n        )\n        SELECT event.id,\n               event.run_id,\n               event.run_sequence,\n               event.execution_attempt_id,\n               event.node_id,\n               event.event_name AS \"event_name!\",\n               COALESCE(event.payload -> 'value', 'null'::jsonb) AS \"value!\",\n               COALESCE(event.payload -> 'step', 'null'::jsonb) AS \"step!\",\n               event.created_at,\n               selected.source_point_count AS \"source_point_count!\"\n        FROM selected\n        JOIN events event ON event.id = selected.id\n        ORDER BY event.run_sequence\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "event_name!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "value!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 7,
+        "name": "step!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "source_point_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      null,
+      null,
+      false,
+      null
+    ]
+  },
+  "hash": "0ea77814bd5499c12fa0444bd6785e76bffdd3f2dd6c1eda19c13f582324887a"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM compute_endpoint_outbound_commands WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "456353d8456bfe7b2e57addf0be8162f8e9bd6f0b1dbe2db392e870e495decb5"
+}

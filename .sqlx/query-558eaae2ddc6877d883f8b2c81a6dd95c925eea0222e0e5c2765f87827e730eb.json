@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT attempt.status,\n               attempt.dispatch_id,\n               attempt.dispatch_token,\n               attempt.compute_endpoint_id,\n               attempt.compute_endpoint_backend_id,\n               attempt.claimed_connection_generation,\n               run.status AS \"run_status!\"\n        FROM execution_attempts attempt\n        JOIN runs run ON run.id = attempt.run_id\n        WHERE attempt.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "dispatch_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "dispatch_token",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "compute_endpoint_backend_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "claimed_connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "run_status!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "558eaae2ddc6877d883f8b2c81a6dd95c925eea0222e0e5c2765f87827e730eb"
+}

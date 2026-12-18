@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT route.id, model.id, model.model_key, connection.id, route.adapter, connection.endpoint_url, connection.auth_mode, connection.auth_header_name, connection.secret_source, connection.secret_env_var, connection.encrypted_credential, connection.scope, model.context_window_tokens, model.auto_compact_input_tokens, quota.key, quota.tokens_per_minute FROM model_routes route JOIN models model ON model.id = route.model_id JOIN inference_connections connection ON connection.id = route.inference_connection_id LEFT JOIN inference_quota_pools quota ON quota.key = route.quota_pool_key AND quota.is_active WHERE route.id = $1 AND route.is_active AND model.is_active AND model.is_manifest_present AND connection.is_active AND (model.scope = 'installation' OR (model.scope = 'team' AND model.team_id = $2) OR model.lab_id = $3) AND (connection.scope = 'installation' OR (connection.scope = 'team' AND connection.team_id = $2) OR connection.lab_id = $3)) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "708884d5ae4778df05d2fb0dd8769aae1bc7aca83f9f65ebcb782e6a80ac92d1"
+}

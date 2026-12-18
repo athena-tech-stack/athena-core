@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO model_route_pricing (id, model_route_id, input_rate_per_m, output_rate_per_m) VALUES ($1, $2, $3, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Numeric",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f97f73f53a85f42b54946283584e49b6ae3e7646abf6c3e92eabd9078a9b14dc"
+}

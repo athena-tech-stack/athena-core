@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET approval_mode = 'ask' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bc636bd849bac3bf2027e652cebc7b31a6e798e844fef029f6174aa9a8260e52"
+}

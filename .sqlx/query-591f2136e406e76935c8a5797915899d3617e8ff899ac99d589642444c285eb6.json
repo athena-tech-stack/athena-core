@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT result\n        FROM core_control_idempotency_keys\n        WHERE command_kind = 'launch_run'\n          AND lab_id = $1\n          AND principal_user_id = $2\n          AND request_id = $3\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "result",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "591f2136e406e76935c8a5797915899d3617e8ff899ac99d589642444c285eb6"
+}

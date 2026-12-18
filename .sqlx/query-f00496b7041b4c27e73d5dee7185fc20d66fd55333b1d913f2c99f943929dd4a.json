@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO labs (id, creator_id, team_id, name, slug, default_branch, created_at) VALUES ($1, $2, $3, 'surface-other', $4, 'main', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f00496b7041b4c27e73d5dee7185fc20d66fd55333b1d913f2c99f943929dd4a"
+}

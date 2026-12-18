@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE runtime_calls\n        SET state = 'running',\n            child_root_node_id = $2,\n            version = version + 1,\n            updated_at = now()\n        WHERE id = $1\n          AND state = 'pending'\n          AND version = $3\n        RETURNING id AS \"id!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d86ded4b34a6d5fd5dc9376a05217b9f625e0c8634d48e788112b44998618b15"
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COALESCE(webhook_lease_until, NOW()) AS \"ready_at!\"\n        FROM gate_firing_actions\n        WHERE action = 'webhook' AND status = 'pending'\n        ORDER BY COALESCE(webhook_lease_until, NOW()) ASC\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ready_at!",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "212104158e0b447825e07d4eecdef640578586c5089c6face62e23a54f64abf7"
+}

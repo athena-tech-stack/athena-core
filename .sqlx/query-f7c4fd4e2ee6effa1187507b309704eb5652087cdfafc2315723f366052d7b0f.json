@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turn_calls SET state = 'abandoned', completed_at = now() WHERE turn_id = $1 AND tool_index > $2 AND state IN ('planned', 'ready', 'running')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f7c4fd4e2ee6effa1187507b309704eb5652087cdfafc2315723f366052d7b0f"
+}

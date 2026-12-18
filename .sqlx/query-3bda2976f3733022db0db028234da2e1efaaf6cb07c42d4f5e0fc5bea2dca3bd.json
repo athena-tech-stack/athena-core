@@ -1,0 +1,55 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT upload_id AS \"upload_id!\",\n                   parent_execution_attempt_id AS \"parent_execution_attempt_id!\",\n                   call_key AS \"call_key!\",\n                   input_name AS \"input_name!\",\n                   value_ref AS \"value_ref: sqlx::types::Json<BlobRef>\",\n                   completed_at\n            FROM runtime_call_input_uploads\n            WHERE parent_execution_attempt_id = $1\n              AND call_key = $2\n              AND input_name = $3\n              AND ($4::uuid IS NULL OR upload_id = $4)\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "upload_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "parent_execution_attempt_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "call_key!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "input_name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "value_ref: sqlx::types::Json<BlobRef>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 5,
+        "name": "completed_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "3bda2976f3733022db0db028234da2e1efaaf6cb07c42d4f5e0fc5bea2dca3bd"
+}

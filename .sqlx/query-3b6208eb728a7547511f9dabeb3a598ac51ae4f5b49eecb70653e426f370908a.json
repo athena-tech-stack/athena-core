@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT result\n        FROM core_control_idempotency_keys\n        WHERE request_id = $1\n          AND command_kind = 'transition_attempt_status'\n          AND command_scope = $2\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "result",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3b6208eb728a7547511f9dabeb3a598ac51ae4f5b49eecb70653e426f370908a"
+}

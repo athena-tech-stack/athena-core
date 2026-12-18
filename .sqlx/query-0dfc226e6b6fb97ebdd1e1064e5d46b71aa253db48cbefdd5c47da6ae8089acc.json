@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO runtime_calls (id, parent_execution_attempt_id, run_id, call_key,\n                request_hash, state, source, exact_code_ref, expected_output_names, cancel_requested_at)\n            SELECT md5($1::uuid::text || n)::uuid, $2, $1, 'summary-' || n, repeat('a', 64),\n                (ARRAY['pending', 'running', 'succeeded', 'running'])[n], '{}', '{}', '[]',\n                CASE WHEN n = 4 THEN now() END FROM generate_series(1, 4) n\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0dfc226e6b6fb97ebdd1e1064e5d46b71aa253db48cbefdd5c47da6ae8089acc"
+}

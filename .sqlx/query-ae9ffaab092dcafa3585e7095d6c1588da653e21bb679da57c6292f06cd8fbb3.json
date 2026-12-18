@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, ordinal FROM session_transcripts WHERE session_id = $1 AND user_id = $2 AND ended_at IS NOT NULL AND visible ORDER BY ordinal DESC, id DESC LIMIT 50",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "ordinal",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "ae9ffaab092dcafa3585e7095d6c1588da653e21bb679da57c6292f06cd8fbb3"
+}

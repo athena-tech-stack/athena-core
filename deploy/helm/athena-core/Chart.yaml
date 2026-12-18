@@ -1,0 +1,10 @@
+annotations:
+  dev.athena.edition: core
+  org.opencontainers.image.revision: 649c5f4067a740d0d32daf4d67ce670955a29cd6
+  org.opencontainers.image.source: https://github.com/athena-tech-stack/athena-monolith
+apiVersion: v2
+appVersion: 0.10.1
+description: Athena Core edge and runtime worker
+name: athena-core
+type: application
+version: 0.10.1

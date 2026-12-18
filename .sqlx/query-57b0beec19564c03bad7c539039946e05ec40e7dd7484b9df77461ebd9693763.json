@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_bindings SET materialized_path = materialized_path WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "57b0beec19564c03bad7c539039946e05ec40e7dd7484b9df77461ebd9693763"
+}

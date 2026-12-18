@@ -1,0 +1,137 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\nWITH chosen AS (\n    SELECT attachment_id,\n           resolved_authoring_context_id,\n           resolved_materialization_binding_id,\n           resolved_connection_generation,\n           ordinality\n    FROM unnest(\n        $4::uuid[],\n        $5::uuid[],\n        $6::uuid[],\n        $7::bigint[]\n    ) WITH ORDINALITY AS chosen(\n        attachment_id,\n        resolved_authoring_context_id,\n        resolved_materialization_binding_id,\n        resolved_connection_generation,\n        ordinality\n    )\n),\nbound AS (\n    SELECT attachment.id AS attachment_id,\n           attachment.session_id,\n           attachment.workspace_id,\n           attachment.seed_branch_name,\n           attachment.seed_commit_sha AS initial_seed_commit_sha,\n           workspace.name AS workspace_name,\n           workspace.repo_url AS workspace_repo_url,\n           chosen.resolved_authoring_context_id,\n           chosen.resolved_materialization_binding_id,\n           chosen.resolved_connection_generation,\n           chosen.ordinality\n    FROM chosen\n    JOIN session_attachments attachment\n      ON attachment.id = chosen.attachment_id\n     AND attachment.user_id = $3\n    JOIN athena_sessions session\n      ON session.id = attachment.session_id\n     AND session.lab_id = $1\n     AND session.archived_at IS NULL AND session.archive_operation_id IS NULL\n    JOIN effective_lab_members member\n      ON member.lab_id = session.lab_id AND member.user_id = $3\n    JOIN workspaces workspace\n      ON workspace.id = attachment.workspace_id\n     AND workspace.lab_id = session.lab_id\n    WHERE attachment.session_id = $2\n),\nprojected AS (\n    SELECT bound.*,\n           effective.id AS effective_authoring_context_id,\n           effective.repo_id AS effective_repo_id,\n           effective.branch_name,\n           observation.observed_head_sha AS head_sha,\n           published.commit_sha AS published_head_sha,\n           COALESCE(observation.observed_is_dirty, false) AS is_dirty,\n           binding.id AS materialization_binding_id,\n           binding.compute_endpoint_id AS host_compute_endpoint_id,\n           (\n               bound.resolved_connection_generation IS NOT NULL\n               AND binding.id IS NOT NULL\n           ) AS has_live_host,\n           bound.resolved_connection_generation AS connection_generation\n    FROM bound\n    JOIN authoring_contexts effective\n  ON effective.id = bound.resolved_authoring_context_id\n AND effective.workspace_id = bound.workspace_id\n AND effective.lab_id = $1\n    LEFT JOIN published_branch_heads published\n  ON published.lab_id = $1\n AND published.repo_id = effective.repo_id\n AND published.branch_name = effective.branch_name\n    LEFT JOIN context_materialization_bindings binding\n      ON binding.id = bound.resolved_materialization_binding_id\n     AND binding.authoring_context_id = effective.id\n     AND binding.workspace_id = bound.workspace_id\n     AND binding.binding_state = 'active'\n     AND binding.released_at IS NULL\n    LEFT JOIN context_materialization_observations observation\n      ON observation.materialization_binding_id = binding.id\n     AND observation.authoring_context_id = effective.id\n),\nwith_live AS (\n    SELECT projected.*,\n           live.payload AS candidate_live_payload,\n           live.observed_is_dirty AS live_observed_is_dirty,\n           live.updated_at AS live_updated_at,\n           (\n               projected.has_live_host\n               AND live.materialization_binding_id IS NOT NULL\n               AND live.observed_head_sha IS NOT DISTINCT FROM projected.head_sha\n               AND live.observed_is_dirty = projected.is_dirty\n               AND NOT EXISTS (\n                   SELECT 1\n                   FROM attachment_mutation_checkouts mutation\n                   WHERE mutation.materialization_binding_id = projected.materialization_binding_id\n                     AND mutation.created_at >= live.updated_at\n               )\n           ) AS live_is_current\n    FROM projected\n    LEFT JOIN live_discovery_payloads live\n      ON live.materialization_binding_id = projected.materialization_binding_id\n     AND live.authoring_context_id = projected.effective_authoring_context_id\n     AND live.compute_endpoint_id = projected.host_compute_endpoint_id\n     AND live.connection_generation = projected.connection_generation\n)\nSELECT with_live.attachment_id,\n       with_live.session_id,\n       with_live.workspace_id,\n       with_live.seed_branch_name,\n       CASE\n           WHEN with_live.materialization_binding_id IS NULL\n           THEN 'pending_initialization'\n           WHEN NOT COALESCE(with_live.has_live_host, false)\n           THEN 'host_unavailable'\n           WHEN with_live.is_dirty\n           THEN 'dirty'\n           WHEN with_live.head_sha IS NOT NULL\n                AND with_live.head_sha IS DISTINCT FROM with_live.published_head_sha\n           THEN 'unpublished'\n           ELSE 'ready'\n        END AS \"state!\",\n       with_live.workspace_name,\n       with_live.workspace_repo_url,\n       with_live.effective_authoring_context_id,\n       with_live.branch_name,\n       with_live.head_sha,\n       with_live.published_head_sha AS \"published_head_sha?\",\n       COALESCE(with_live.is_dirty, false) AS \"is_dirty!\",\n       with_live.materialization_binding_id AS \"materialization_binding_id?\",\n       with_live.host_compute_endpoint_id AS \"host_compute_endpoint_id?\",\n       COALESCE(with_live.has_live_host, false) AS \"has_live_host!\",\n       CASE\n           WHEN with_live.live_is_current\n           THEN with_live.candidate_live_payload\n       END AS live_payload,\n       COALESCE(\n           with_live.live_is_current\n           AND with_live.live_observed_is_dirty\n           AND with_live.live_updated_at <=\n               now() - ($8::bigint * interval '1 second'),\n           false\n       ) AS \"live_refresh_due!\",\n       snapshot.discovery_payload AS \"published_snapshot_payload?\",\n       snapshot.commit_sha AS \"published_snapshot_sha?\"\nFROM with_live\nLEFT JOIN LATERAL (\n    SELECT published_snapshot.discovery_payload,\n           published_snapshot.commit_sha\n    FROM published_snapshots published_snapshot\n    WHERE published_snapshot.lab_id = $1\n      AND published_snapshot.repo_id = with_live.effective_repo_id\n      AND published_snapshot.commit_sha = COALESCE(\n            with_live.published_head_sha,\n            with_live.initial_seed_commit_sha\n      )\n    ORDER BY published_snapshot.created_at DESC,\n             published_snapshot.commit_sha DESC\n    LIMIT 1\n) snapshot ON true\nORDER BY with_live.ordinality\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "seed_branch_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "state!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "workspace_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "workspace_repo_url",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "effective_authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "branch_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "head_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "published_head_sha?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 11,
+        "name": "is_dirty!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "materialization_binding_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 13,
+        "name": "host_compute_endpoint_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 14,
+        "name": "has_live_host!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 15,
+        "name": "live_payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 16,
+        "name": "live_refresh_due!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 17,
+        "name": "published_snapshot_payload?",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 18,
+        "name": "published_snapshot_sha?",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "UuidArray",
+        "UuidArray",
+        "UuidArray",
+        "Int8Array",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      null,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      null,
+      false,
+      false,
+      null,
+      null,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "628dca6f0575170242208555e0dc7bf7dde6977955b1b7564db88af66ed9d5b4"
+}

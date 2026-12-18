@@ -1,0 +1,44 @@
+# Athena
+
+> Agentic ML orchestration platform documentation.
+
+<!-- Generated from packages/athena-core-control/catalog/docs/manifest.json. Run npm run generate:llms in apps/web; do not edit. -->
+
+## Docs
+
+- [Getting Started](https://buildathena.dev/docs/setup)
+- [CLI Reference](https://buildathena.dev/docs/cli)
+- [Self-hosting — Overview](https://buildathena.dev/docs/self-hosting)
+- [Self-hosting — Docker Compose](https://buildathena.dev/docs/self-hosting/docker)
+- [Self-hosting — Kubernetes](https://buildathena.dev/docs/self-hosting/kubernetes)
+- [Python SDK — Overview](https://buildathena.dev/docs/sdk)
+- [Python SDK — Decorators](https://buildathena.dev/docs/sdk/decorators)
+- [Python SDK — Control Flow](https://buildathena.dev/docs/sdk/control-flow)
+- [Python SDK — BlockContext](https://buildathena.dev/docs/sdk/block-context)
+- [Python SDK — Artifacts](https://buildathena.dev/docs/sdk/artifacts)
+- [Python SDK — Agents and Runs](https://buildathena.dev/docs/sdk/evolutionary)
+- [Python SDK — API Reference](https://buildathena.dev/docs/sdk/api)
+- [HTTP API — Overview](https://buildathena.dev/docs/api)
+- [HTTP API — Identity](https://buildathena.dev/docs/api/identity)
+- [HTTP API — Labs](https://buildathena.dev/docs/api/labs)
+- [HTTP API — Runs](https://buildathena.dev/docs/api/runs)
+- [HTTP API — Sessions](https://buildathena.dev/docs/api/sessions)
+- [HTTP API — Workspaces](https://buildathena.dev/docs/api/workspaces)
+- [HTTP API — Artifacts](https://buildathena.dev/docs/api/artifacts)
+- [HTTP API — Compute](https://buildathena.dev/docs/api/compute)
+- [HTTP API — Notes](https://buildathena.dev/docs/api/notes)
+- [HTTP API — Models](https://buildathena.dev/docs/api/models)
+- [HTTP API — Gates](https://buildathena.dev/docs/api/gates)
+- [HTTP API — Events](https://buildathena.dev/docs/api/events)
+- [HTTP API — Credentials](https://buildathena.dev/docs/api/credentials)
+- [Features — Overview](https://buildathena.dev/docs/features)
+- [Features — Event-Driven Coding Agents](https://buildathena.dev/docs/features/agent)
+- [Features — Metrics, Artifacts & Inspectors](https://buildathena.dev/docs/features/inspectors)
+- [Features — Config](https://buildathena.dev/docs/features/config)
+- [Features — Memory](https://buildathena.dev/docs/features/memory)
+- [Features — Gates](https://buildathena.dev/docs/features/gates)
+- [Features — Compute](https://buildathena.dev/docs/features/compute)
+- [Features — Provenance](https://buildathena.dev/docs/features/provenance)
+- [Features — Sessions & MCP](https://buildathena.dev/docs/features/mcp)
+- [Features — Research Workflows](https://buildathena.dev/docs/features/research-workflows)
+- [Features — Evolutionary Workflows](https://buildathena.dev/docs/features/evolutionary)

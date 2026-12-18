@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT input_path FROM runtime_call_input_lineage WHERE runtime_call_id = $1 ORDER BY input_path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "input_path",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b8403b93cea384824e1231161812438f54fa7c81ee96c7c991e0753416040a65"
+}

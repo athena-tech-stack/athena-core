@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT live.payload\n        FROM session_attachment_mutation_claims claim\n        JOIN live_discovery_payloads live\n          ON live.authoring_context_id = claim.authoring_context_id\n         AND live.materialization_binding_id = $3\n         AND live.compute_endpoint_id = $4\n         AND live.connection_generation = $5\n         AND live.updated_at >= claim.created_at\n        JOIN context_materialization_bindings binding\n          ON binding.id = live.materialization_binding_id\n         AND binding.authoring_context_id = live.authoring_context_id\n         AND binding.compute_endpoint_id = live.compute_endpoint_id\n         AND binding.binding_state = 'active'\n         AND binding.released_at IS NULL\n        JOIN compute_endpoints endpoint\n          ON endpoint.id = live.compute_endpoint_id\n         AND endpoint.connection_generation = live.connection_generation\n         AND endpoint.status = 'connected'\n         AND endpoint.connection_lease_expires_at > now()\n         AND endpoint.revoked_at IS NULL\n        JOIN context_materialization_observations observation\n          ON observation.materialization_binding_id = binding.id\n         AND observation.authoring_context_id = binding.authoring_context_id\n         AND observation.connection_generation = endpoint.connection_generation\n        WHERE claim.id = $1\n          AND claim.authoring_context_id = $2\n          AND claim.operation_kind = 'materialization_discovery'\n          AND claim.status = 'completed'\n          AND live.observed_head_sha\n                IS NOT DISTINCT FROM observation.observed_head_sha\n          AND live.observed_is_dirty = observation.observed_is_dirty\n          AND NOT EXISTS (\n              SELECT 1\n              FROM attachment_mutation_checkouts later\n              WHERE later.materialization_binding_id = live.materialization_binding_id\n                AND later.created_at >= live.updated_at\n          )\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payload",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "153450d1514b5c69b1b87fd055ecdcdc0e66cd531a3f1be026989ed64019ab0b"
+}

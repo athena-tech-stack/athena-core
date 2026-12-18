@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO execution_attempts (\n                id, execution_plan_id, run_id, node_id, attempt_number, status, resolution,\n                materialized_node, execution_backend, queue_timeout_s, priority,\n                system_retry_count, system_retry_limit, runner_reconnect_grace_s, placement_failures)\n            SELECT gen_random_uuid(), a.execution_plan_id, a.run_id, 'queued/' || item.n,\n                   1, 'pending', a.resolution, a.materialized_node, a.execution_backend, a.queue_timeout_s,\n                   a.priority, 0, a.system_retry_limit, a.runner_reconnect_grace_s, '[]'::jsonb\n            FROM execution_attempts a CROSS JOIN generate_series(1, 512) item(n)\n            WHERE a.id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0a1e588967c0f8f756c4be93d14a5173d7eba7a380519cc4c0bb4e656f769cc0"
+}

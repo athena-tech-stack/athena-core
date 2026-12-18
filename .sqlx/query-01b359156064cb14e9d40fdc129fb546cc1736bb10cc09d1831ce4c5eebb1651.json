@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_pools SET scope = 'lab', owner_user_id = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "01b359156064cb14e9d40fdc129fb546cc1736bb10cc09d1831ce4c5eebb1651"
+}

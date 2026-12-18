@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO code_bundles (id, lab_id, repo_url, commit_sha, storage_key, content_hash, size_bytes, created_at) VALUES ($1, $2, 'https://github.com/acme/p.git', 'abc123', $3, $4, 10, now() - interval '30 days')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "288ef403c87027b2ffa4651f73b81d4d98d4a4690671f34845f42ebb5fc08bbe"
+}

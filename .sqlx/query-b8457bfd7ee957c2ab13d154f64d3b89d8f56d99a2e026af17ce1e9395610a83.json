@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, lab_id, created_by, name, tags, metadata, source_kind, external_uri) VALUES ($1, $2, $3, 'evaluation-score', ARRAY[]::varchar[], '{}'::jsonb, 'external', 's3://run-api/evaluation-score')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b8457bfd7ee957c2ab13d154f64d3b89d8f56d99a2e026af17ce1e9395610a83"
+}

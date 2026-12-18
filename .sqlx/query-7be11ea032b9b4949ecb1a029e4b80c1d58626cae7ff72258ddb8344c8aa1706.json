@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO athena_sessions (id, lab_id, created_by_user_id, title, archived_at, archive_operation_id, lifecycle_generation, input_tokens, output_tokens, total_turns, total_cost_microusd) VALUES ($1, $2, $3, 'Archived session', now(), $4, 2, 0, 0, 0, 0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7be11ea032b9b4949ecb1a029e4b80c1d58626cae7ff72258ddb8344c8aa1706"
+}

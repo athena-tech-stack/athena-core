@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT session.id, session.lab_id, lab.default_branch FROM athena_sessions session JOIN labs lab ON lab.id = session.lab_id JOIN effective_lab_members member ON member.lab_id = session.lab_id AND member.user_id = $2 WHERE session.id = ( SELECT attachment.session_id FROM session_attachments attachment WHERE attachment.id = $1 AND attachment.user_id = $2) AND session.archived_at IS NULL AND session.archive_operation_id IS NULL FOR SHARE OF session) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "cb9c4e1dd5abfdd4e88756ee9672293459d87e7138dfa03bb8de4024d1f2295c"
+}

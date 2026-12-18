@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT seed_branch_name FROM authoring_contexts WHERE id = $1 AND lab_id = $2 AND workspace_id = $3 AND repo_id = $4 AND branch_name = $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "seed_branch_name",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "df23105a20d32cbf72aa5ee48fdc9c470a1a35706938c837d3d23200764cd127"
+}

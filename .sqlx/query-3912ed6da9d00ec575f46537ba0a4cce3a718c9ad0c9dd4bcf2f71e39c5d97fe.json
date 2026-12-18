@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT accepted_at IS NOT NULL AS \"accepted!: bool\" FROM compute_endpoint_outbound_commands WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "accepted!: bool",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3912ed6da9d00ec575f46537ba0a4cce3a718c9ad0c9dd4bcf2f71e39c5d97fe"
+}

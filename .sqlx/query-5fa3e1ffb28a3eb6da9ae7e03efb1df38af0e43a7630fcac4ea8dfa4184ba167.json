@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE credentials SET last_accessed_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5fa3e1ffb28a3eb6da9ae7e03efb1df38af0e43a7630fcac4ea8dfa4184ba167"
+}

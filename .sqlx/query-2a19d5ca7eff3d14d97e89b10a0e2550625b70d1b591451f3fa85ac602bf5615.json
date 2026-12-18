@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT CASE WHEN bool_or(status = 'pending') THEN 'pending' WHEN bool_or(status = 'failed') THEN 'failed' WHEN bool_or(status = 'succeeded') THEN 'succeeded' ELSE 'skipped' END AS \"status!\", COUNT(*) AS \"target_count!\" FROM gate_run_action_deliveries WHERE gate_firing_id = $1 AND action_index = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "target_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "2a19d5ca7eff3d14d97e89b10a0e2550625b70d1b591451f3fa85ac602bf5615"
+}

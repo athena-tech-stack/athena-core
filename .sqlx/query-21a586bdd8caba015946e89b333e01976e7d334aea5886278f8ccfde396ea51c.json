@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET approval_mode = 'skip' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "21a586bdd8caba015946e89b333e01976e7d334aea5886278f8ccfde396ea51c"
+}

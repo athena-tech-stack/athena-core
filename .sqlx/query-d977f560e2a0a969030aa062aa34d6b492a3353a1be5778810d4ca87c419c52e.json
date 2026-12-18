@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO context_materialization_observations (materialization_binding_id, authoring_context_id, connection_generation, observed_head_sha, observed_is_dirty, last_seen_at, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, now(), now(), now()) ON CONFLICT (materialization_binding_id) DO UPDATE SET authoring_context_id = EXCLUDED.authoring_context_id, connection_generation = EXCLUDED.connection_generation, observed_head_sha = EXCLUDED.observed_head_sha, observed_is_dirty = EXCLUDED.observed_is_dirty, last_seen_at = EXCLUDED.last_seen_at, updated_at = EXCLUDED.updated_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Varchar",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d977f560e2a0a969030aa062aa34d6b492a3353a1be5778810d4ca87c419c52e"
+}

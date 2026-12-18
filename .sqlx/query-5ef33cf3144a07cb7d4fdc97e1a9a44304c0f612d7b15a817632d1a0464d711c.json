@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inference_connections (id, scope, team_id, name, endpoint_url, auth_mode, auth_header_name, secret_source, encrypted_credential, is_active, bootstrap_key) VALUES ($1, $2, $3, $4, 'https://inference.test/v1', $5, $6, $7, $8, true, $9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5ef33cf3144a07cb7d4fdc97e1a9a44304c0f612d7b15a817632d1a0464d711c"
+}

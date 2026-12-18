@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turns SET usage_ledger_id = $2, usage_metered_at = now(), budget_status = $3 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "94b6a727b3b526bd6f91ade3186f1361f36f15e98dd93c13b13bb75b48aeb541"
+}

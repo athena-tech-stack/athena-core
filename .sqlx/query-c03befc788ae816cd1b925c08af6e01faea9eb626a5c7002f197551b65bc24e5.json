@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE artifact_uploads\n                SET promotion_claim_id = $2, promotion_claim_expires_at = $3\n                WHERE id = $1 AND status = 'finalized' AND staging_key IS NOT NULL\n                  AND (promotion_claim_id IS NULL OR promotion_claim_expires_at <= now())\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c03befc788ae816cd1b925c08af6e01faea9eb626a5c7002f197551b65bc24e5"
+}

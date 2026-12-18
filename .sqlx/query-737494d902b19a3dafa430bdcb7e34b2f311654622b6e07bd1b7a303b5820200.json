@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM session_transcripts transcript WHERE transcript.session_id = $1 AND transcript.ended_at IS NULL AND ( transcript.status IN ('processing', 'waiting') OR EXISTS (SELECT 1 FROM session_directives directive WHERE directive.transcript_id = transcript.id AND directive.status IN ('pending', 'processing')) OR EXISTS (SELECT 1 FROM session_turns turn JOIN session_directives source ON source.id = turn.source_directive_id WHERE turn.transcript_id = transcript.id AND source.status = 'processing' AND turn.phase IN ('model_running', 'scheduling', 'waiting_approval', 'waiting_session_question')))) AS \"active!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "active!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "737494d902b19a3dafa430bdcb7e34b2f311654622b6e07bd1b7a303b5820200"
+}

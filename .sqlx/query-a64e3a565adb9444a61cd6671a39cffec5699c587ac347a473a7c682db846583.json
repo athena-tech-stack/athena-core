@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_event_heads SET updated_at = '-infinity'::timestamptz WHERE run_id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a64e3a565adb9444a61cd6671a39cffec5699c587ac347a473a7c682db846583"
+}

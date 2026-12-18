@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COUNT(events.id)::bigint AS \"count!\"\n        FROM UNNEST($1::uuid[], $2::bigint[]) AS bounds(run_id, snapshot_upper)\n        JOIN events\n          ON events.run_id = bounds.run_id\n         AND events.run_sequence <= bounds.snapshot_upper\n        WHERE ($3::text[] IS NULL OR events.event_type = ANY($3))\n          AND ($4::text IS NULL OR events.event_name = $4)\n          AND (NOT $5::boolean OR events.node_id IS NOT DISTINCT FROM $6::text)\n          AND ($7::double precision IS NULL OR\n               CASE WHEN events.event_type = 'metric'\n                    THEN (events.payload ->> 'step')::double precision END = $7)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Int8Array",
+        "TextArray",
+        "Text",
+        "Bool",
+        "Text",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9e0605fda2f1184b67a2ae9c2d97fdf784df03442d678815797137c3bd755d58"
+}

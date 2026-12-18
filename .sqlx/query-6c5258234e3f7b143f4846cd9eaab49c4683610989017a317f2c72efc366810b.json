@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT kind, status, payload, submission_origin_kind, effective_principal_user_id, submission_run_id, submission_node_id, submission_execution_attempt_id FROM session_directives WHERE id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "6c5258234e3f7b143f4846cd9eaab49c4683610989017a317f2c72efc366810b"
+}

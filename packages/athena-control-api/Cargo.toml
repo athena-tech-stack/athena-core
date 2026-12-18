@@ -1,0 +1,181 @@
+[package]
+name = "athena-control-api"
+default-run = "athena-control-api"
+description = "Rust control/API backend foundation for Athena."
+
+[package.version]
+workspace = true
+
+[package.edition]
+workspace = true
+
+[package.license]
+workspace = true
+
+[dependencies.athena-core-control]
+workspace = true
+
+[dependencies.athena-data-plane]
+workspace = true
+
+[dependencies.athena-core-control-service]
+workspace = true
+
+[dependencies.athena-json-contracts]
+workspace = true
+
+[dependencies.athena-proto]
+workspace = true
+
+[dependencies.athena-runtime-plane]
+workspace = true
+
+[dependencies.athena-runtime-plane-service]
+workspace = true
+
+[dependencies.aide]
+workspace = true
+
+[dependencies.aws-config]
+workspace = true
+
+[dependencies.aws-credential-types]
+workspace = true
+
+[dependencies.axum]
+workspace = true
+features = [
+    "http2",
+]
+
+[dependencies.chrono]
+workspace = true
+
+[dependencies.dotenvy]
+workspace = true
+
+[dependencies.futures-util]
+workspace = true
+
+[dependencies.hex]
+workspace = true
+
+[dependencies.hyper]
+workspace = true
+
+[dependencies.hyper-util]
+workspace = true
+
+[dependencies.jsonwebtoken]
+workspace = true
+
+[dependencies.schemars]
+workspace = true
+
+[dependencies.serde]
+workspace = true
+
+[dependencies.bcrypt]
+workspace = true
+
+[dependencies.hmac]
+workspace = true
+
+[dependencies.prost]
+workspace = true
+
+[dependencies.prost-types]
+workspace = true
+
+[dependencies.psl]
+workspace = true
+
+[dependencies.rust_decimal]
+workspace = true
+
+[dependencies.serde_json]
+workspace = true
+
+[dependencies.serde_yaml]
+workspace = true
+
+[dependencies.sha2]
+workspace = true
+
+[dependencies.sqlx]
+workspace = true
+
+[dependencies.thiserror]
+workspace = true
+
+[dependencies.tokio]
+workspace = true
+
+[dependencies.tokio-stream]
+workspace = true
+
+[dependencies.tokio-util]
+workspace = true
+
+[dependencies.tonic]
+workspace = true
+
+[dependencies.tonic-web]
+workspace = true
+
+[dependencies.tower]
+workspace = true
+features = [
+    "util",
+]
+
+[dependencies.tower-http]
+workspace = true
+
+[dependencies.tracing]
+workspace = true
+
+[dependencies.tracing-subscriber]
+workspace = true
+
+[dependencies.base64]
+workspace = true
+
+[dependencies.reqwest]
+workspace = true
+
+[dependencies.regex]
+workspace = true
+
+[dependencies.rmcp]
+workspace = true
+
+[dependencies.url]
+workspace = true
+
+[dependencies.uuid]
+workspace = true
+
+[dev-dependencies.athena-core-control]
+workspace = true
+features = [
+    "test-support",
+]
+
+[dev-dependencies.tokio]
+workspace = true
+features = [
+    "test-util",
+]
+
+[dev-dependencies.reqwest]
+workspace = true
+features = [
+    "http2",
+]
+
+[dev-dependencies.serde_json]
+workspace = true
+
+[dev-dependencies.tower]
+workspace = true

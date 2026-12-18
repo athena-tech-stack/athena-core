@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding.id FROM context_materialization_bindings binding JOIN context_materialization_observations observation ON observation.materialization_binding_id = binding.id AND observation.authoring_context_id = binding.authoring_context_id WHERE binding.id = $1 AND binding.authoring_context_id = $2 AND binding.compute_endpoint_id = $3 AND binding.workspace_id = $4 AND binding.binding_state = 'active' AND binding.released_at IS NULL AND observation.connection_generation = $5 AND observation.last_seen_at >= now() - ($7::bigint * interval '1 second') AND observation.observed_is_dirty = false AND observation.observed_head_sha = $6 FOR UPDATE OF binding, observation",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c2e90e7753bf0ab0dc5b17d3d31fd9da96fc69bef26f5ae0aea286cdee9067bc"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = 'processing', started_at = now(), turn_owner_directive_id = id WHERE id = $1 AND status = 'pending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "517d4cd1050e921720022d7bf9ce206b0c7bc94272b297c166e54b9be3b2b2fb"
+}

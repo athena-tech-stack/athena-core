@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5D76E"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+    <linearGradient id="goldSubtle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7209"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="64" fill="#0D0D0F"/>
+
+  <!-- Owl body - shield/chevron shape -->
+  <path d="M256 380 L156 280 Q130 240 156 190 L196 150 Q256 110 316 150 L356 190 Q382 240 356 280 Z"
+        fill="url(#gold)" opacity="0.15"/>
+
+  <!-- Owl head - main circle -->
+  <circle cx="256" cy="210" r="105" fill="none" stroke="url(#gold)" stroke-width="6"/>
+
+  <!-- Left eye socket -->
+  <circle cx="218" cy="200" r="42" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <!-- Left pupil -->
+  <circle cx="218" cy="200" r="16" fill="url(#gold)"/>
+
+  <!-- Right eye socket -->
+  <circle cx="294" cy="200" r="42" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <!-- Right pupil -->
+  <circle cx="294" cy="200" r="16" fill="url(#gold)"/>
+
+  <!-- Brow bridge connecting eyes -->
+  <path d="M176 185 Q218 155 256 175 Q294 155 336 185" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Beak -->
+  <path d="M246 225 L256 248 L266 225" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Ear tufts -->
+  <path d="M178 140 L160 95 L198 125" fill="url(#gold)" opacity="0.9"/>
+  <path d="M334 140 L352 95 L314 125" fill="url(#gold)" opacity="0.9"/>
+
+  <!-- Subtle wing hints -->
+  <path d="M151 250 Q120 290 140 340 Q155 360 175 365" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.4" stroke-linecap="round"/>
+  <path d="M361 250 Q392 290 372 340 Q357 360 337 365" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.4" stroke-linecap="round"/>
+
+  <!-- athena text -->
+  <text x="256" y="430" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-weight="600" font-size="50" letter-spacing="2" fill="url(#gold)">athena</text>
+
+  <!-- Tagline -->
+  <text x="256" y="465" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="13" letter-spacing="1.5" fill="#A1A1A1">agentic r&amp;d orchestration</text>
+</svg>

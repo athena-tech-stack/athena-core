@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO runtime_call_outputs (\n                    runtime_call_id,\n                    output_name,\n                    execution_output_id,\n                    created_at\n                )\n                VALUES ($1, $2, $3, now())\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "449429b2d89b6a61b66865db3a74b7e765dcdf6f103116eaf13340ba3c795685"
+}

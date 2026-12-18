@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET error_message = 'Waiting for runner capacity' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b722ef3d56439b03e5e6ae5ac0e0577c1ff7430634a9f224bbdc0af02043c4cf"
+}

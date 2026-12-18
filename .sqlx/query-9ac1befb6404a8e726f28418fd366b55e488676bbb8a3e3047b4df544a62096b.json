@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_repository_mounts target SET local_path = source.local_path FROM compute_endpoint_repository_mounts source WHERE source.compute_endpoint_id = $1 AND target.compute_endpoint_id = $2 AND source.workspace_id = $3 AND target.workspace_id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9ac1befb6404a8e726f28418fd366b55e488676bbb8a3e3047b4df544a62096b"
+}

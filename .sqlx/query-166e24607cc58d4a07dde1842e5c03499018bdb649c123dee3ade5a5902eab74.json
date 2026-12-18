@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO provider_connection_secret_versions (id, provider_connection_id, encrypted_value, is_active, created_by) VALUES ($1, $2, $3, true, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "166e24607cc58d4a07dde1842e5c03499018bdb649c123dee3ade5a5902eab74"
+}

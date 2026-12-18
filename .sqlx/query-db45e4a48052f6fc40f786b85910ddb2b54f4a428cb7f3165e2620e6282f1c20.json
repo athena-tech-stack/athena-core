@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS (\n            SELECT 1\n            FROM runs run\n            LEFT JOIN run_preparations preparation ON preparation.run_id = run.id\n            LEFT JOIN execution_attempts attempt ON attempt.run_id = run.id\n            WHERE run.lab_id = $1\n              AND (\n                run.status NOT IN ('succeeded', 'failed', 'killed')\n                OR preparation.phase NOT IN ('completed', 'failed')\n                OR attempt.status IN (\n                    'pending', 'pending_placement', 'context_pending',\n                    'dispatched', 'running', 'killing'\n                )\n              )\n        ) AS \"exists!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "db45e4a48052f6fc40f786b85910ddb2b54f4a428cb7f3165e2620e6282f1c20"
+}

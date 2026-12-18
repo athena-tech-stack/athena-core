@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS (\n            SELECT 1 FROM execution_attempts\n            WHERE runtime_call_id = $1\n              AND status NOT IN ('succeeded', 'failed', 'killed', 'skipped')\n        ) AS \"unfinished!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "unfinished!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f32af6a4642dc37bd82df223b8b1479cd9f059792f8b306d92d3e86d5a9a46e4"
+}

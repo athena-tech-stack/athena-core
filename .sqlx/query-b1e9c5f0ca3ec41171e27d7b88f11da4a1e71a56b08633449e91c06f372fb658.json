@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT DISTINCT NULLIF(code_bundle_ref->>'bundle_id', '') AS bundle_id\n            FROM execution_attempts\n            WHERE code_bundle_ref IS NOT NULL\n              AND code_bundle_ref ? 'bundle_id'\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "bundle_id",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b1e9c5f0ca3ec41171e27d7b88f11da4a1e71a56b08633449e91c06f372fb658"
+}

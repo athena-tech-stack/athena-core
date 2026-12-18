@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_attempts\n        SET status = 'running',\n            error_message = NULL,\n            started_at = COALESCE(started_at, $2),\n            lease_expires_at = $3,\n            last_observed_at = $2\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c919adc1b45f5e7acb5044c97eedd6ec8fed5141a84c7286612d0a8e61d4230c"
+}

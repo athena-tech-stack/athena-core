@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turn_calls SET permission_decision = $2, routing_facts = $3 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6568762bc485ab8ac7cbf16431c6eff8296a610bf8ead140ac49de6a2c6615a6"
+}

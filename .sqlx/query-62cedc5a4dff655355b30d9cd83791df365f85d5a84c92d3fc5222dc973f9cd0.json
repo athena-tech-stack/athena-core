@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE runs SET name = 'uncommitted owner write' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "62cedc5a4dff655355b30d9cd83791df365f85d5a84c92d3fc5222dc973f9cd0"
+}

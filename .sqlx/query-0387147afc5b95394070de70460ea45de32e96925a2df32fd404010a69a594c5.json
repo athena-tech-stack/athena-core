@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET ended_at = CASE WHEN $2 = 0 THEN now() ELSE NULL END, lifecycle_generation = CASE WHEN $2 IN (1, 3) THEN 2 ELSE 1 END WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0387147afc5b95394070de70460ea45de32e96925a2df32fd404010a69a594c5"
+}

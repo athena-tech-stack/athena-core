@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO events (run_id, run_sequence, event_type, event_name, payload) VALUES ($1, $2, 'log', 'missing-predecessor', $3) RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "816b00c74bb8ed048e93db48032f6fbf0ae19abfe6342311ad6ec8eab5d079c9"
+}

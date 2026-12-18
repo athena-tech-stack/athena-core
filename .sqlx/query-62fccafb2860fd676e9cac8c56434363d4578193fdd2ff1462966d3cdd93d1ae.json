@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM session_turn_calls call JOIN session_turns turn ON turn.id = call.turn_id WHERE call.id = $1 AND turn.transcript_id = $2 AND turn.session_id = $3) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "62fccafb2860fd676e9cac8c56434363d4578193fdd2ff1462966d3cdd93d1ae"
+}

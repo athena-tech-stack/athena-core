@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT request_digest,\n               run_id,\n               result\n        FROM core_control_idempotency_keys\n        WHERE command_kind = 'launch_run'\n          AND request_id = $1\n          AND command_scope = $2\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_digest",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "result",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "1760f9ce3eda3d55e75af4ec009a37b29b4e914083c5e52bb2c7170dcbaf5eb9"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM compute_pools WHERE scope = 'lab' AND lab_id = $1 AND name = $2 AND retired_at IS NULL LIMIT 1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "55db6b68531823e092ea9d2aebd2d819c1a49893c2a72fcf15f92b1e3144ccd2"
+}

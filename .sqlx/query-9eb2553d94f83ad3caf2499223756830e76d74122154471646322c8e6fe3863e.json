@@ -1,0 +1,84 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT dispatch_id, execution_attempt_id, compute_endpoint_backend_id, cluster, namespace, job_name, job_uid, worker_configuration, placement, launch_assignment, cleanup_requested_at FROM kubernetes_dispatches WHERE compute_endpoint_id = $1 AND cleanup_completed_at IS NULL AND ($2::text IS NULL OR dispatch_id > $2) ORDER BY dispatch_id LIMIT $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "dispatch_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "compute_endpoint_backend_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "cluster",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "namespace",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "job_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "job_uid",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "worker_configuration",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "placement",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "launch_assignment",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 10,
+        "name": "cleanup_requested_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "9eb2553d94f83ad3caf2499223756830e76d74122154471646322c8e6fe3863e"
+}

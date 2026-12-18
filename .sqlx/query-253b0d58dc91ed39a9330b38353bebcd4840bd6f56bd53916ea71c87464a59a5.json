@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT managed_blob_bytes AS \"managed_blob_bytes!\"\n        FROM team_storage_usage\n        WHERE team_id = $1\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "managed_blob_bytes!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "253b0d58dc91ed39a9330b38353bebcd4840bd6f56bd53916ea71c87464a59a5"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM session_attachment_placement_intents WHERE attachment_id = $1 AND (status = 'pending' OR (status = 'dispatching' AND lease_expires_at > now()))) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "2f52b7286a4381e4a1fd5d212f11335f9ce67829195fba1368262e2aebc6fdf5"
+}

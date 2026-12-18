@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM execution_attempts\n            WHERE run_id = $1 AND status NOT IN ('succeeded', 'failed', 'killed', 'skipped')) AS \"exists!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f61fa8f2d6d9048e058a628c1d33efebc466b4348163a49478194afcd55cd6ee"
+}

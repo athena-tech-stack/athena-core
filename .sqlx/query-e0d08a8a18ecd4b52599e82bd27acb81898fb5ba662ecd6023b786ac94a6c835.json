@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE execution_attempts\n            SET placement_failures = $2,\n                last_observed_at = $3\n            WHERE id = $1\n              AND status = 'pending_placement'\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e0d08a8a18ecd4b52599e82bd27acb81898fb5ba662ecd6023b786ac94a6c835"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO teams (id, name, slug, created_at) VALUES ($1, 'surface', $2, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d4f9f57666f4e6a9bd885ac3cbe349decb7c7d869c39762a991b02f843583f17"
+}

@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE runs SET status = 'paused', pause_gate = $2, pause_review_id = $3\n         WHERE id = $1 RETURNING held_nodes, pause_gate",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "held_nodes",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "pause_gate",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "e8fca54664ec04fba84679cd67e5be229e9d727e678f6c86ea351557342c3ccf"
+}

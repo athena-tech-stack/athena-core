@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inference_connections (id, scope, team_id, name, endpoint_url, auth_mode, secret_source, is_active) VALUES ($1, 'team', $2, 'Invalid connection', 'http://127.0.0.1:9000/v1', 'none', 'none', true)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "96ce7ca303574f6fd65c59dfd119216f530ebbfb4f65ec5916786da26ed2b7cd"
+}

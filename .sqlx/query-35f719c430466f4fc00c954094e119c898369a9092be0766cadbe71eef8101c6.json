@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE execution_attempts\n            SET status = $2::text,\n                kill_requested_at = COALESCE(kill_requested_at, $3),\n                kill_error = NULL,\n                error_message = COALESCE($4, error_message),\n                last_observed_at = $3\n            WHERE id = $1\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "35f719c430466f4fc00c954094e119c898369a9092be0766cadbe71eef8101c6"
+}

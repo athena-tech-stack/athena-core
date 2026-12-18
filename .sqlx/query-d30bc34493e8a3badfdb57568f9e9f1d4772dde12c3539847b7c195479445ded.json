@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE runtime_calls\n        SET state = 'killed',\n            error_kind = 'parent_run_terminated',\n            error_message = 'Parent Run terminated before runtime-call closeout',\n            cancel_requested_at = COALESCE(cancel_requested_at, now()),\n            version = version + 1,\n            updated_at = now()\n        WHERE id IN (\n            SELECT call.id FROM runtime_calls call\n            WHERE call.run_id = $1 AND call.state IN ('pending', 'running')\n            ORDER BY call.updated_at, call.id LIMIT 128\n        )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d30bc34493e8a3badfdb57568f9e9f1d4772dde12c3539847b7c195479445ded"
+}

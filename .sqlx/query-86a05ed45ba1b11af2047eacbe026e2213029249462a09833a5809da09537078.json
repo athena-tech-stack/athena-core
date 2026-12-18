@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE((SELECT active_context_tokens FROM session_turns WHERE transcript_id = $1 AND context_generation = $2 ORDER BY turn_index DESC LIMIT 1), 0) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "86a05ed45ba1b11af2047eacbe026e2213029249462a09833a5809da09537078"
+}

@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT run.principal_user_id AS \"principal_user_id?\",\n               run.launch_session_id AS \"launch_session_id?\"\n        FROM gate_firings firing\n        JOIN gates gate ON gate.id = firing.gate_id\n        JOIN runs run ON run.id = gate.run_id\n        WHERE firing.id = $1\n          AND firing.gate_id = $2\n          AND gate.run_id = $3\n        FOR UPDATE OF firing\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "principal_user_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "launch_session_id?",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "613e0e2a697aa413735a07a5298e1b560b368456ee385e0446668814d5ef50d7"
+}

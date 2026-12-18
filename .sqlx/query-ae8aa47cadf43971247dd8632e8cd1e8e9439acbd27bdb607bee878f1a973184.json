@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE execution_attempts\n                SET lease_expires_at = $2,\n                    last_observed_at = $3\n                WHERE id = $1\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ae8aa47cadf43971247dd8632e8cd1e8e9439acbd27bdb607bee878f1a973184"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET node_environment = $2, placement_backends = NULL WHERE id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "aa15fb92ad44445360abf5b4048bf20d27a31421a01e43f1b8e665c42229b89e"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO authoring_contexts (id, lab_id, workspace_id, repo_id, repo_url, branch_name, display_name) SELECT $1, lab_id, workspace_id, repo_id, repo_url, 'changed', 'changed' FROM authoring_contexts WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bf40bf57a5d81c22eea30a012d7b40a43184ce338475b6d024ccb11fb4cdfd54"
+}

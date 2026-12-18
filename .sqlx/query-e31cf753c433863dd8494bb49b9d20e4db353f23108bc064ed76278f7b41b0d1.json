@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET claimed_connection_generation = 2 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e31cf753c433863dd8494bb49b9d20e4db353f23108bc064ed76278f7b41b0d1"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM mcp_oauth_tokens WHERE kind = 'access' AND expires_at <= now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "ab7491937ba98236f19b3890b57d2bf8d6daf77e20bb3f4541d121b80386563b"
+}

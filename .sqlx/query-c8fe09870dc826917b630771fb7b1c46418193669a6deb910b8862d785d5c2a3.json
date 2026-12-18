@@ -1,0 +1,84 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, execution_attempt_id, dispatch_id, output_name, output_kind,\n               expected_content_hash, expected_size_bytes, mime_type, codec,\n               source_artifact_id, created_at\n        FROM execution_output_preparations\n        WHERE execution_attempt_id = $1 AND dispatch_id = $2 AND output_name = $3\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "dispatch_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "output_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "output_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "expected_content_hash",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "expected_size_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "mime_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "codec",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "source_artifact_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "c8fe09870dc826917b630771fb7b1c46418193669a6deb910b8862d785d5c2a3"
+}

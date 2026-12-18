@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_identities (id, compute_pool_id, created_by_user_id, owner_user_id, name, status, daemon_enabled, allowed_backends, metadata) VALUES ($1, $2, $3, $3, 'fleet', 'active', true, '[\"process\"]'::jsonb, '{}'::jsonb)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2052e3fcaee436608a1176c2ccc46da3d01c018272b708fc41bfcea408f3f770"
+}

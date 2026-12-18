@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations\n                         SET connection_generation = NULL WHERE materialization_binding_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "441ec1f43730936f888a61379fc94ba53c531a6f7f0233ddd9ed7bd3c34ea743"
+}

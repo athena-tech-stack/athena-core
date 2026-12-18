@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_directives (id, transcript_id, kind, status, payload, started_at, created_at) VALUES ($1, $4, 'user_message', 'processing', '{}'::jsonb, now(), now() - interval '1 second'), ($2, $4, 'interrupt', $3, '{}'::jsonb, CASE WHEN $3::varchar = 'processing' THEN now() ELSE NULL END, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c64c542e7793002c19fb3404fc0c7118c83ea961d987fd48c34d88a56807239d"
+}

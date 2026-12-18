@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, lab_id, created_by, name, tags, metadata, source_kind, external_uri) VALUES ($1, $2, $3, 'unrelated-result', ARRAY[]::varchar[], '{}'::jsonb, 'external', 's3://run-api/unrelated-result')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "478a65021c9913acda462efaa9919929be60bcea6fed9a79da38fb232aa07ff8"
+}

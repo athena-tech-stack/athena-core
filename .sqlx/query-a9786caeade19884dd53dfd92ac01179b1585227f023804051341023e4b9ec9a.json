@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM usage_ledger WHERE usage_identity IS NOT NULL AND (usage_budget_status = 'pending' OR (usage_budget_status = 'processing' AND usage_budget_claimed_at < now() - interval '5 minutes')) ORDER BY created_at ASC LIMIT $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a9786caeade19884dd53dfd92ac01179b1585227f023804051341023e4b9ec9a"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(sum(estimated_tokens),0)::bigint AS \"tokens!\" FROM inference_admission_requests WHERE pool_key = $1 AND admitted_at > clock_timestamp() - interval '60 seconds'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tokens!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9fad9ef7f29f2c94966b2884d781952593ff353a632a0e64fcd1de9c44314b7c"
+}

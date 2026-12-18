@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT mode,\n               transcript_id AS \"transcript_id?\",\n               target_resolved,\n               model_route_id AS \"model_route_id?\"\n        FROM gate_wake_targets\n        WHERE gate_id = $1 AND action_index = $2\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mode",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "transcript_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "target_resolved",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "model_route_id?",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "2bb22f3f17d2e2cbf42185ff9d851fff83d2c9cbbb11d19350cc5bb6b35d7998"
+}

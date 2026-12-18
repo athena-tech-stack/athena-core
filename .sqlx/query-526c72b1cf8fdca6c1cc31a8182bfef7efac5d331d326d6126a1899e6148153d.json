@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT request_digest FROM core_control_idempotency_keys WHERE request_id = $1 AND command_kind = 'send_agent_message' AND command_scope = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_digest",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "526c72b1cf8fdca6c1cc31a8182bfef7efac5d331d326d6126a1899e6148153d"
+}

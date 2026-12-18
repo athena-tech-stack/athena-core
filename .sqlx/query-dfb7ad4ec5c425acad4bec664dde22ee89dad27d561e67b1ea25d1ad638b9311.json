@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations SET observed_is_dirty = true WHERE authoring_context_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dfb7ad4ec5c425acad4bec664dde22ee89dad27d561e67b1ea25d1ad638b9311"
+}

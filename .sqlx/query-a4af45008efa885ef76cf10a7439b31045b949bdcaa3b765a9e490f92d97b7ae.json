@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH RECURSIVE ancestry AS (\n            SELECT run.id, run.parent_run_id, 0::bigint AS depth\n            FROM runs run\n            WHERE run.id = ANY($1)\n            UNION ALL\n            SELECT child.id, child.parent_run_id, ancestry.depth + 1\n            FROM runs child\n            JOIN ancestry ON child.parent_run_id = ancestry.id\n            WHERE child.id = ANY($1)\n        )\n        SELECT id AS \"id!\"\n        FROM ancestry\n        GROUP BY id\n        ORDER BY MAX(depth) DESC, id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a4af45008efa885ef76cf10a7439b31045b949bdcaa3b765a9e490f92d97b7ae"
+}

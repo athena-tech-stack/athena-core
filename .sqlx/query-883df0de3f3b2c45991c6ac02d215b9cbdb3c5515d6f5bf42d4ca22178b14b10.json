@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM context_materialization_bindings WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "883df0de3f3b2c45991c6ac02d215b9cbdb3c5515d6f5bf42d4ca22178b14b10"
+}

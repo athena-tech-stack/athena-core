@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT command.payload_proto FROM compute_endpoint_outbound_commands command\n         JOIN compute_endpoints endpoint ON endpoint.id = command.compute_endpoint_id\n         JOIN compute_pools pool ON pool.id = endpoint.compute_pool_id\n         WHERE pool.lab_id = $1 AND command.completed_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payload_proto",
+        "type_info": "Bytea"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "905d27af2cabf59b446bf5a2a9a51e4ede37bf18c737da556fa2e6d86497ec47"
+}

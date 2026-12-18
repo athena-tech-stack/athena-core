@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO execution_attempts (id, execution_plan_id, run_id, node_id, attempt_number, status, resolution, materialized_node, execution_backend, queue_timeout_s, priority, system_retry_count, system_retry_limit, runner_reconnect_grace_s, placement_failures) SELECT $2, a.execution_plan_id, a.run_id, 'parallel/producer', 1, 'pending', '', a.materialized_node, a.execution_backend, a.queue_timeout_s, a.priority, 0, a.system_retry_limit, a.runner_reconnect_grace_s, '[]'::jsonb FROM execution_attempts a WHERE a.id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3c5fb0974f1e0bd6302ca5b456667d117e7daaf7d4c7b7b66652ce706b5a080f"
+}

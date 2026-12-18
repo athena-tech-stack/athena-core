@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM lab_members WHERE user_id = $2 AND lab_id IN (SELECT id FROM labs WHERE team_id = $1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "92ceb796dbc25f3ad913d20255d4fd3cf1890a6e5cd96ff976dcf88cf801ef77"
+}

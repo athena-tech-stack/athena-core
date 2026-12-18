@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO teams (id, name, slug, created_at) VALUES ($1, 'auth endpoint', $2, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "48b0d5bfc2c2c0af62480fe2bf8345a135218fe2813ff106869ead7851bafbad"
+}

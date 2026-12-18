@@ -1,0 +1,136 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT execution_outputs.id, execution_outputs.owner_kind, execution_outputs.execution_attempt_id, execution_outputs.lab_id, execution_outputs.run_id, execution_outputs.node_id, execution_outputs.output_name, execution_outputs.resolution_origin, execution_outputs.effective_cache_key, execution_outputs.output_generation_id, execution_outputs.value, execution_outputs.name, execution_outputs.tags, execution_outputs.output_metadata, execution_outputs.source_execution_output_id, execution_outputs.code_sha, execution_outputs.deleted_at, execution_outputs.deleted_reason, execution_outputs.created_at,\n            COALESCE((SELECT jsonb_agg(jsonb_build_object('path', reference.path, 'artifact_id', reference.artifact_id, 'content_hash', reference.content_hash) ORDER BY reference.path)\n                      FROM execution_output_references reference WHERE reference.execution_output_id = execution_outputs.id), '[]'::jsonb) AS \"references!\"\n        FROM execution_outputs\n        WHERE NOT is_list_page AND execution_attempt_id = ANY($1) AND deleted_at IS NOT NULL\n        ORDER BY created_at DESC, id DESC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "owner_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "output_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "resolution_origin",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "effective_cache_key",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "output_generation_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "value",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 11,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 12,
+        "name": "tags",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 13,
+        "name": "output_metadata",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 14,
+        "name": "source_execution_output_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 15,
+        "name": "code_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 16,
+        "name": "deleted_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 17,
+        "name": "deleted_reason",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 18,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 19,
+        "name": "references!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "744a6c1675a248bf8071893c387923be96574e8b9a4968417d8fd5f39e503e1f"
+}

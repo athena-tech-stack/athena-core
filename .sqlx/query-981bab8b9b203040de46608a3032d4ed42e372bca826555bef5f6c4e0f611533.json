@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE runtime_calls\n        SET state = CASE WHEN state = 'pending' THEN 'killed' ELSE state END,\n            error_kind = CASE\n                WHEN state = 'pending' THEN 'parent_attempt_terminated'\n                ELSE error_kind\n            END,\n            error_message = CASE\n                WHEN state = 'pending' THEN 'Parent attempt terminated before child admission'\n                ELSE error_message\n            END,\n            cancel_requested_at = COALESCE(cancel_requested_at, now()),\n            version = version + 1,\n            updated_at = now()\n        WHERE id IN (\n            SELECT id FROM runtime_calls\n            WHERE parent_execution_attempt_id = $1\n              AND state IN ('pending', 'running') AND cancel_requested_at IS NULL\n            ORDER BY id LIMIT 128\n        )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "981bab8b9b203040de46608a3032d4ed42e372bca826555bef5f6c4e0f611533"
+}

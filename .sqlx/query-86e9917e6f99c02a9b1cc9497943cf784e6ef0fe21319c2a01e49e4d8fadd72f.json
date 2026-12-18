@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turns SET provider_state_after = NULL WHERE transcript_id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "86e9917e6f99c02a9b1cc9497943cf784e6ef0fe21319c2a01e49e4d8fadd72f"
+}

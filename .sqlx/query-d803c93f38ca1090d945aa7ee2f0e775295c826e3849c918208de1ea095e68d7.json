@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO model_route_pricing (id, model_route_id, input_rate_per_m, output_rate_per_m, cache_read_rate_per_m, cache_write_rate_per_m, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, now(), now()) ON CONFLICT (model_route_id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Numeric",
+        "Numeric",
+        "Numeric",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d803c93f38ca1090d945aa7ee2f0e775295c826e3849c918208de1ea095e68d7"
+}

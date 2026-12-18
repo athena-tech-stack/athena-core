@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_backends SET lane_limit = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d32f6bf3aa6a069eaf3aa87272078d3097f876e69bb7207176f923254babb323"
+}

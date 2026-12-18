@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE gate_wake_targets SET transcript_id = $2 WHERE gate_id = $1 AND action_index = 0",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f1eeb53f7e00b2d1cb0088e79ac1bfc8b39504a3776640f754a04eb55cd52243"
+}

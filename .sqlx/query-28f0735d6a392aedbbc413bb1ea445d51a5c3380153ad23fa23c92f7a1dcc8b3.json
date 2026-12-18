@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT gate_firing_id, action_index, run_id, retry_count FROM gate_run_action_deliveries WHERE status = 'pending' AND (retry_after IS NULL OR retry_after <= NOW()) ORDER BY retry_after NULLS FIRST, created_at, gate_firing_id, action_index, run_id FOR UPDATE SKIP LOCKED LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "gate_firing_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "action_index",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "retry_count",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "28f0735d6a392aedbbc413bb1ea445d51a5c3380153ad23fa23c92f7a1dcc8b3"
+}

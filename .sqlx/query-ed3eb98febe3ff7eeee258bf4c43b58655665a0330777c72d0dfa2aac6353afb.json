@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_process_sessions\n           SET state = 'lost',\n               exit_code = NULL,\n               updated_at = now(),\n               completed_at = COALESCE(completed_at, now()),\n               final_projection = jsonb_build_object(\n                   'process_session_id', id::text,\n                   'phase', 'lost',\n                   'running', false,\n                   'exit_code', NULL,\n                   'tty', tty,\n                   'output', '',\n                   'output_truncation', jsonb_build_object(\n                       'strategy', 'head_tail',\n                       'collection_cap_bytes', 1048576,\n                       'collection_original_bytes', 0,\n                       'collection_omitted_bytes', 0,\n                       'collection_truncated', false,\n                       'model_cap_bytes', 40000,\n                       'model_original_bytes', 0,\n                       'model_omitted_bytes', 0,\n                       'model_truncated', false\n                   )\n               )\n           WHERE compute_endpoint_id = $1\n             AND connection_generation = $2\n             AND state IN ('starting', 'running', 'outcome_unknown')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ed3eb98febe3ff7eeee258bf4c43b58655665a0330777c72d0dfa2aac6353afb"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO authoring_contexts (id, lab_id, workspace_id, repo_id, repo_url, branch_name, display_name) VALUES ($1, $2, $3, $4, $4, 'main', 'ordered topology')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2cdd627305c53cd0079f1f64c73ac92c6c0dd48b1352287fb33e1d74c4a175f5"
+}

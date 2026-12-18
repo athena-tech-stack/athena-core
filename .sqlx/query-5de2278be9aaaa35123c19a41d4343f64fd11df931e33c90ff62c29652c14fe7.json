@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_attempts\n        SET status = 'pending_placement',\n            compute_pool_id = $2,\n            effective_cache_key = $3,\n            node_config = $4,\n            node_inputs = $5,\n            node_environment = $6,\n            placement_backends = $7,\n            enqueued_at = $8,\n            queue_expires_at = $9,\n            placement_failures = $10,\n            system_retry_count = $11,\n            block_retry_count = $13,\n            error_message = $12,\n            claimed_at = NULL,\n            lease_expires_at = NULL,\n            dispatch_id = NULL,\n            dispatch_token = NULL,\n            claimed_connection_generation = NULL,\n            compute_endpoint_id = NULL,\n            workspace_id = NULL,\n            compute_endpoint_backend_id = NULL,\n            backend_handle = NULL,\n            resource_allocation = NULL,\n            last_observed_at = $8\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Jsonb",
+        "Jsonb",
+        "Jsonb",
+        "Jsonb",
+        "Timestamptz",
+        "Timestamptz",
+        "Jsonb",
+        "Int4",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5de2278be9aaaa35123c19a41d4343f64fd11df931e33c90ff62c29652c14fe7"
+}

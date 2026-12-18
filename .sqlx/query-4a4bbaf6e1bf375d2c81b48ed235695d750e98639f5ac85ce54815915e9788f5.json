@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turn_calls SET state = 'abandoned' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4a4bbaf6e1bf375d2c81b48ed235695d750e98639f5ac85ce54815915e9788f5"
+}

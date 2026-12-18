@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT DISTINCT turn.session_id, turn.transcript_id, turn.id, turn.source_directive_id FROM session_turn_calls call JOIN session_turns turn ON turn.id = call.turn_id WHERE call.id = ANY($1)) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "72081ceecbff560a0d5106421b3b780e2b61d0c89f7d2fbe015d8fc30cce1bcc"
+}

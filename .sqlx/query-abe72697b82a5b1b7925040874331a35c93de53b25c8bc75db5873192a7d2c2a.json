@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT seq, visible_to_ui, visible_to_model, payload FROM session_transcript_items WHERE transcript_id = $1 AND source_event_id = $2 ORDER BY seq) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "abe72697b82a5b1b7925040874331a35c93de53b25c8bc75db5873192a7d2c2a"
+}

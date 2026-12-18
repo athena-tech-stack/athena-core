@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT selected_authoring_context_id, preferred_compute_endpoint_id, version FROM session_attachments WHERE id = $1 AND user_id = $2) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "85decb7570f2d08122499889e31d7b219dcf651c57be7cba794df0d2dec1b96c"
+}

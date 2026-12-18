@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT input.value AS \"value!\"\n           FROM runtime_call_inputs input\n           JOIN runtime_calls call ON call.id = input.runtime_call_id\n           WHERE call.parent_execution_attempt_id = $1\n             AND call.call_key = 'oracle:reused-input'\n             AND input.input_name = 'candidate'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f87bbcdbcda26ebccb5aa9762ca20b481a57e3d0269ae76bfbb8248dbd099558"
+}

@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH RECURSIVE candidates AS MATERIALIZED (\n            SELECT id, node_id, error_message, runtime_call_id, parent_attempt_id, materialized_node,\n                   created_at, attempt_number,\n                   CASE status WHEN 'failed' THEN 0 WHEN 'killed' THEN 1 ELSE 2 END AS priority\n            FROM execution_attempts\n            WHERE run_id = $1\n              AND (status IN ('failed', 'killed') OR (status = 'skipped' AND resolution <> 'skipped'))\n              AND (CASE status WHEN 'failed' THEN 0 WHEN 'killed' THEN 1 ELSE 2 END,\n                   created_at IS NULL, COALESCE(created_at, 'epoch'::timestamptz), node_id, attempt_number, id)\n                  > ($2, $3, $4, $5, $6, $7)\n            ORDER BY CASE status WHEN 'failed' THEN 0 WHEN 'killed' THEN 1 ELSE 2 END,\n                     created_at IS NULL, COALESCE(created_at, 'epoch'::timestamptz), node_id, attempt_number, id\n            LIMIT 129\n        ),\n        ancestors AS (\n            SELECT candidate.id AS candidate_id,\n                   ancestor.id AS ancestor_id,\n                   ancestor.parent_attempt_id,\n                   ancestor.status,\n                   COALESCE((ancestor.materialized_node->>'allow_failure')::boolean, false) AS allow_failure,\n                   1 AS depth\n            FROM candidates candidate\n            JOIN execution_attempts ancestor ON ancestor.id = candidate.parent_attempt_id\n            UNION ALL\n            SELECT a.candidate_id,\n                   ancestor.id AS ancestor_id,\n                   ancestor.parent_attempt_id,\n                   ancestor.status,\n                   COALESCE((ancestor.materialized_node->>'allow_failure')::boolean, false) AS allow_failure,\n                   a.depth + 1\n            FROM ancestors a\n            JOIN execution_attempts ancestor ON ancestor.id = a.parent_attempt_id\n            WHERE a.depth < 64\n              AND a.status <> 'succeeded'\n              AND NOT a.allow_failure\n        )\n        SELECT candidate.id AS \"id!\", candidate.node_id AS \"node_id!\", candidate.error_message,\n               candidate.created_at, candidate.attempt_number AS \"attempt_number!\", candidate.priority AS \"priority!\",\n               (\n                   COALESCE(call.state IN ('failed', 'killed') AND call.result_consumed_at IS NOT NULL\n                       AND parent.status = 'succeeded', false)\n                   OR COALESCE((candidate.materialized_node->>'allow_failure')::boolean, false)\n                   OR EXISTS (\n                       SELECT 1 FROM ancestors a\n                       WHERE a.candidate_id = candidate.id\n                         AND (a.status = 'succeeded' OR a.allow_failure)\n                   )\n               ) AS \"handled!\"\n        FROM candidates candidate\n        LEFT JOIN runtime_calls call ON call.id = candidate.runtime_call_id\n        LEFT JOIN execution_attempts parent ON parent.id = call.parent_execution_attempt_id\n        ORDER BY candidate.priority, candidate.created_at IS NULL,\n                 COALESCE(candidate.created_at, 'epoch'::timestamptz), candidate.node_id, candidate.attempt_number, candidate.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "node_id!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "error_message",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "attempt_number!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "priority!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "handled!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Bool",
+        "Timestamptz",
+        "Text",
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "09b17a307a5feea901b222030e1f14b02f3322516355423491d81b2c521794e4"
+}

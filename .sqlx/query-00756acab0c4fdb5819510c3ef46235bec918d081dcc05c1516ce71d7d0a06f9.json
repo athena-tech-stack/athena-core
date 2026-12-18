@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT resource_allocation\n        FROM execution_attempts\n        WHERE compute_endpoint_backend_id = $1\n          AND id <> $2\n          AND status IN ('dispatched', 'running', 'killing')\n          AND dispatch_id IS NOT NULL\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "resource_allocation",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "00756acab0c4fdb5819510c3ef46235bec918d081dcc05c1516ce71d7d0a06f9"
+}

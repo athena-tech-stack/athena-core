@@ -1,0 +1,80 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT attachment.id AS attachment_id,\n               attachment.session_id,\n               attachment.user_id,\n               session.lab_id,\n               attachment.workspace_id,\n               context.id AS authoring_context_id,\n               attachment.version AS selection_version,\n               attachment.preferred_compute_endpoint_id\n                   AS expected_preferred_compute_endpoint_id,\n               state.authoring_compute_pool_id,\n               COALESCE(state.authoring_pool_version, 0)\n                   AS \"authoring_pool_version!\"\n        FROM session_attachments attachment\n        JOIN athena_sessions session\n          ON session.id = attachment.session_id\n         AND session.lab_id = $1\n        LEFT JOIN session_user_states state\n          ON state.session_id = attachment.session_id\n         AND state.user_id = attachment.user_id\n        JOIN authoring_contexts context\n          ON context.id = attachment.selected_authoring_context_id\n         AND context.lab_id = session.lab_id\n         AND context.workspace_id = attachment.workspace_id\n        JOIN effective_lab_members member\n          ON member.lab_id = session.lab_id\n         AND member.user_id = attachment.user_id\n        JOIN compute_endpoints target_endpoint\n          ON target_endpoint.id = $5\n        JOIN context_materialization_bindings target_binding\n          ON target_binding.authoring_context_id = context.id\n         AND target_binding.compute_endpoint_id = target_endpoint.id\n         AND target_binding.workspace_id = attachment.workspace_id\n         AND target_binding.binding_state = 'active'\n         AND target_binding.released_at IS NULL\n        WHERE attachment.id = $4\n          AND attachment.session_id = $2\n          AND attachment.user_id = $3\n          AND session.archived_at IS NULL\n          AND session.archive_operation_id IS NULL\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "selection_version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "expected_preferred_compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "authoring_compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 9,
+        "name": "authoring_pool_version!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "d885f8fb26f2b95ed8c75e972f66e61e6396b6d4c76100c79e5383d0aefad9cb"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT candidate.id AS \"id!\", candidate.kind AS \"kind!\"\n        FROM UNNEST($2::text[]) AS kinds(kind)\n        CROSS JOIN LATERAL (\n            SELECT id, kind, created_at, transcript_id\n            FROM session_directives\n            WHERE transcript_id = $1 AND status = 'pending' AND kind = kinds.kind\n            ORDER BY created_at, id\n            LIMIT 1\n        ) candidate\n        JOIN session_transcripts transcript ON transcript.id = candidate.transcript_id\n        JOIN athena_sessions session ON session.id = transcript.session_id\n        WHERE transcript.ended_at IS NULL AND session.archived_at IS NULL\n          AND session.archive_operation_id IS NULL\n          AND transcript.lifecycle_generation = session.lifecycle_generation\n        ORDER BY candidate.created_at, candidate.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "kind!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "65d9e355d13dd80ec76e2795df63beb6ec17cae1ca5b5c989b4850cf2e8cdc6c"
+}

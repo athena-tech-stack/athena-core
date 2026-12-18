@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_attempts\n        SET status = $2,\n            resolution = COALESCE($3, resolution),\n            started_at = CASE\n                WHEN $2::varchar = 'running' AND started_at IS NULL THEN $4\n                ELSE started_at\n            END,\n            error_message = $5,\n            effective_cache_key = COALESCE($6, effective_cache_key),\n            pending_expansion = CASE\n                WHEN $9::jsonb IS NOT NULL THEN $9::jsonb\n                ELSE pending_expansion\n            END,\n            -- A terminal callback releases its live dispatch authority and\n            -- scheduler lease, but its placement remains durable execution\n            -- provenance for terminal run projections and debugging.\n            dispatch_id = CASE WHEN $7 THEN NULL ELSE dispatch_id END,\n            dispatch_token = CASE WHEN $7 THEN NULL ELSE dispatch_token END,\n            lease_expires_at = CASE WHEN $7 THEN NULL ELSE $8::timestamptz END,\n            last_observed_at = $4\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Timestamptz",
+        "Text",
+        "Varchar",
+        "Bool",
+        "Timestamptz",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "20539f8dc45666fcb5122ca730d07fc33867354558f0b6bb13d9b78391c10204"
+}

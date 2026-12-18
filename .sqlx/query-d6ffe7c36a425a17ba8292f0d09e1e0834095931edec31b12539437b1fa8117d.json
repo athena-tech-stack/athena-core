@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO code_bundle_uploads (id, lab_id, repo_url, commit_sha, expected_content_hash, expected_size_bytes, storage_key, staging_key, status, created_by) VALUES ($1, $2, 'https://example.test/upload.git', $3, $4, 17, $5, $6, 'pending', $7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d6ffe7c36a425a17ba8292f0d09e1e0834095931edec31b12539437b1fa8117d"
+}

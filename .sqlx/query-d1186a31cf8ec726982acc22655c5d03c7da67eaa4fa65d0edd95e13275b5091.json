@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT event.turn_id, item.turn_id, event.pending_request_id, item.pending_request_id FROM session_events event JOIN session_transcript_items item ON item.source_event_id = event.id WHERE event.id = $1 AND item.id = $2) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d1186a31cf8ec726982acc22655c5d03c7da67eaa4fa65d0edd95e13275b5091"
+}

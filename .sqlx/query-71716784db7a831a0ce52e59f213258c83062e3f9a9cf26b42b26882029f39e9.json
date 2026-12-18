@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT (SELECT status FROM session_directives WHERE id = $1), (SELECT status FROM session_directives WHERE id = $2), (SELECT status FROM session_directives WHERE id = $3), (SELECT status FROM session_transcripts WHERE id = $4)) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "71716784db7a831a0ce52e59f213258c83062e3f9a9cf26b42b26882029f39e9"
+}

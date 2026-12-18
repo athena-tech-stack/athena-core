@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_turns (id, session_id, transcript_id, turn_index, model_id, model_route_id, inference_connection_id, phase, input_tokens, output_tokens, usage_kind, usage_pricing_status, raw_cost_usd, usage_cost_multiplier, effective_cost_usd, created_at) VALUES ($1, $2, $3, 0, $4, $5, $6, 'complete', 1000, 500, 'session', 'priced', 0.0105, 1, 0.0105, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ccd42cf19df4c630c137cf377cb41e6fad4e5e3e865c815c79f7156fd630d074"
+}

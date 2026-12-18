@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.user_id AS \"user_id!\", COALESCE(u.email, '') AS \"email!\", SUM(l.cost_usd)::numeric AS \"cost_usd?\", COUNT(*)::bigint AS \"count!\" FROM usage_ledger l LEFT JOIN users u ON u.id = l.user_id WHERE l.team_id = $1 AND l.created_at >= $2 AND l.created_at <= $3 AND l.user_id IS NOT NULL GROUP BY l.user_id, u.email ORDER BY SUM(l.cost_usd) DESC, l.user_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "email!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "cost_usd?",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 3,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      true,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "cd0de15c77fe6998d205c65690224efcda4b57606dc4a831fe892bbe73f46f04"
+}

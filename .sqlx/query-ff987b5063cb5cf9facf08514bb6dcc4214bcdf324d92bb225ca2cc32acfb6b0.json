@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*)::bigint AS \"value!\" FROM events WHERE run_id = $1 AND event_type = 'attempt_status' AND node_id = 'node-a' AND payload ->> 'status' = 'failed' AND payload ->> 'message' = 'block_failed: callback failed'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ff987b5063cb5cf9facf08514bb6dcc4214bcdf324d92bb225ca2cc32acfb6b0"
+}

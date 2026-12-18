@@ -1,0 +1,47 @@
+[package]
+name = "athena-data-plane"
+description = "Rust data-plane blob-signing domain: S3 sigv4 + GCS v4 presigned URLs for Athena managed artifacts and code bundles."
+
+[package.version]
+workspace = true
+
+[package.edition]
+workspace = true
+
+[package.license]
+workspace = true
+
+[dependencies]
+hmac = "0.12"
+hex = "0.4"
+percent-encoding = "2"
+
+[dependencies.serde]
+workspace = true
+
+[dependencies.serde_json]
+workspace = true
+
+[dependencies.thiserror]
+workspace = true
+
+[dependencies.chrono]
+workspace = true
+
+[dependencies.sha2]
+workspace = true
+
+[dependencies.url]
+workspace = true
+
+[dependencies.rsa]
+version = "0.9"
+features = [
+    "sha2",
+]
+
+[dev-dependencies.tokio]
+workspace = true
+
+[dev-dependencies.reqwest]
+workspace = true

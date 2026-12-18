@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT attempt.id AS \"id!\"\n        FROM unnest($2::text[]) AS dependency(node_id)\n        CROSS JOIN LATERAL (\n            SELECT id FROM execution_attempts\n            WHERE run_id = $1 AND node_id = dependency.node_id\n            ORDER BY attempt_number DESC LIMIT 1\n        ) attempt\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "447e0c23b5a9521f739b24919159ceadb6f4be0f556a86e11a736cc2c2920ffb"
+}

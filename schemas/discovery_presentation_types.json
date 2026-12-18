@@ -1,0 +1,1940 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://athena.local/schemas/discovery-presentation-types.json",
+  "title": "DiscoveryPresentationTypes",
+  "description": "Server-owned REST presentation projections for browser discovery and workflow graph surfaces. ValueExpr is display-only graph data, not an authoring or validation contract; canonical discovery and Workflow IR contracts are Protobuf.",
+  "$defs": {
+    "ConfigRef": {
+      "type": "object",
+      "description": "Browser presentation of the admitted ConfigRef. Canonical declarations and validation belong to Protobuf and Rust.",
+      "required": [
+        "search_path",
+        "config_name"
+      ],
+      "properties": {
+        "search_path": {
+          "type": "string",
+          "description": "Root of the Hydra config tree, relative to the repo root. Point this at the directory containing the primary config when ctx.config should be flat."
+        },
+        "config_name": {
+          "type": "string",
+          "description": "Hydra primary config name relative to search_path, without .yaml. Directory components follow Hydra package semantics and may appear in the composed mapping."
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Hydra override dotlist applied during composition."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResourceSpec": {
+      "type": "object",
+      "description": "Browser presentation of the admitted ResourceSpec. Canonical declarations and validation belong to Protobuf and Rust.",
+      "properties": {
+        "cpu": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Positive CPU demand. Accepts millicores such as '500m' or whole/decimal CPUs such as '0.5' and '2'."
+        },
+        "memory": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional total container RAM reservation/limit, e.g. '4Gi' or '1024Mi'. Omission leaves RAM unreserved."
+        },
+        "shared_memory": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional /dev/shm mount-size ceiling for inter-process communication, e.g. '8Gi'. Independent of memory and not an additive physical RAM pool."
+        },
+        "ephemeral_storage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional temporary local disk requirement for one attempt, e.g. '16Gi'."
+        },
+        "gpu": {
+          "type": "integer",
+          "description": "Number of whole GPUs requested."
+        },
+        "gpu_memory": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Minimum usable VRAM per requested GPU, e.g. '16Gi'. This is not aggregate GPU memory."
+        },
+        "accelerator_class": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional normalized accelerator target, e.g. 'nvidia-l4'. Required when gpu_memory is specified."
+        }
+      },
+      "additionalProperties": false
+    },
+    "BlockEnvironment": {
+      "type": "object",
+      "description": "Browser presentation of the admitted BlockEnvironment. Canonical declarations and validation belong to Protobuf and Rust.",
+      "properties": {
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Container image URI. Required by docker and kubernetes backends; ignored by process execution."
+        },
+        "image_spec": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/ImageSpec"
+            }
+          ],
+          "description": "Buildable container image specification. Used when image is not already set."
+        },
+        "executable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Block worker command prefix on every backend, e.g. ['python'] or ['uv', 'run', 'python']. Athena appends ['-m', 'athena.harness']. Container execution overrides the image ENTRYPOINT and CMD. Discovery uses the separate athena.yaml scanner interpreter."
+        },
+        "resources": {
+          "$ref": "#/$defs/ResourceSpec"
+        },
+        "backends": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "process",
+              "docker",
+              "kubernetes"
+            ]
+          },
+          "description": "Backends this block can run on. The concrete runner is selected at attempt time."
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Plain environment variables injected into the runner."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ImageSpec": {
+      "type": "object",
+      "description": "Browser presentation of the admitted ImageSpec. Canonical declarations and validation belong to Protobuf and Rust.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "dockerfile"
+          ],
+          "description": "Image build specification kind. Only Dockerfile-backed images are supported."
+        },
+        "dockerfile": {
+          "type": "string",
+          "description": "Dockerfile path relative to the repository root."
+        },
+        "context": {
+          "type": "string",
+          "description": "Docker build context path relative to the repository root."
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional Dockerfile build stage target."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Container platform for the built image."
+        },
+        "build_args": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Plain Docker build arguments."
+        },
+        "fingerprint_mode": {
+          "type": "string",
+          "enum": [
+            "context_digest",
+            "commit"
+          ],
+          "description": "How reusable image identity is computed."
+        },
+        "context_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Computed Docker context digest populated during discovery for context_digest mode."
+        }
+      },
+      "additionalProperties": false
+    },
+    "WorkflowValueType": {
+      "type": "string",
+      "description": "Display spelling for a canonical workflow boundary type.",
+      "enum": [
+        "any",
+        "control_value",
+        "artifact_ref",
+        "blob_ref"
+      ]
+    },
+    "WorkflowInputSpec": {
+      "type": "object",
+      "description": "Declared workflow input metadata.",
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/WorkflowValueType"
+            }
+          ],
+          "default": "any"
+        },
+        "required": {
+          "type": "boolean",
+          "default": true
+        },
+        "default": {
+          "$ref": "#/$defs/BrowserLogicalValue",
+          "description": "Canonical browser projection of an explicitly declared default. The property is omitted when no default is declared."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "json_schema": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true,
+          "default": null
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "BrowserIntegerValue": {
+      "type": "object",
+      "description": "Exact arbitrary-precision integer presentation.",
+      "required": [
+        "kind",
+        "decimal"
+      ],
+      "properties": {
+        "kind": {
+          "const": "integer"
+        },
+        "decimal": {
+          "type": "string",
+          "pattern": "^(?:0|-?[1-9][0-9]*)$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrowserInlineBytesValue": {
+      "type": "object",
+      "required": [
+        "kind",
+        "data_base64",
+        "media_type"
+      ],
+      "properties": {
+        "kind": {
+          "const": "inline_bytes"
+        },
+        "data_base64": {
+          "type": "string"
+        },
+        "media_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrowserBlobMetadata": {
+      "type": "object",
+      "required": [
+        "blob_id",
+        "content_digest",
+        "size_bytes",
+        "media_type",
+        "codec"
+      ],
+      "properties": {
+        "blob_id": {
+          "type": "string"
+        },
+        "content_digest": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "media_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "codec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrowserBlobRefValue": {
+      "type": "object",
+      "required": [
+        "kind",
+        "blob_id",
+        "content_digest",
+        "size_bytes",
+        "media_type",
+        "codec"
+      ],
+      "properties": {
+        "kind": {
+          "const": "blob_ref"
+        },
+        "blob_id": {
+          "type": "string"
+        },
+        "content_digest": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "media_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "codec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrowserArtifactRefValue": {
+      "type": "object",
+      "required": [
+        "kind",
+        "artifact_id",
+        "name",
+        "external_uri",
+        "content"
+      ],
+      "properties": {
+        "kind": {
+          "const": "artifact_ref"
+        },
+        "artifact_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "external_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BrowserBlobMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrowserEncodedValue": {
+      "type": "object",
+      "required": [
+        "kind",
+        "codec",
+        "media_type",
+        "schema_uri"
+      ],
+      "properties": {
+        "kind": {
+          "const": "encoded"
+        },
+        "codec": {
+          "type": "string"
+        },
+        "media_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "NamedBrowserLogicalValue": {
+      "type": "object",
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/BrowserLogicalValue"
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrowserObjectValue": {
+      "type": "object",
+      "description": "Ordered browser presentation of one logical object.",
+      "required": [
+        "kind",
+        "fields"
+      ],
+      "properties": {
+        "kind": {
+          "const": "object"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NamedBrowserLogicalValue"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrowserLogicalValue": {
+      "description": "Thin, safe browser presentation of athena.value.v1.Value. Exact integers and authored object order are preserved; EncodedValue payload bodies are intentionally omitted.",
+      "oneOf": [
+        {
+          "const": null
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BrowserLogicalValue"
+          }
+        },
+        {
+          "$ref": "#/$defs/BrowserIntegerValue"
+        },
+        {
+          "$ref": "#/$defs/BrowserObjectValue"
+        },
+        {
+          "$ref": "#/$defs/BrowserInlineBytesValue"
+        },
+        {
+          "$ref": "#/$defs/BrowserBlobRefValue"
+        },
+        {
+          "$ref": "#/$defs/BrowserArtifactRefValue"
+        },
+        {
+          "$ref": "#/$defs/BrowserEncodedValue"
+        },
+        {
+          "$ref": "#/$defs/BrowserStoredListValue"
+        }
+      ]
+    },
+    "LiteralValueExpr": {
+      "type": "object",
+      "description": "Literal workflow value expression.",
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "const": "literal"
+        },
+        "value": {
+          "$ref": "#/$defs/BrowserLogicalValue"
+        }
+      }
+    },
+    "InputValueExpr": {
+      "type": "object",
+      "description": "Workflow input reference expression.",
+      "required": [
+        "type",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "const": "input_ref"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "OutputValueExpr": {
+      "type": "object",
+      "description": "Workflow node output reference expression.",
+      "required": [
+        "type",
+        "node_id",
+        "output_name"
+      ],
+      "properties": {
+        "type": {
+          "const": "output_ref"
+        },
+        "node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output_name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "WorkflowExprOp": {
+      "type": "string",
+      "enum": [
+        "eq",
+        "ne",
+        "lt",
+        "le",
+        "gt",
+        "ge"
+      ]
+    },
+    "ExprValueExpr": {
+      "type": "object",
+      "description": "Expression over workflow values.",
+      "required": [
+        "type",
+        "op",
+        "args"
+      ],
+      "properties": {
+        "type": {
+          "const": "expr"
+        },
+        "op": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/WorkflowExprOp"
+            }
+          ]
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValueExpr"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "ListValueExpr": {
+      "type": "object",
+      "description": "Ordered collection assembled from workflow value expressions.",
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "list"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValueExpr"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "NamedValueExpr": {
+      "type": "object",
+      "description": "One ordered, uniquely named browser expression field.",
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/ValueExpr"
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "ObjectValueExpr": {
+      "type": "object",
+      "description": "Ordered named collection assembled from workflow value expressions.",
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "object"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NamedValueExpr"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "ValueExpr": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/LiteralValueExpr"
+        },
+        {
+          "$ref": "#/$defs/InputValueExpr"
+        },
+        {
+          "$ref": "#/$defs/OutputValueExpr"
+        },
+        {
+          "$ref": "#/$defs/ExprValueExpr"
+        },
+        {
+          "$ref": "#/$defs/ListValueExpr"
+        },
+        {
+          "$ref": "#/$defs/ObjectValueExpr"
+        }
+      ],
+      "description": "Server-projected workflow expression used only for browser display."
+    },
+    "MapLimits": {
+      "type": "object",
+      "description": "Bounds for a workflow map expansion.",
+      "required": [
+        "max_items"
+      ],
+      "properties": {
+        "max_items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "LoopLimits": {
+      "type": "object",
+      "description": "Bounds for a workflow loop.",
+      "required": [
+        "max_iterations"
+      ],
+      "properties": {
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "DagNode": {
+      "type": "object",
+      "description": "One resolved execution-plan node used by browser presentation.",
+      "required": [
+        "id",
+        "file_path",
+        "entrypoint",
+        "label",
+        "environment",
+        "config",
+        "block_key"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for this node in the DAG"
+        },
+        "file_path": {
+          "type": "string",
+          "description": "Path to the block file"
+        },
+        "entrypoint": {
+          "type": "string",
+          "description": "Block class/function identifier"
+        },
+        "code_ref": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/CodeRef"
+            }
+          ],
+          "default": null,
+          "description": "Repository and commit for this node. Compiler resolves this before execution."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable display name from @block(name=...)"
+        },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Secret names required by this block (from @block(secrets=[...]))"
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "uniqueItems": true,
+          "default": [],
+          "description": "Optional declared outputs used for cache/seed completeness checks."
+        },
+        "environment": {
+          "$ref": "#/$defs/BlockEnvironment",
+          "description": "Compiled block execution environment."
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Compiled block configuration."
+        },
+        "block_key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical block key within its repository or discovery source."
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "DagEdge": {
+      "type": "object",
+      "description": "One server-projected workflow graph edge used by browser presentation.",
+      "required": [
+        "from_node",
+        "to_node"
+      ],
+      "properties": {
+        "from_node": {
+          "type": "string"
+        },
+        "from_output": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "to_node": {
+          "type": "string"
+        },
+        "to_input": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      }
+    },
+    "DagSpec": {
+      "type": "object",
+      "description": "Resolved execution-plan graph used by browser presentation.",
+      "required": [
+        "nodes"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DagNode"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DagEdge"
+          },
+          "default": []
+        }
+      }
+    },
+    "CodeRef": {
+      "type": "object",
+      "description": "Code selection for a node or run default.",
+      "required": [
+        "repo_url",
+        "commit_sha"
+      ],
+      "properties": {
+        "repo_url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Repository identity for this code"
+        },
+        "commit_sha": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pinned commit SHA. The compiler resolves this before execution."
+        }
+      },
+      "additionalProperties": false,
+      "x-pydantic-config": {
+        "extra": "forbid",
+        "frozen": true
+      }
+    },
+    "InputSpec": {
+      "type": "object",
+      "description": "Declared input metadata for a discovered block.",
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "WorkflowExpanderProjection": {
+      "type": "object",
+      "description": "Canonical expander metadata projected for graph inspection without reparsing raw IR payloads.",
+      "properties": {
+        "workflow_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "item_arg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "collection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "continue_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NamedValueExpr"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "next_state": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NamedValueExpr"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MapLimits"
+            },
+            {
+              "$ref": "#/$defs/LoopLimits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      }
+    },
+    "WorkflowGraphNode": {
+      "type": "object",
+      "description": "One top-level workflow graph node used for static workflow display.",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "entrypoint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "file_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "code_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "input_exprs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NamedValueExpr"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Canonical ordered input bindings projected for graph inspection and config-panel rendering.",
+          "x-python-exclude-if-none": true
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "leaf",
+            "expander",
+            null
+          ],
+          "default": null
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "visual_kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "call",
+            "branch",
+            "map",
+            "loop",
+            null
+          ],
+          "default": null
+        },
+        "child_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": null,
+          "description": "Number of immediate body nodes for an inline-body expander (branch/map/loop); null for leaves and call expanders."
+        },
+        "expander": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkflowExpanderProjection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Canonical expander metadata projected for browser inspection; null for leaf nodes.",
+          "x-python-exclude-if-none": true
+        },
+        "inline_bodies": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/WorkflowInlineBodyProjection"
+          },
+          "default": null,
+          "description": "Projected inline workflow bodies owned by this expander, including the nested canonical static graph.",
+          "x-python-exclude-if-none": true
+        },
+        "authored_code_selector": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthoredCodeSelector"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit call source. Omission means the call inherits the containing workflow source."
+        },
+        "block_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Canonical block key for a block-call node; null for expanders."
+        }
+      }
+    },
+    "WorkflowInlineBodyProjection": {
+      "type": "object",
+      "description": "Projected inline workflow body owned by one expander node.",
+      "required": [
+        "label",
+        "graph"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "graph": {
+          "$ref": "#/$defs/WorkflowGraphProjection"
+        }
+      }
+    },
+    "WorkflowGraphProjection": {
+      "type": "object",
+      "description": "Top-level static workflow graph used for discovery and run display.",
+      "properties": {
+        "scope_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Input names local to this projected graph scope, such as map item arguments or loop state names."
+        },
+        "interface_inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkflowInputSpec"
+          },
+          "default": [],
+          "description": "Declared root workflow inputs projected with the graph for display and launch forms."
+        },
+        "interface_outputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "uniqueItems": true,
+          "default": [],
+          "description": "Declared root workflow outputs projected with the graph for display surfaces."
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkflowGraphNode"
+          },
+          "default": []
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DagEdge"
+          },
+          "default": []
+        }
+      }
+    },
+    "DiscoverySourceId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque correlation identity returned with one discovery inspection. Published refs remain structural input selectors.",
+      "pattern": "^(?:attachment:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|published:.+@.+)$"
+    },
+    "DiscoverySource": {
+      "description": "One attachment or immutable published repo surface contributing discovery.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/AttachmentDiscoverySource"
+        },
+        {
+          "$ref": "#/$defs/PublishedDiscoverySource"
+        }
+      ]
+    },
+    "AttachmentDiscoverySource": {
+      "type": "object",
+      "description": "One active or inactive attachment surface contributing discovery to a lab.",
+      "required": [
+        "source_id",
+        "source_kind",
+        "workspace_id",
+        "attachment_id",
+        "availability",
+        "availability_label",
+        "availability_tone",
+        "is_active",
+        "can_edit_config",
+        "sdk_versions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/DiscoverySourceId"
+        },
+        "source_kind": {
+          "type": "string",
+          "const": "attachment"
+        },
+        "workspace_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "workspace_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "repo_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "attachment_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "branch_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "commit_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "is_dirty": {
+          "type": "boolean",
+          "default": false
+        },
+        "availability": {
+          "type": "string"
+        },
+        "availability_label": {
+          "type": "string"
+        },
+        "availability_tone": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "can_edit_config": {
+          "type": "boolean"
+        },
+        "sdk_versions": {
+          "type": "object",
+          "description": "Exact project-installed Athena SDK version reported by each language scanner on this source.",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": {}
+        },
+        "inspector_availability": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "pending",
+            "unavailable",
+            "error"
+          ],
+          "description": "Inspector preparation state independent of Python discovery and Git cleanliness."
+        },
+        "inspector_binding_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "inspector_error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "PublishedDiscoverySource": {
+      "type": "object",
+      "description": "One exact immutable lab-published discovery snapshot.",
+      "required": [
+        "source_id",
+        "source_kind",
+        "repo_url",
+        "commit_sha",
+        "is_dirty",
+        "availability",
+        "availability_label",
+        "availability_tone",
+        "is_active",
+        "can_edit_config",
+        "sdk_versions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/DiscoverySourceId"
+        },
+        "source_kind": {
+          "type": "string",
+          "const": "published_ref"
+        },
+        "workspace_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "repo_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "commit_sha": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_dirty": {
+          "const": false
+        },
+        "availability": {
+          "type": "string",
+          "const": "effective_published"
+        },
+        "availability_label": {
+          "type": "string"
+        },
+        "availability_tone": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "can_edit_config": {
+          "const": false
+        },
+        "sdk_versions": {
+          "type": "object",
+          "description": "Exact project-installed Athena SDK version captured by each language scanner.",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": {}
+        }
+      },
+      "x-pydantic-config": {
+        "extra": "forbid"
+      }
+    },
+    "SurfaceDiscoveredBlock": {
+      "type": "object",
+      "description": "A discovered block annotated with its contributing repo surface.",
+      "required": [
+        "name",
+        "file_path",
+        "entrypoint",
+        "source_id",
+        "block_key"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "file_path": {
+          "type": "string"
+        },
+        "entrypoint": {
+          "type": "string",
+          "description": "Canonical execution entrypoint identifier for this block."
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InputSpec"
+          },
+          "default": []
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "config": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/ConfigRef"
+            }
+          ],
+          "default": null
+        },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "environment": {
+          "$ref": "#/$defs/BlockEnvironment",
+          "default": {},
+          "description": "Portable execution environment declared by @block(environment=...)."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "language": {
+          "type": "string",
+          "default": "python"
+        },
+        "source_id": {
+          "$ref": "#/$defs/DiscoverySourceId"
+        },
+        "block_key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical block key within its repository or discovery source."
+        }
+      }
+    },
+    "SurfaceDiscoveredWorkflow": {
+      "type": "object",
+      "description": "A discovered workflow annotated with its contributing repo surface.",
+      "required": [
+        "name",
+        "file_path",
+        "workflow_key",
+        "graph",
+        "source_id"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "file_path": {
+          "type": "string"
+        },
+        "workflow_key": {
+          "type": "string",
+          "description": "Canonical workflow key within the contributing discovery source.",
+          "minLength": 1
+        },
+        "graph": {
+          "$ref": "#/$defs/WorkflowGraphProjection"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "language": {
+          "type": "string",
+          "default": "python"
+        },
+        "source_id": {
+          "$ref": "#/$defs/DiscoverySourceId"
+        }
+      }
+    },
+    "BlockConfigEntry": {
+      "type": "object",
+      "description": "A block config blob annotated with its contributing repo surface.",
+      "required": [
+        "block_key",
+        "config",
+        "source_id"
+      ],
+      "properties": {
+        "block_key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical block identity key in '<file_path>:<entrypoint>' form."
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "config_ref": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/ConfigRef"
+            }
+          ],
+          "default": null,
+          "x-python-exclude-if-none": true
+        },
+        "is_composed": {
+          "type": "boolean",
+          "default": false
+        },
+        "source_id": {
+          "$ref": "#/$defs/DiscoverySourceId"
+        }
+      }
+    },
+    "SurfaceInspector": {
+      "type": "object",
+      "description": "A discovered inspector annotated with its contributing repo surface.",
+      "required": [
+        "name",
+        "source_id"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "entry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "multi_run": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "default": null
+        },
+        "build_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "build_error": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "build_log": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "source_id": {
+          "$ref": "#/$defs/DiscoverySourceId"
+        },
+        "bundle_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Exact immutable prepared bundle, including supporting assets. A failed rebuild may retain the previous successful revision."
+        }
+      }
+    },
+    "SurfaceDiscoveryIssue": {
+      "type": "object",
+      "description": "A discovery issue annotated with its contributing repo surface.",
+      "required": [
+        "message",
+        "source_id"
+      ],
+      "properties": {
+        "stage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "severity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "message": {
+          "type": "string"
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "hint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "recoverable": {
+          "type": "boolean",
+          "default": false
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "interpreter": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "function": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "functions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "default": null
+        },
+        "traceback": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "source_id": {
+          "$ref": "#/$defs/DiscoverySourceId"
+        }
+      },
+      "x-python-methods": [
+        "def __getitem__(self, key: str) -> Any:",
+        "    return getattr(self, key)",
+        "",
+        "def get(self, key: str, default: Any = None) -> Any:",
+        "    return getattr(self, key, default)",
+        "",
+        "def __contains__(self, key: object) -> bool:",
+        "    return isinstance(key, str) and getattr(self, key, None) is not None"
+      ]
+    },
+    "SurfaceBlockRegistry": {
+      "type": "object",
+      "description": "Merged block registry for a surface discovery response.",
+      "required": [
+        "workspace"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "default": "3.0"
+        },
+        "language": {
+          "type": "string",
+          "default": "merged"
+        },
+        "workspace": {
+          "type": "string"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SurfaceDiscoveredBlock"
+          },
+          "default": []
+        },
+        "workflows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SurfaceDiscoveredWorkflow"
+          },
+          "default": []
+        }
+      }
+    },
+    "SurfaceDiscoveryResponse": {
+      "type": "object",
+      "description": "Merged discovery payload spanning the active repo surfaces for one discovery subject.",
+      "required": [
+        "registry"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiscoverySource"
+          },
+          "default": []
+        },
+        "registry": {
+          "$ref": "#/$defs/SurfaceBlockRegistry"
+        },
+        "block_configs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BlockConfigEntry"
+          },
+          "default": []
+        },
+        "inspectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SurfaceInspector"
+          },
+          "default": []
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SurfaceDiscoveryIssue"
+          },
+          "default": []
+        }
+      }
+    },
+    "AuthoredCodeSelector": {
+      "description": "Explicit repository and branch or commit authored on a call; independent of its resolved code_ref.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/AuthoredBranchCodeSelector"
+        },
+        {
+          "$ref": "#/$defs/AuthoredCommitCodeSelector"
+        }
+      ]
+    },
+    "AuthoredBranchCodeSelector": {
+      "type": "object",
+      "required": [
+        "repo_url",
+        "branch_name"
+      ],
+      "properties": {
+        "repo_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch_name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "AuthoredCommitCodeSelector": {
+      "type": "object",
+      "required": [
+        "repo_url",
+        "commit_sha"
+      ],
+      "properties": {
+        "repo_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrowserStoredListValue": {
+      "type": "object",
+      "description": "Stored list metadata with an exact item count; storage identity and item payloads are omitted.",
+      "required": [
+        "kind",
+        "item_count"
+      ],
+      "properties": {
+        "kind": {
+          "const": "stored_list"
+        },
+        "item_count": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

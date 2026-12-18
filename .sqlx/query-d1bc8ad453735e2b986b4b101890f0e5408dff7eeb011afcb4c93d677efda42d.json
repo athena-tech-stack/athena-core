@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT\n                r.id,\n                r.lab_id,\n                r.name,\n                r.description,\n                r.actions,\n                r.created_at,\n                r.updated_at,\n                (\n                    (SELECT count(*) FROM lab_members lm WHERE lm.custom_role_id = r.id)\n                    + (SELECT count(*) FROM labs l WHERE l.default_team_custom_role_id = r.id)\n                    + (SELECT count(*) FROM api_credentials ac WHERE ac.custom_role_id = r.id AND ac.revoked_at IS NULL)\n                    + (SELECT count(*) FROM session_transcripts st WHERE st.authority_custom_role_id = r.id)\n                    + (SELECT count(*) FROM runs rn WHERE rn.authority_custom_role_id = r.id)\n                ) AS \"usage_count!\"\n            FROM lab_roles r\n            WHERE r.lab_id = $1\n            ORDER BY r.name ASC\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "actions",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "usage_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "d1bc8ad453735e2b986b4b101890f0e5408dff7eeb011afcb4c93d677efda42d"
+}

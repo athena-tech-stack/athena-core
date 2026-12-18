@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT artifact_id FROM run_input_lineage WHERE run_id = $1 AND input_path = '/dataset'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "artifact_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "af4987b97ee6e2e728e0a47ade71053c250d963ec42db9264905b3beda15989c"
+}

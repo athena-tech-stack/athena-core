@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT context.branch_name AS \"current_branch?\",\n                   observation.observed_head_sha AS last_commit_sha,\n                   observation.observed_is_dirty AS \"is_dirty?\",\n                   mount.local_path,\n                   mount.canonical_remote_name\n            FROM compute_endpoint_repository_mounts mount\n            JOIN compute_endpoints endpoint\n              ON endpoint.id = mount.compute_endpoint_id\n            LEFT JOIN context_materialization_bindings binding\n              ON binding.compute_endpoint_id = mount.compute_endpoint_id\n             AND binding.workspace_id = mount.workspace_id\n             AND binding.binding_kind = 'repository_root'\n             AND binding.binding_state = 'active'\n             AND binding.released_at IS NULL\n            LEFT JOIN authoring_contexts context\n              ON context.id = binding.authoring_context_id\n            LEFT JOIN context_materialization_observations observation\n              ON observation.materialization_binding_id = binding.id\n             AND observation.authoring_context_id = binding.authoring_context_id\n             AND observation.connection_generation = endpoint.connection_generation\n            WHERE mount.compute_endpoint_id = $1 AND mount.workspace_id = $2\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "current_branch?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "last_commit_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_dirty?",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "local_path",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "canonical_remote_name",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "503a41f31617e74bc4aef7e2936ab6905f4558435f5e198ab3805d8d3c7b3b10"
+}

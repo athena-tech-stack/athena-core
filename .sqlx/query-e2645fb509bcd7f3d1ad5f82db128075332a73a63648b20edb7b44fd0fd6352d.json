@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT transcript.id AS agent_id,\n                   transcript.session_id,\n                   session.lab_id,\n                   transcript.user_id,\n                   transcript.controller_run_id,\n                   transcript.controller_node_id,\n                   (session.archived_at IS NULL AND session.archive_operation_id IS NULL) AS \"session_is_active!\"\n            FROM session_transcripts transcript\n            JOIN athena_sessions session ON session.id = transcript.session_id\n            WHERE transcript.id = $1\n              AND transcript.session_id = $2\n            FOR UPDATE OF transcript\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "agent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "controller_run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "controller_node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "session_is_active!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "e2645fb509bcd7f3d1ad5f82db128075332a73a63648b20edb7b44fd0fd6352d"
+}

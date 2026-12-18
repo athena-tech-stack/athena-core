@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE published_branch_heads SET commit_sha = $2 WHERE lab_id = $1 AND repo_id = ( SELECT repo_id FROM authoring_contexts WHERE id = $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8006f0b3725634263300dfc9becb9d2868a7bc6cc1ea90ee8e612e803505ad02"
+}

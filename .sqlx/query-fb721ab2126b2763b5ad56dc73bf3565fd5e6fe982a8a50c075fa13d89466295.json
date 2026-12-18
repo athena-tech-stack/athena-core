@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_pending_requests SET state = 'resolved', resolved_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fb721ab2126b2763b5ad56dc73bf3565fd5e6fe982a8a50c075fa13d89466295"
+}

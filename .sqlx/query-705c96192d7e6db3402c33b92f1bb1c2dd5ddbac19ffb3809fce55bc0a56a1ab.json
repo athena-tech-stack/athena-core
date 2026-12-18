@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO team_storage_usage (id, team_id, managed_blob_bytes) VALUES ($1, $2, 0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "705c96192d7e6db3402c33b92f1bb1c2dd5ddbac19ffb3809fce55bc0a56a1ab"
+}

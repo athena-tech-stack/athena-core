@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE runs SET status = 'running', failure = NULL, held_nodes = '{}'::jsonb WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ffdbc70f8a42ef6aa242e6c4dc5d7877635b1724687c6262c13336ff71b5c6dd"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT\n             route.id AS route_id, route.thinking_options,\n             model.id AS model_id,\n             model.model_key,\n             model.name AS model_name,\n             model.label AS model_label,\n             model.description AS model_description,\n             connection.id AS connection_id,\n             connection.name AS connection_name,\n             connection.scope AS connection_scope,\n             route.adapter,\n             connection.endpoint_url,\n             connection.auth_mode,\n             connection.auth_header_name,\n             connection.secret_source,\n             connection.secret_env_var,\n             connection.encrypted_credential,\n             model.context_window_tokens,\n             model.auto_compact_input_tokens,\n             route.sort_order AS route_sort_order,\n             model.sort_order AS model_sort_order\n           FROM model_routes route\n           JOIN models model ON model.id = route.model_id\n           JOIN inference_connections connection\n             ON connection.id = route.inference_connection_id\n           WHERE (model.scope = 'installation' OR model.team_id = $1)\n             AND (connection.scope = 'installation' OR connection.team_id = $1)\n             AND model.is_active = true\n             AND model.is_manifest_present = true\n             AND connection.is_active = true\n             AND route.is_active = true\n           ORDER BY model.sort_order, route.sort_order, model.label, connection.name, route.id) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "12b4494f2a2b52d3ac271b5234fd894d802dceed41565b99416f937b41465396"
+}

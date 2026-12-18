@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE published_branch_heads SET commit_sha = $1 WHERE lab_id = $2 AND repo_id = $3 AND branch_name = 'feature'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cbe72c289f3878696facd9d251dfc988702e39cec19563c0cbefe98ed3039632"
+}

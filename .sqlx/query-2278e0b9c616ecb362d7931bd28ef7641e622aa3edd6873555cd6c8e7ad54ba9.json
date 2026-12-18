@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO core_control_idempotency_keys\n          (request_id, command_kind, command_scope, run_id, result, created_at)\n        VALUES ($1, 'create_prepared_run', $2, $3, $4, $5)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Jsonb",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2278e0b9c616ecb362d7931bd28ef7641e622aa3edd6873555cd6c8e7ad54ba9"
+}

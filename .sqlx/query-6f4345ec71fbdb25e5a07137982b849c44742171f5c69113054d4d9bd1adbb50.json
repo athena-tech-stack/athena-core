@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_placement_intents SET target_materialization_binding_id = $2, status = 'succeeded', lease_expires_at = NULL, completed_at = now(), updated_at = now() WHERE id = $1 AND status = 'dispatching'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6f4345ec71fbdb25e5a07137982b849c44742171f5c69113054d4d9bd1adbb50"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE model_route_pricing SET input_rate_per_m = 42, updated_at = now() WHERE model_route_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3b2614088e277fc1e1251102712ad970b2859909de4a993f4d8fb6180cf4359b"
+}

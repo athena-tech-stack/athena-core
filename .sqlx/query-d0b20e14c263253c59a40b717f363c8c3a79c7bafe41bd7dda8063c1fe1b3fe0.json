@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT policy.applied_sequence = head.available_sequence AS \"caught_up!\"\n        FROM run_policy_state policy\n        JOIN run_event_heads head ON head.run_id = policy.run_id\n        WHERE policy.run_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "caught_up!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d0b20e14c263253c59a40b717f363c8c3a79c7bafe41bd7dda8063c1fe1b3fe0"
+}

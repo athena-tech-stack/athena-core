@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH nodes AS (\n            SELECT root.key AS node_id, root.value AS node\n            FROM compiled_execution_plans plan\n            CROSS JOIN LATERAL jsonb_each(plan.payload -> 'execution') root\n            WHERE plan.run_id = $1\n            UNION ALL\n            SELECT node_id, materialized_node AS node\n            FROM execution_attempts\n            WHERE run_id = $1 AND materialized_node IS NOT NULL\n        )\n        SELECT DISTINCT node_id AS \"node_id!\",\n            node #>> '{kind,role}' AS role,\n            node #>> '{code_ref,repo_url}' AS repo_url,\n            node #>> '{kind,spec,block_key}' AS block_key\n        FROM nodes ORDER BY \"node_id!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "node_id!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "repo_url",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "block_key",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "369c0e0cd739b49865e0bbb181b1745a29e9a852afeb0edc8050d99d737d0121"
+}

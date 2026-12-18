@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT id, owner_kind, created_by, execution_attempt_id, status FROM artifact_uploads WHERE id = ANY($1) ORDER BY id) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9ed966a17084ebafb06ee14a85eee1c188857482ff5517342f212e7a36bfe492"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding.id FROM session_attachment_initialization_intents intent JOIN context_materialization_bindings binding ON binding.id = intent.id AND binding.authoring_context_id = intent.authoring_context_id AND binding.compute_endpoint_id = intent.target_compute_endpoint_id AND binding.workspace_id = intent.workspace_id AND binding.binding_kind = 'managed_worktree' AND binding.binding_state = 'active' AND binding.released_at IS NULL WHERE intent.id = $1 AND intent.command_id = $2 AND intent.claim_token = $3 AND intent.status = 'succeeded'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "4b214873cf971c1db936a60a4dc8f203a3a5243cc9c16064be4bf979cc169867"
+}

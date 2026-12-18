@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO authoring_contexts (\n                    id, lab_id, workspace_id, repo_id,\n                    repo_url, branch_name, display_name, created_at\n                )\n                VALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n                ON CONFLICT (workspace_id, branch_name) WHERE retired_at IS NULL DO UPDATE SET\n                    lab_id = EXCLUDED.lab_id,\n                    repo_id = EXCLUDED.repo_id,\n                    repo_url = EXCLUDED.repo_url,\n                    display_name = EXCLUDED.display_name,\n                    updated_at = EXCLUDED.created_at\n                WHERE authoring_contexts.lab_id = EXCLUDED.lab_id\n                  AND authoring_contexts.repo_id = EXCLUDED.repo_id\n                RETURNING id\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "64b5bea929b78f020e08d8fd2cc7439a2d3ad23e3df03fd10759c2f999743273"
+}

@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT item_index, child_node_ids, outputs FROM execution_map_items WHERE parent_attempt_id = $1 AND item_index > $2 ORDER BY item_index LIMIT $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "item_index",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "child_node_ids",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 2,
+        "name": "outputs",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2878bb4edf14d95b63c1253c181291a398ce09bde47e3abe43409b28ff3ff5e8"
+}

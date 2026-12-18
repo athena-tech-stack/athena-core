@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT content_hash AS \"content_hash!\", storage_key AS \"storage_key!\",\n               size_bytes AS \"size_bytes!\"\n        FROM code_bundles\n        WHERE lab_id = $1\n        ORDER BY content_hash, id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "content_hash!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "storage_key!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "size_bytes!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "978d61635c078d734ade60af23a5d108f9fc9e7046b072943f482e10c3538459"
+}

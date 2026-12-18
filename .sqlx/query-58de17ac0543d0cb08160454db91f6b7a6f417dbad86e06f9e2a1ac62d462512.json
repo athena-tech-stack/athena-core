@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE kubernetes_dispatches dispatch SET cleanup_requested_at = now() WHERE dispatch.compute_endpoint_id = $1 AND dispatch.cleanup_requested_at IS NULL AND NOT EXISTS (SELECT 1 FROM execution_attempts attempt JOIN runs run ON run.id = attempt.run_id WHERE attempt.id = dispatch.execution_attempt_id AND attempt.dispatch_id = dispatch.dispatch_id AND attempt.status IN ('dispatched', 'running') AND run.status IN ('running', 'paused'))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "58de17ac0543d0cb08160454db91f6b7a6f417dbad86e06f9e2a1ac62d462512"
+}

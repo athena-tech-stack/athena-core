@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachments SET selected_authoring_context_id = $3, preferred_compute_endpoint_id = NULL, seed_commit_sha = NULL, version = $4, updated_at = now() WHERE id = $1 AND user_id = $2 AND version = $5",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a911bb0e9b907c73d5ab0c24d4fa92a5a88246c67759757d23ac2ab32f857179"
+}

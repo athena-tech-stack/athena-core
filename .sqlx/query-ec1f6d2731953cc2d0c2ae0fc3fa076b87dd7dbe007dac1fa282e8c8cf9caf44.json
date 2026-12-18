@@ -1,0 +1,61 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT process.id, process.attachment_id, process.state, process.tty, process.exit_code, process.created_at, process.updated_at FROM session_process_sessions process JOIN session_attachments attachment ON attachment.id = process.attachment_id AND attachment.session_id = process.session_id WHERE process.session_id = $1 AND attachment.user_id = $2 AND process.transcript_id IS NULL AND process.start_turn_call_id IS NULL ORDER BY process.created_at DESC, process.id DESC LIMIT $3 OFFSET $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "state",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "tty",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "exit_code",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "ec1f6d2731953cc2d0c2ae0fc3fa076b87dd7dbe007dac1fa282e8c8cf9caf44"
+}

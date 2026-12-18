@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_policy_state SET applied_sequence = $2, retry_count = 0, retry_after = NULL, last_error = NULL, last_error_at = NULL WHERE run_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "66d10dd972da1e8ce1ae9584b3b454e86e437a9456fda143d5c72b4c8a83e6c6"
+}

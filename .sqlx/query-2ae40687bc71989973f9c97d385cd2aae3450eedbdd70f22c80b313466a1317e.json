@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET model_route_id = $2, approval_mode = 'skip', controller_run_id = NULL, controller_node_id = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2ae40687bc71989973f9c97d385cd2aae3450eedbdd70f22c80b313466a1317e"
+}

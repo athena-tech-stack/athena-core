@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM inspector_bundles WHERE lab_id = $1 AND revision = $2 AND lease_id = $3 AND lease_expires_at > now() AND status = 'deleting' RETURNING size_bytes, accounted",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "size_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "accounted",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "becd2dbd0e0ebff1c28e9bae42309b4dcbf99aaca646638e733a3ea3a9f4c86a"
+}

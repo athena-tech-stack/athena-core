@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO gates (id, run_id, created_by, name, source, predicate, actions, budget, active_from_sequence) VALUES ($1, $2, $3, 'Reference gate', 'runtime', '{}', '[{\"action\":\"pause\"}]', 0, 1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6fbadcd0ff7bfedede97b07481d69f3099f1a6785b5df720fdacaa6d642ac11e"
+}

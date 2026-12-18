@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT revision FROM inspector_bundles WHERE lab_id = $1 AND revision = $2 AND status = 'ready' FOR SHARE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "revision",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d2b589e18c45f369674d71be7ee89452b1b14a52c745f23cb6fc93e8c53e21d1"
+}

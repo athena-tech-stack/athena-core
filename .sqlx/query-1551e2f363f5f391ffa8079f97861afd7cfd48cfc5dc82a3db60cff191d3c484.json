@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.discovery_payload, s.commit_sha FROM published_snapshots s JOIN published_branch_heads h ON h.lab_id = s.lab_id AND h.repo_id = s.repo_id AND h.commit_sha = s.commit_sha WHERE s.lab_id = $1 AND s.repo_id = $2 AND h.branch_name = $3 LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "discovery_payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "commit_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "1551e2f363f5f391ffa8079f97861afd7cfd48cfc5dc82a3db60cff191d3c484"
+}

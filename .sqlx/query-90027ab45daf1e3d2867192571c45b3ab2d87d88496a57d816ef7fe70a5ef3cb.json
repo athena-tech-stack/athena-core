@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.user_id, transcript.model_route_id, route.quota_pool_key, connection.scope, (source.status = 'processing' AND source.kind <> 'interrupt' AND NOT EXISTS ( SELECT 1 FROM session_directives interrupt WHERE interrupt.transcript_id = transcript.id AND interrupt.kind = 'interrupt' AND interrupt.status IN ('pending', 'processing') )) AS \"allowed!\" FROM session_transcripts transcript JOIN model_routes route ON route.id = transcript.model_route_id JOIN inference_connections connection ON connection.id = route.inference_connection_id JOIN session_directives source ON source.id = $2 AND source.transcript_id = transcript.id WHERE transcript.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "model_route_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "quota_pool_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "scope",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "allowed!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "90027ab45daf1e3d2867192571c45b3ab2d87d88496a57d816ef7fe70a5ef3cb"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT head.commit_sha FROM authoring_contexts context JOIN published_branch_heads head ON head.lab_id = context.lab_id AND head.repo_id = context.repo_id AND head.branch_name = context.branch_name WHERE context.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "commit_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "dbd30825edeb56849a32c90f72f78a28051502384af5ef5aa772ef802c6990ca"
+}

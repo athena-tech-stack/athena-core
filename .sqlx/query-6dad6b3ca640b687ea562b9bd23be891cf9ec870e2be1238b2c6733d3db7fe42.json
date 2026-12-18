@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE session_transcript_items item SET visible_to_model = false\n        FROM session_turn_calls call, session_turns turn\n        WHERE call.turn_id = turn.id\n          AND turn.transcript_id = ANY($1)\n          AND item.turn_id = turn.id\n          AND call.state IN ('abandoned', 'failed')\n          AND NOT EXISTS (\n              SELECT 1 FROM session_transcript_items result\n              WHERE result.turn_call_id = call.id AND result.kind = 'tool_result'\n          )\n          AND (\n              (item.kind = 'tool_call' AND item.turn_call_id = call.id)\n              OR (\n                  item.kind = 'model_provider_replay'\n                  AND item.payload->>'adapter' = 'openai_chat_completions'\n                  AND item.payload->'provider_payload'->>'type' = 'tool_call_extra_content'\n                  AND item.payload->'provider_payload'->>'tool_call_id' = call.tool_use_id\n              )\n          )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6dad6b3ca640b687ea562b9bd23be891cf9ec870e2be1238b2c6733d3db7fe42"
+}

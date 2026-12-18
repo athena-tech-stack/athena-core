@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO lab_members (id, lab_id, user_id, role, created_at) VALUES ($1, $2, $3, 'viewer', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "02fa670dda9ce132db5775da36c214650e46fd3101da81e424f9fc235b7844fc"
+}

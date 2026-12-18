@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM kubernetes_dispatches WHERE compute_endpoint_id = ANY($1) AND cleanup_completed_at IS NULL) AS \"pending!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "pending!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "459d7d3156caec88cbda14a34b200cbd0ab04c6048aaea87fb0677b4e2774240"
+}

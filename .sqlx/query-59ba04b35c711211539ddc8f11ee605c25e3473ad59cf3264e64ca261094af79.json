@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inference_admission_requests (id, pool_key, transcript_id, directive_id, claim_token, route_id, user_id, estimated_tokens, admitted_at) SELECT $1, quota.key, transcript.id, $3, $4, route.id, transcript.user_id, quota.tokens_per_minute - 200000, clock_timestamp() FROM session_transcripts transcript JOIN model_routes route ON route.id = transcript.model_route_id JOIN inference_quota_pools quota ON quota.key = route.quota_pool_key WHERE transcript.id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "59ba04b35c711211539ddc8f11ee605c25e3473ad59cf3264e64ca261094af79"
+}

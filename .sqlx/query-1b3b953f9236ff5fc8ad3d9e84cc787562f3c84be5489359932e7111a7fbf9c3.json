@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT execution_attempt_id, request_id, input_schema FROM run_block_pause_requests\n         WHERE run_id = $1 AND resolved_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "request_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "input_schema",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "1b3b953f9236ff5fc8ad3d9e84cc787562f3c84be5489359932e7111a7fbf9c3"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO runtime_call_input_uploads (\n            upload_id,\n            parent_execution_attempt_id,\n            call_key,\n            input_name,\n            created_at\n        )\n        VALUES ($1, $2, $3, $4, now())\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7e309e430b44276217182c8b4dae88740bd59845c1720b65888b4cfe49a9106b"
+}

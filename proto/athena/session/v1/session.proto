@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package athena.session.v1;
+
+import "athena/common/v1/errors.proto";
+import "athena/session/v1/agent.proto";
+import "athena/session/v1/repo.proto";
+
+// SessionRepoAuthoringState classifies the caller-private selected authoring
+// surface without exposing placement, endpoint, binding, or local-path facts.
+enum SessionRepoAuthoringState {
+  SESSION_REPO_AUTHORING_STATE_UNSPECIFIED = 0;
+  SESSION_REPO_AUTHORING_STATE_UNKNOWN = 1;
+  SESSION_REPO_AUTHORING_STATE_AVAILABLE = 2;
+  SESSION_REPO_AUTHORING_STATE_UNAVAILABLE = 3;
+}
+
+// SessionRepoAuthoringProjection is a generation-fenced observation of the
+// exact selected/preferred binding when one is available. Presence preserves
+// the difference between a clean false value and a missing observation.
+message SessionRepoAuthoringProjection {
+  SessionRepoAuthoringState state = 1;
+  optional string head_sha = 2;
+  optional bool dirty = 3;
+  // Current caller-private attachment selection's recorded preparation failure.
+  // Absent once the checkout is available or the attachment selection changes.
+  athena.common.v1.Failure preparation_failure = 4;
+}
+
+// SessionRepo is the caller's ordered, private repository handle in a shared
+// Session. id is exactly the durable attachment UUID.
+message SessionRepo {
+  string id = 1;
+  uint32 position = 2;
+  Repo repo = 3;
+  string branch_name = 4;
+  optional string seed_branch_name = 5;
+  uint64 selection_version = 6;
+  SessionRepoAuthoringProjection authoring = 7;
+}
+
+// Session is one ordinary lab-visible collaboration container hydrated with
+// only the authenticated caller's private ordered repository handles.
+message Session {
+  reserved 4;
+  reserved "wake_enabled";
+
+  string id = 1;
+  string title = 2;
+  repeated SessionRepo repos = 3;
+  optional string authoring_compute_pool_id = 5;
+  int32 authoring_pool_version = 6;
+}
+
+// SessionOrigin is the exact shared Session and caller-private Agent proven by
+// an attempt-scoped action capability. It has no latest-agent fallback.
+message SessionOrigin {
+  Session session = 1;
+  Agent agent = 2;
+}

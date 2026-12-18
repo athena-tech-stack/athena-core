@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE runs\n        SET launch_source = $2,\n            workflow_key = $3,\n            failure = NULL\n        WHERE id = $1 AND status = 'preparing'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "22890bb955f74d398c6a68e9fadfbf09297de4154047469e6eeda1d066e0bac9"
+}

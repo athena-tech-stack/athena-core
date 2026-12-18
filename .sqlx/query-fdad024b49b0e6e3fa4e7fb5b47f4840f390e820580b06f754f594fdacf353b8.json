@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT runs.status, runs.lab_id, runs.launch_source, runs.run_number,\n               runs.principal_user_id AS \"principal_user_id!\",\n               runs.launch_session_id\n        FROM runs\n        WHERE runs.id = $1\n        FOR UPDATE OF runs\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "launch_source",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 3,
+        "name": "run_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "principal_user_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "launch_session_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "fdad024b49b0e6e3fa4e7fb5b47f4840f390e820580b06f754f594fdacf353b8"
+}

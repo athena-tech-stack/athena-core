@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE code_bundle_uploads\n                SET status = 'abandoning', promotion_claim_id = $2,\n                    promotion_claim_expires_at = $3\n                WHERE id = $1 AND status = $4\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "81241f72d2e256517935d3758fac968272bf1a2ab6089d417912aec100aff14d"
+}

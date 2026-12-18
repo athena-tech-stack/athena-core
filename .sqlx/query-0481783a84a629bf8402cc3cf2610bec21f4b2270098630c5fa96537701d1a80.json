@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT discovery_payload, sdk_versions, (SELECT count(*) FROM published_snapshots matching WHERE matching.lab_id = snapshot.lab_id AND matching.repo_id = snapshot.repo_id AND matching.commit_sha = snapshot.commit_sha) FROM published_snapshots snapshot WHERE lab_id = $1 AND repo_id = $2 AND commit_sha = $3) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0481783a84a629bf8402cc3cf2610bec21f4b2270098630c5fa96537701d1a80"
+}

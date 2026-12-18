@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO context_materialization_bindings (id, authoring_context_id, compute_endpoint_id, workspace_id, binding_kind, binding_state, materialized_path, bound_at) VALUES ($1, $2, $3, $4, 'repository_root', 'active', $5, $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "55c9fa43e864386ae3aa92a2533a39daf8ba1b596433090ffe69eb1c364d4bf6"
+}

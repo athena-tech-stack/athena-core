@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT execution_attempts.run_id, execution_attempts.node_id, runs.lab_id\n        FROM execution_attempts\n        JOIN runs ON runs.id = execution_attempts.run_id\n        WHERE execution_attempts.id = $1\n        FOR UPDATE OF execution_attempts\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "843fe4215def74bd492eff40c4925937e2cd2e3e5e14d10aca65d3602d588099"
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT model.model_key FROM model_routes route JOIN models model ON model.id = route.model_id JOIN inference_connections connection ON connection.id = route.inference_connection_id WHERE connection.scope = 'installation' ORDER BY route.sort_order, route.id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "model_key",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "03192f4d1b8d0a190e5a627afc990ae9d3acb2a8b669778fe269f080845bed46"
+}

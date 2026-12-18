@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET error_message = 'Runner accepted dispatch' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4fa5c0068ad640ee005622e7fa7d180482c9e371cce7f261ed38ffe1d804db96"
+}

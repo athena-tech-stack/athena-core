@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT endpoint.connection_generation FROM context_materialization_bindings binding JOIN compute_endpoints endpoint ON endpoint.id = binding.compute_endpoint_id WHERE binding.id = $1 AND binding.binding_state = 'active' AND binding.released_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "bd9e5ae668b3c5cc76d0b4b944a5ef808b668ee283f0b940f40ac0448cf2a315"
+}

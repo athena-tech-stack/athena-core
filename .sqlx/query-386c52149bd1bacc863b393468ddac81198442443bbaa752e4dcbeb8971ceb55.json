@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET status = 'skipped', resolution = 'dep_failed', error_message = 'upstream failed' WHERE run_id = $1 AND node_id = 'history/1'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "386c52149bd1bacc863b393468ddac81198442443bbaa752e4dcbeb8971ceb55"
+}

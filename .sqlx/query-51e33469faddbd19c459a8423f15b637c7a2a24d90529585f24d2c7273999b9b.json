@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO core_control_idempotency_keys (request_id, command_kind, command_scope, lab_id, principal_user_id, request_digest, run_id, result, created_at) VALUES ($1, $2, $3, $4, $5, $6, NULL, $7, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "51e33469faddbd19c459a8423f15b637c7a2a24d90529585f24d2c7273999b9b"
+}

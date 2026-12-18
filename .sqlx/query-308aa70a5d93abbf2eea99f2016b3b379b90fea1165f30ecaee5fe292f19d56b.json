@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT EXISTS (\n                SELECT 1\n                FROM runtime_calls\n                WHERE runtime_calls.run_id = $1\n                  AND runtime_calls.state IN ('pending', 'running')\n            ) AS \"exists!\"\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "308aa70a5d93abbf2eea99f2016b3b379b90fea1165f30ecaee5fe292f19d56b"
+}

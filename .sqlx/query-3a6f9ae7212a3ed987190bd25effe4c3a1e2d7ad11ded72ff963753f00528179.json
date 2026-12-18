@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO model_routes (id, model_id, inference_connection_id, adapter, is_active, sort_order) VALUES ($1, $2, $3, $4, true, 0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3a6f9ae7212a3ed987190bd25effe4c3a1e2d7ad11ded72ff963753f00528179"
+}

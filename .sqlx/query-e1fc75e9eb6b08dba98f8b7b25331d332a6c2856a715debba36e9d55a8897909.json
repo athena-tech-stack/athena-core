@@ -1,0 +1,66 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT usage.created_at, model.model_key AS model, usage.input_tokens, usage.output_tokens, usage.cost_usd, connection.scope AS connection_scope, usage.turn_source, usage.usage_details FROM usage_ledger usage JOIN models model ON model.id = usage.model_id JOIN inference_connections connection ON connection.id = usage.inference_connection_id WHERE usage.team_id = $1 AND usage.user_id = $2 AND usage.created_at >= now() - ($3 || ' days')::interval ORDER BY usage.created_at DESC LIMIT 500",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 1,
+        "name": "model",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "input_tokens",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "output_tokens",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "cost_usd",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 5,
+        "name": "connection_scope",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "turn_source",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "usage_details",
+        "type_info": "Json"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "e1fc75e9eb6b08dba98f8b7b25331d332a6c2856a715debba36e9d55a8897909"
+}

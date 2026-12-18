@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT request_id FROM core_control_idempotency_keys WHERE request_id = $1 AND command_kind = 'launch_run' AND command_scope = $2 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_id",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9707f0a9865bf253994a7c11b0f718b9c784ca36a61a6753c5c9bb56b36e77d9"
+}

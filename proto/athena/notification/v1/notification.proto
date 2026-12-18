@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package athena.notification.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service NotificationService {
+  rpc WatchNotifications(WatchNotificationsRequest) returns (stream WatchNotificationsResponse);
+}
+
+// Omission selects caller-private notifications. A lab selects its authorized
+// invalidations; the caller cannot select another user's private stream.
+message WatchNotificationsRequest {
+  optional string lab_id = 1;
+}
+
+// An empty response acknowledges subscription and supplies idle heartbeats.
+// Notifications have no replay cursor: every connection refreshes authorized
+// snapshots after subscribing. A dropped queue closes with a retryable failure.
+message WatchNotificationsResponse {
+  LiveNotification notification = 1;
+}
+
+enum WorkspaceConnectionStatus {
+  WORKSPACE_CONNECTION_STATUS_UNSPECIFIED = 0;
+  WORKSPACE_CONNECTION_STATUS_CONNECTED = 1;
+  WORKSPACE_CONNECTION_STATUS_RECONNECTING = 2;
+  WORKSPACE_CONNECTION_STATUS_DISCONNECTED = 3;
+}
+
+// Caller-authorized host observations; workspace-wide invalidations never
+// carry these private paths or host selections.
+message WorkspaceHost {
+  string compute_endpoint_id = 1;
+  string compute_pool_id = 2;
+  uint64 connection_generation = 3;
+  string name = 4;
+  string machine_id = 5;
+  string local_path = 6;
+  optional string current_branch = 7;
+  optional string last_commit_sha = 8;
+  bool is_dirty = 9;
+  bool is_selected_surface = 10;
+  bool is_preferred_host = 11;
+  bool is_active_host = 12;
+}
+
+message WorkspaceReadiness {
+  bool has_active_host = 1;
+  string status_label = 2;
+}
+
+message WorkspaceStatus {
+  string lab_id = 1;
+  string workspace_id = 2;
+  WorkspaceConnectionStatus status = 3;
+  google.protobuf.Timestamp last_seen_at = 4;
+  bool is_dirty = 5;
+  optional string last_commit_sha = 6;
+  optional string branch_name = 7;
+  repeated WorkspaceHost connected_daemons = 8;
+  WorkspaceReadiness readiness = 9;
+}
+
+message WorkspaceStatusInvalidated {
+  string lab_id = 1;
+  string workspace_id = 2;
+}
+
+message SessionCollectionInvalidated {
+  string lab_id = 1;
+  string session_id = 2;
+}
+
+message DiscoveryProjectionUpdated {
+  string lab_id = 1;
+  string source_id = 2;
+}
+
+message NotesInvalidated {
+  string lab_id = 1;
+  string note_id = 2;
+}
+
+message ComputeStatus {
+  string compute_pool_id = 1;
+  optional string compute_endpoint_id = 2;
+}
+
+// Run notifications invalidate reads. RunSnapshot and RunEvent own complete
+// lifecycle observations; notification delivery never writes those snapshots.
+message RunInvalidation {
+  string run_id = 1;
+}
+
+// Ephemeral caller/lab routing is a transport concern.
+// Reconnection refreshes authorized reads; this stream has no replay cursor.
+message LiveNotification {
+  oneof notification {
+    WorkspaceStatus workspace_status = 1;
+    WorkspaceStatusInvalidated workspace_status_invalidated = 2;
+    SessionCollectionInvalidated session_collection_invalidated = 3;
+    DiscoveryProjectionUpdated discovery_projection_updated = 4;
+    NotesInvalidated notes_invalidated = 5;
+    ComputeStatus compute_status = 6;
+    RunInvalidation run_created = 7;
+    RunInvalidation run_status = 8;
+    RunInvalidation run_deleted = 9;
+  }
+}

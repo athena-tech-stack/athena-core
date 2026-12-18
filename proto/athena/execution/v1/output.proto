@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package athena.execution.v1;
+
+import "athena/value/v1/value.proto";
+
+// OutputResolutionOrigin records how one immutable occurrence was produced.
+enum OutputResolutionOrigin {
+  OUTPUT_RESOLUTION_ORIGIN_UNSPECIFIED = 0;
+  OUTPUT_RESOLUTION_ORIGIN_EXECUTED = 1;
+  OUTPUT_RESOLUTION_ORIGIN_CACHED = 2;
+  OUTPUT_RESOLUTION_ORIGIN_SEEDED = 3;
+  OUTPUT_RESOLUTION_ORIGIN_RUN_PROJECTION = 4;
+}
+
+// RuntimeInputList allows existing-output references at every recursive list
+// position.
+message RuntimeInputList {
+  repeated RuntimeInput items = 1;
+}
+
+// NamedRuntimeInput is one ordered object field.
+message NamedRuntimeInput {
+  string name = 1;
+  RuntimeInput value = 2;
+}
+
+// RuntimeInputObject allows existing-output references at every recursive
+// object position. Boundary validation rejects duplicate names.
+message RuntimeInputObject {
+  repeated NamedRuntimeInput fields = 1;
+}
+
+// RuntimeInput either supplies a new logical value or refers to one exact
+// existing output occurrence. A caller never submits a copied value beside a
+// claimed execution_output_id.
+message RuntimeInput {
+  oneof source {
+    athena.value.v1.Value new_value = 1;
+    string execution_output_id = 2;
+    RuntimeInputList list = 3;
+    RuntimeInputObject object = 4;
+  }
+}
+
+// ExecutionOutput is one immutable lineage-bearing occurrence. Attempt-owned
+// outputs carry execution_attempt_id. Run-result projection outputs have no
+// synthetic attempt and retain their exact source_execution_output_id.
+message ExecutionOutput {
+  string execution_output_id = 1;
+  string run_id = 2;
+  optional string execution_attempt_id = 3;
+  string node_id = 4;
+  string output_name = 5;
+  OutputResolutionOrigin resolution_origin = 6;
+  athena.value.v1.Value value = 7;
+  optional string source_execution_output_id = 8;
+}
+
+// NamedExecutionOutput preserves a workflow interface's declared order.
+message NamedExecutionOutput {
+  string name = 1;
+  ExecutionOutput output = 2;
+}
+
+// A byte-bounded page of immutable output descriptors. Bulk bytes are acquired
+// independently; reading a page never changes a published representation.
+message ExecutionOutputPage {
+  repeated NamedExecutionOutput outputs = 1;
+  optional string next_page_token = 2;
+}

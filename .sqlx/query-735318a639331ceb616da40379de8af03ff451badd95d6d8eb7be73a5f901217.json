@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"value!\" FROM session_turns turn JOIN session_transcripts transcript ON transcript.id = turn.transcript_id WHERE transcript.session_id = $1 AND turn.provider_state_after IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "735318a639331ceb616da40379de8af03ff451badd95d6d8eb7be73a5f901217"
+}

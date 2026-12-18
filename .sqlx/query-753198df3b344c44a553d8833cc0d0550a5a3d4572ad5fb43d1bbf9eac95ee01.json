@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT call_key, state, cancel_requested_at FROM runtime_calls WHERE parent_execution_attempt_id = $1 ORDER BY call_key",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "call_key",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "state",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "cancel_requested_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "753198df3b344c44a553d8833cc0d0550a5a3d4572ad5fb43d1bbf9eac95ee01"
+}

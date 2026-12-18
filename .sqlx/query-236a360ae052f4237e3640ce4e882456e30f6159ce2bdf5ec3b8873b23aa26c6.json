@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO code_bundles\n            (id, lab_id, repo_url, commit_sha, storage_key, content_hash,\n             size_bytes, created_by, created_at)\n        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, now())\n        ON CONFLICT (lab_id, repo_url, commit_sha) DO NOTHING\n        RETURNING id, lab_id, repo_url, commit_sha, storage_key, content_hash, size_bytes,\n                  gc_claim_id, gc_claim_expires_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "repo_url",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "commit_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "storage_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "content_hash",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "size_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "gc_claim_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "gc_claim_expires_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "236a360ae052f4237e3640ce4e882456e30f6159ce2bdf5ec3b8873b23aa26c6"
+}

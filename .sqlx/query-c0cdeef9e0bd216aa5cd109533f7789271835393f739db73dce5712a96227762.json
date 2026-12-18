@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT value.id AS \"execution_output_id!\",\n               value.output_name AS \"output_name!\",\n               owner.id AS \"execution_attempt_id!\"\n        FROM execution_outputs value\n        JOIN execution_attempts owner\n          ON owner.id = value.execution_attempt_id\n        WHERE value.id = ANY($1)\n          AND owner.status NOT IN ('succeeded', 'failed', 'skipped', 'killed')\n        ORDER BY value.id\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "execution_output_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "output_name!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "execution_attempt_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c0cdeef9e0bd216aa5cd109533f7789271835393f739db73dce5712a96227762"
+}

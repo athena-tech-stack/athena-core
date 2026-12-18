@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET controller_run_id = $2, controller_node_id = 'controller-node' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4911585a6033d021ae8abec4c5a022f2e1f5205abedc5dcd61a1416b0c8883dd"
+}

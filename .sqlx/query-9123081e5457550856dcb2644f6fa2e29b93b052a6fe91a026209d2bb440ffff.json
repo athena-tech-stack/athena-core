@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COUNT(*) AS \"upload_count!\"\n        FROM artifact_uploads\n        WHERE lab_id = $1 AND expected_content_hash = $2\n          AND status IN ('pending', 'promoting', 'uploaded', 'reused')\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "upload_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9123081e5457550856dcb2644f6fa2e29b93b052a6fe91a026209d2bb440ffff"
+}

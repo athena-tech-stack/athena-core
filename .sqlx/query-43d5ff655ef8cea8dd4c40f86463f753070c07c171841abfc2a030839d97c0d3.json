@@ -1,0 +1,39 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO artifacts\n            (id, content_hash, lab_id, run_id, node_id, created_by, name,\n             format, mime_type, size_bytes, tags, metadata,\n             source_kind, external_uri, provider_connection_id,\n             params_hash, code_sha, producer_attempt_id, created_at)\n        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,\n                $13, $14, $15, $16, $17, $18, now())\n        ON CONFLICT DO NOTHING\n        RETURNING id AS \"id!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Int8",
+        "VarcharArray",
+        "Jsonb",
+        "Varchar",
+        "Text",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "43d5ff655ef8cea8dd4c40f86463f753070c07c171841abfc2a030839d97c0d3"
+}

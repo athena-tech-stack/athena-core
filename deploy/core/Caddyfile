@@ -1,0 +1,65 @@
+{$DOMAIN} {
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+
+    # S3 presigned URLs include the bucket in the signed path. Preserve that
+    # path exactly while exposing bundled MinIO through the public TLS origin.
+    @managedArtifacts path /{$MANAGED_ARTIFACT_STORE_S3_BUCKET}/*
+    handle @managedArtifacts {
+        reverse_proxy minio:9000
+    }
+
+    @codeBundles path /{$CODE_BUNDLE_STORE_S3_BUCKET}/*
+    handle @codeBundles {
+        reverse_proxy minio:9000
+    }
+
+    # Canonical Run and Session protobuf services share the public authority.
+    # Native gRPC uses HTTP/2 through Caddy; gRPC-Web can use the same route
+    # over HTTP/1.1.
+    @public_grpc path /athena.run.v1.RunService/* /athena.run.v1.RunEventService/* /athena.run.v1.RunProfileService/* /athena.session.v1.RepoService/* /athena.session.v1.SessionService/* /athena.session.v1.AgentService/* /athena.session.v1.InferenceService/* /athena.notification.v1.NotificationService/*
+    handle @public_grpc {
+        reverse_proxy edge:8000 {
+            transport http {
+                versions h2c 1.1
+            }
+        }
+    }
+
+    # Rust endpoints and disposable BlockWorkers use native bidirectional
+    # gRPC. Preserve HTTP/2 to the cleartext container listener without an
+    # HTTP/1.1 fallback on these transport-only routes.
+    @endpoint_grpc path /athena.runtime.endpoint.v1.EndpointGatewayService/* /athena.runtime.block.v1.BlockWorkerService/*
+    handle @endpoint_grpc {
+        reverse_proxy edge:8000 {
+            transport http {
+                versions h2c
+            }
+        }
+    }
+
+    handle {
+        reverse_proxy edge:8000
+    }
+}
+
+# Repository-authored inspector code has a dedicated authority. Do not copy
+# the app host's MinIO or gRPC bypasses here: every request must cross the
+# edge's inspector-origin boundary.
+{$INSPECTOR_DOMAIN} {
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+
+    handle {
+        reverse_proxy edge:8000
+    }
+}

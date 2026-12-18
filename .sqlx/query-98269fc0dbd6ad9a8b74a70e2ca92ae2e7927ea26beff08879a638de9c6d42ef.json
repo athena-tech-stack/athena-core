@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"value!\" FROM session_transcript_items WHERE turn_id = $1 AND turn_call_id = $2 AND kind = 'tool_result'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "98269fc0dbd6ad9a8b74a70e2ca92ae2e7927ea26beff08879a638de9c6d42ef"
+}

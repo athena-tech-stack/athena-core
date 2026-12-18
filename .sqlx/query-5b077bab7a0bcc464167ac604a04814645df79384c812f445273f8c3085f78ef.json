@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO experiments (id, lab_id, name, status, plan, created_by) VALUES ($1, $2, 'wake focus', 'active', '{}'::jsonb, $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5b077bab7a0bcc464167ac604a04814645df79384c812f445273f8c3085f78ef"
+}

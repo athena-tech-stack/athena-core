@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT workspace.id FROM compute_endpoint_repository_mounts mount JOIN workspaces workspace ON workspace.id = mount.workspace_id WHERE mount.compute_endpoint_id = $1 AND workspace.lab_id = $2 AND workspace.repo_url = $3 ORDER BY workspace.id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "47ab3af6888be1e03b7c7d48728e62ed549e19565a3df87da940f720a3026ebc"
+}

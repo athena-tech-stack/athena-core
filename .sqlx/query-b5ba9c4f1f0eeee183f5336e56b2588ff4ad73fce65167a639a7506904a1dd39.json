@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH delivery_heads AS MATERIALIZED (\n            SELECT\n                bounds.run_id,\n                bounds.available_sequence,\n                GREATEST(\n                    bounds.retained_from_sequence - 1,\n                    COALESCE(delivered.run_sequence, 0)\n                )::bigint AS delivered_through\n            FROM UNNEST($1::uuid[], $2::bigint[], $3::bigint[])\n                AS bounds(run_id, available_sequence, retained_from_sequence)\n            LEFT JOIN LATERAL (\n                SELECT events.run_sequence\n                FROM events\n                WHERE events.run_id = bounds.run_id\n                  AND events.delivery_sequence IS NOT NULL\n                ORDER BY events.run_sequence DESC\n                LIMIT 1\n            ) AS delivered ON TRUE\n        ),\n        pending AS MATERIALIZED (\n            SELECT\n                pending_events.id,\n                delivery_heads.run_id,\n                pending_events.run_sequence,\n                delivery_heads.delivered_through,\n                pending_events.pending_offset\n            FROM delivery_heads\n            JOIN LATERAL (\n                SELECT\n                    events.id,\n                    events.run_sequence,\n                    ROW_NUMBER() OVER (\n                        ORDER BY events.run_sequence\n                    )::bigint AS pending_offset\n                FROM events\n                WHERE events.run_id = delivery_heads.run_id\n                  AND events.delivery_sequence IS NULL\n                  AND events.run_sequence > delivery_heads.delivered_through\n                  AND events.run_sequence <= delivery_heads.available_sequence\n                ORDER BY events.run_sequence\n                LIMIT $4\n            ) AS pending_events ON TRUE\n        ),\n        eligible AS MATERIALIZED (\n            SELECT id, pending_offset\n            FROM pending\n            WHERE run_sequence = delivered_through + pending_offset\n        ),\n        candidates AS MATERIALIZED (\n            SELECT\n                id,\n                ROW_NUMBER() OVER (\n                    ORDER BY pending_offset, id\n                )::bigint AS assignment_offset\n            FROM eligible\n            ORDER BY pending_offset, id\n            LIMIT $4\n        ),\n        assigned AS (\n            UPDATE events\n            SET delivery_sequence = $5 + candidates.assignment_offset\n            FROM candidates\n            WHERE events.id = candidates.id\n            RETURNING events.id\n        )\n        SELECT COUNT(*)::bigint AS \"assigned_count!\"\n        FROM assigned\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "assigned_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Int8Array",
+        "Int8Array",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b5ba9c4f1f0eeee183f5336e56b2588ff4ad73fce65167a639a7506904a1dd39"
+}

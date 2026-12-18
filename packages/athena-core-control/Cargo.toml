@@ -1,0 +1,57 @@
+[package]
+name = "athena-core-control"
+description = "Rust semantic core for Athena durable run, attempt, gate, and wake control."
+
+[package.version]
+workspace = true
+
+[package.edition]
+workspace = true
+
+[package.license]
+workspace = true
+
+[dependencies.pulldown-cmark]
+workspace = true
+
+[dependencies.chrono]
+workspace = true
+
+[dependencies.base64]
+workspace = true
+
+[dependencies.bigdecimal]
+workspace = true
+
+[dependencies.serde]
+workspace = true
+
+[dependencies.schemars]
+workspace = true
+
+[dependencies.serde_json]
+workspace = true
+
+[dependencies.sha2]
+workspace = true
+
+[dependencies.regex]
+workspace = true
+
+[dependencies.thiserror]
+workspace = true
+
+[dependencies.url]
+workspace = true
+
+[dependencies.uuid]
+workspace = true
+
+[dev-dependencies.serde_json]
+workspace = true
+
+[build-dependencies.sha2]
+workspace = true
+
+[features]
+test-support = []

@@ -1,0 +1,453 @@
+syntax = "proto3";
+
+package athena.session.v1;
+
+import "athena/common/v1/inference.proto";
+import "athena/common/v1/pagination.proto";
+import "athena/common/v1/permissions.proto";
+import "athena/execution/v1/attempt.proto";
+import "athena/session/v1/agent.proto";
+import "athena/session/v1/message.proto";
+import "athena/session/v1/repo.proto";
+import "athena/session/v1/session.proto";
+import "athena/session/v1/stream.proto";
+import "google/protobuf/timestamp.proto";
+
+// RepoService resolves repositories already known in an active lab.
+service RepoService {
+  rpc ListRepos(ListReposRequest) returns (ListReposResponse);
+  rpc GetRepo(GetRepoRequest) returns (Repo);
+  rpc ListRepoBranches(ListRepoBranchesRequest) returns (RepoBranches);
+  rpc CreateRepoBranch(CreateRepoBranchRequest) returns (RequestedRepoSelection);
+  rpc RetireRepoBranch(RetireRepoBranchRequest) returns (RepoBranchRetirement);
+}
+
+// SessionService owns shared Session resources and caller-private SessionRepos.
+service SessionService {
+  rpc CreateSession(CreateSessionRequest) returns (Session);
+  rpc GetSession(GetSessionRequest) returns (Session);
+  rpc ListSessions(ListSessionsRequest) returns (ListSessionsResponse);
+  rpc ArchiveSession(ArchiveSessionRequest) returns (ArchiveSessionResponse);
+  rpc GetOriginSession(GetOriginSessionRequest) returns (SessionOrigin);
+  rpc AddSessionRepos(AddSessionReposRequest) returns (Session);
+  rpc RemoveSessionRepo(RemoveSessionRepoRequest) returns (RemoveSessionRepoResponse);
+  rpc SetSessionAuthoringPool(SetSessionAuthoringPoolRequest) returns (Session);
+  rpc PrepareSession(PrepareSessionRequest) returns (Session);
+  rpc PrepareSessionRepo(PrepareSessionRepoRequest) returns (SessionRepo);
+  rpc ReconcileSessionRepo(ReconcileSessionRepoRequest) returns (SessionRepo);
+  rpc PublishSessionRepo(PublishSessionRepoRequest) returns (SessionRepo);
+}
+
+// AgentService owns Agent resources and exact durable work. Ordinary Agents
+// are caller-private; controller-created Agents admit lab-scoped block control
+// and read-only human lab observers. Creation provenance does not confer ownership.
+service AgentService {
+  rpc GetAgentContext(GetAgentContextRequest) returns (AgentContext);
+  rpc CreateAgent(CreateAgentRequest) returns (Agent);
+  rpc GetAgent(GetAgentRequest) returns (Agent);
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+  rpc SetAgentModel(SetAgentModelRequest) returns (Agent);
+  rpc SetAgentApprovalMode(SetAgentApprovalModeRequest) returns (Agent);
+  rpc SetAgentRole(SetAgentRoleRequest) returns (Agent);
+  rpc SetAgentMemoryNamespaces(SetAgentMemoryNamespacesRequest) returns (Agent);
+  rpc SendMessage(SendMessageRequest) returns (AgentMessageReceipt);
+  rpc StopAgent(StopAgentRequest) returns (AgentStopReceipt);
+  rpc CloseAgent(CloseAgentRequest) returns (AgentLifecycleReceipt);
+  rpc ResumeAgent(ResumeAgentRequest) returns (AgentLifecycleReceipt);
+  rpc WaitForTurn(WaitForTurnRequest) returns (AgentTurn);
+  rpc RespondToAgentRequest(RespondToAgentRequestRequest) returns (AgentRequestResponseReceipt);
+  rpc ListAgentItems(ListAgentItemsRequest) returns (ListAgentItemsResponse);
+  rpc WatchAgent(WatchAgentRequest) returns (stream WatchAgentResponse);
+}
+
+// ListReposRequest lists repositories known in an active lab.
+message ListReposRequest {
+  optional string lab_id = 1;
+}
+
+message ListReposResponse {
+  repeated Repo repos = 1;
+}
+
+// GetRepoRequest resolves canonical_ref within one active lab.
+message GetRepoRequest {
+  optional string lab_id = 1;
+  string canonical_ref = 2;
+}
+
+// Read exactly one source; origin failures never return published heads.
+message ListRepoBranchesRequest {
+  optional string lab_id = 1;
+  string canonical_ref = 2;
+  RepoBranchSource source = 3;
+}
+
+// Atomically create an Athena-published branch at an exact lab-published commit.
+// This does not push a Git remote or prepare a checkout. Replay never resets HEAD.
+message CreateRepoBranchRequest {
+  optional string lab_id = 1;
+  string canonical_ref = 2;
+  string name = 3;
+  // Supply exactly one source. Branches resolve to their Athena-published HEAD.
+  string from_commit = 4;
+  string idempotency_key = 5;
+  optional string from_branch = 6;
+}
+
+// Explicitly abandon a branch and its managed checkouts, including dirty and
+// unpublished work. Active Session attachments and unfinished operations block
+// retirement. Replay retains the original operation even if the name is reused,
+// returning current cleanup counts without retiring the replacement branch.
+message RetireRepoBranchRequest {
+  optional string lab_id = 1;
+  string canonical_ref = 2;
+  string branch_name = 3;
+  string idempotency_key = 4;
+}
+
+// CreateSessionRequest creates one shared, unlisted-by-default Session plus
+// the caller's ordered private SessionRepos atomically. User-facing browser
+// creation opts into collection visibility in its application adapter.
+// Success guarantees durable selections, not usable checkouts. This does not
+// dispatch checkout preparation; call PrepareSession explicitly when needed.
+// Selections attach existing branches; use CreateRepoBranch to create one first.
+message CreateSessionRequest {
+  optional string lab_id = 1;
+  // Present values are trimmed at the application boundary; blank values are
+  // invalid. Absence alone requests the server-owned default title.
+  optional string title = 2;
+  repeated RequestedRepoSelection repos = 3;
+  string idempotency_key = 4;
+  // Absence selects any visible pool for the authenticated caller.
+  athena.execution.v1.ComputePoolRef authoring_pool = 5;
+}
+
+// GetSessionRequest selects one shared Session; its repository projection is
+// hydrated for the authenticated caller only.
+message GetSessionRequest {
+  string session_id = 1;
+}
+
+// ListSessionsRequest lists sessions visible in an active lab.
+message ListSessionsRequest {
+  optional string lab_id = 1;
+  bool include_archived = 2;
+  bool include_unlisted = 3;
+}
+
+message SessionListItem {
+  string session_id = 1;
+  string lab_id = 2;
+  string title = 3;
+  bool archived = 4;
+  bool unlisted = 5;
+  uint32 run_count = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message ListSessionsResponse {
+  repeated SessionListItem sessions = 1;
+}
+
+// Archive a finished shared Session using its existing lifecycle operation.
+// Retain operation_id for retries, including after the Session is archived.
+// History and attachments remain; branch retirement is a separate operation.
+message ArchiveSessionRequest {
+  string session_id = 1;
+  string operation_id = 2;
+  optional string lab_id = 3;
+}
+
+message ArchiveSessionResponse {
+  string session_id = 1;
+}
+
+// Remove one caller-owned attachment while keeping its Session open.
+// Active work blocks removal. This does not retire the selected branch.
+message RemoveSessionRepoRequest {
+  string session_id = 1;
+  string attachment_id = 2;
+  string operation_id = 3;
+}
+
+message RemoveSessionRepoResponse {
+  string attachment_id = 1;
+}
+
+// GetOriginSessionRequest derives the exact Session and Agent solely from an
+// attempt-scoped action capability and immutable Run provenance.
+message GetOriginSessionRequest {}
+
+// AddSessionReposRequest appends ordered private repository selections in one
+// durable idempotent command.
+// This does not prepare checkouts. Use PrepareSession or PrepareSessionRepo
+// after retaining the returned Session and attachment identities.
+message AddSessionReposRequest {
+  string session_id = 1;
+  repeated RequestedRepoSelection repos = 2;
+  string idempotency_key = 3;
+}
+
+// SetSessionAuthoringPoolRequest changes one caller-private placement policy.
+// Absence of authoring_pool selects any visible pool. expected_version is the
+// monotonic version returned by the caller's current Session snapshot.
+message SetSessionAuthoringPoolRequest {
+  string session_id = 1;
+  athena.execution.v1.ComputePoolRef authoring_pool = 2;
+  int32 expected_version = 3;
+  string idempotency_key = 4;
+}
+
+// Prepare the caller's current repository selections and wait for usable
+// checkouts. This does not reconcile Git or wait for discovery. The RPC deadline
+// bounds waiting; already dispatched checkout work may complete afterward.
+message PrepareSessionRequest {
+  string session_id = 1;
+}
+
+// Prepare one exact selection. Successful placement may advance its version.
+message PrepareSessionRepoRequest {
+  string session_id = 1;
+  string attachment_id = 2;
+  uint64 expected_selection_version = 3;
+}
+
+enum SessionRepoReconcileMode {
+  SESSION_REPO_RECONCILE_MODE_UNSPECIFIED = 0;
+  SESSION_REPO_RECONCILE_MODE_FF_ONLY = 1;
+  SESSION_REPO_RECONCILE_MODE_MERGE = 2;
+  SESSION_REPO_RECONCILE_MODE_REBASE = 3;
+}
+
+// Reconcile the selected materialized checkout against its canonical remote.
+// The selection version fences the target. This Git mutation is not automatically
+// replayed after transport failure; callers must inspect the checkout first.
+message ReconcileSessionRepoRequest {
+  string session_id = 1;
+  string attachment_id = 2;
+  uint64 expected_selection_version = 3;
+  SessionRepoReconcileMode mode = 4;
+  optional string expected_remote_head_sha = 5;
+}
+
+// Publish the selected checkout's local commits to Athena's published branch head.
+// Automatically prepares the checkout on demand when clean/eligible.
+message PublishSessionRepoRequest {
+  string session_id = 1;
+  string attachment_id = 2;
+  uint64 expected_selection_version = 3;
+  optional string expected_published_head_sha = 4;
+  bool upload_code_bundle = 5;
+}
+
+// AgentModelSelector names one semantic model and its serving connection.
+// Omitted connection_name selects the installation-managed connection. A
+// present connection_name selects one permanent, case-insensitive team
+// connection name. The server resolves this selector to one exact route once;
+// Agent resources continue to expose that pinned route ID.
+message AgentModelSelector {
+  string model_key = 1;
+  optional string connection_name = 2;
+}
+
+// CreateAgentRequest creates one private Agent. Ordinary caller Agents are always
+// listed for their owner; action-created controller Agents remain unlisted.
+// Authored clients set model_selector; route-aware clients may set
+// model_route_id. When neither is set, the server resolves the lab-effective
+// default exactly once. approval_mode uses the server default.
+message CreateAgentRequest {
+  string session_id = 1;
+  string idempotency_key = 2;
+  reserved 3;
+  reserved "model";
+  optional athena.common.v1.AgentApprovalMode approval_mode = 4;
+  optional string model_route_id = 5;
+  AgentModelSelector model_selector = 6;
+  athena.common.v1.ThinkingChoice thinking = 7;
+  // Optional execution authority. When omitted, human callers default to
+  // owner authority; scoped API credentials and narrowed-launcher blocks
+  // default to their own effective Lab Role.
+  athena.common.v1.AgentAuthority authority = 8;
+  reserved 9;
+  // Omit to inherit. An explicit empty list grants no memory.
+  athena.common.v1.MemoryNamespaces memory_namespaces = 10;
+  // Optional custom display title for the Agent (at most 120 characters).
+  optional string title = 11;
+}
+
+// The caller cannot supply an identity or substitute an origin Run.
+message GetAgentContextRequest {}
+
+// GetAgentRequest selects one exact authorized Agent, including an ended Agent or
+// one whose Session was archived. Human access follows ownership and authorized
+// controller observation. Executing Blocks retain scoped orchestration access.
+// Managed Agents can read only themselves and their direct children.
+message GetAgentRequest {
+  string agent_id = 1;
+}
+
+// ListAgentsRequest lists the authenticated caller's collection-visible active
+// Agents in an active Session by default. include_unlisted expands discovery
+// within caller authority. Current block controllers may access controller
+// Agents throughout their lab. Typed durable content is read separately
+// through ListAgentItems; no raw or generic event history is exposed.
+message ListAgentsRequest {
+  // Include unlisted active Agents within caller authority. Human observers need
+  // Run-view permission for controller Agents; action scope is lab-wide.
+  bool include_unlisted = 3;
+  string session_id = 1;
+  athena.common.v1.PageRequest page = 2;
+}
+
+// ListAgentsResponse orders the caller's active Agents newest-first.
+message ListAgentsResponse {
+  repeated Agent agents = 1;
+  athena.common.v1.PageResponse page = 2;
+}
+
+// SetAgentModelRequest updates an Agent's route, thinking, or both. To switch
+// routes, supply either model_selector or model_route_id. With only thinking
+// set, the server validates the choice against the Agent's current route in
+// the same transaction as the update.
+message SetAgentModelRequest {
+  string agent_id = 1;
+  reserved 2;
+  reserved "model";
+  string idempotency_key = 3;
+  string model_route_id = 4;
+  AgentModelSelector model_selector = 5;
+  athena.common.v1.ThinkingChoice thinking = 6;
+}
+
+// SetAgentApprovalModeRequest changes one caller-private approval policy.
+message SetAgentApprovalModeRequest {
+  string agent_id = 1;
+  athena.common.v1.AgentApprovalMode approval_mode = 2;
+  string idempotency_key = 3;
+}
+
+// SetAgentRoleRequest changes one Agent's execution authority within the
+// caller's effective Lab Role ceiling.
+message SetAgentRoleRequest {
+  string agent_id = 1;
+  athena.common.v1.AgentAuthority authority = 2;
+  string idempotency_key = 3;
+}
+
+// SetAgentMemoryNamespacesRequest updates an Agent's allowed lab memory
+// namespaces. Absence clears the restriction. An empty list removes all memory access.
+message SetAgentMemoryNamespacesRequest {
+  string agent_id = 1;
+  athena.common.v1.MemoryNamespaces memory_namespaces = 2;
+  string idempotency_key = 3;
+}
+
+// SendMessageRequest durably accepts text and returns before model work or
+// launched Runs finish.
+message SendMessageRequest {
+  string agent_id = 1;
+  string text = 2;
+  string idempotency_key = 3;
+  reserved 4;
+  repeated MessageAttachmentInput attachments = 5;
+}
+
+// StopAgentRequest durably requests interruption of currently active work. The
+// Agent remains open and may accept later messages or wakes.
+message StopAgentRequest {
+  string agent_id = 1;
+  optional string reason = 2;
+  string idempotency_key = 3;
+}
+
+// CloseAgentRequest closes one quiescent Agent. Closed Agents remain exactly
+// readable but reject new ingress and are ineligible for gate delivery.
+message CloseAgentRequest {
+  string agent_id = 1;
+  string idempotency_key = 2;
+}
+
+// ResumeAgentRequest explicitly reopens one closed Agent. Merely loading an
+// exact closed Agent never resumes it.
+message ResumeAgentRequest {
+  string agent_id = 1;
+  string idempotency_key = 2;
+}
+
+// WaitForTurnRequest targets exactly one durable submission. Authorization and
+// Agent identity are derived from the receipt and authenticated principal.
+message WaitForTurnRequest {
+  string receipt_id = 1;
+}
+
+// RespondToAgentRequestRequest accepts exactly one typed response to a pending
+// approval or question.
+message RespondToAgentRequestRequest {
+  string agent_id = 1;
+  string request_id = 2;
+  oneof response {
+    ApproveAgentRequest approve = 3;
+    RejectAgentRequest reject = 4;
+    AnswerAgentQuestions answers = 5;
+  }
+  string idempotency_key = 6;
+}
+
+// ListAgentItemsRequest reads one exact authorized Agent in chronological order.
+// The same resource authorization as GetAgent applies on every page.
+// turn_id narrows the projection to one exact causal turn. Page tokens carry
+// an opaque first-page snapshot fence that preserves membership and order
+// across continuations and is scoped to this selector. page_anchor applies to
+// the first page and must remain unchanged on continuations; unspecified means
+// BEGINNING.
+message ListAgentItemsRequest {
+  string agent_id = 1;
+  optional string turn_id = 2;
+  athena.common.v1.PageRequest page = 3;
+  AgentItemPageAnchor page_anchor = 4;
+}
+
+// ListAgentItemsResponse contains only durable user-visible content. It remains
+// readable after the Agent ends or its Session is archived.
+message ListAgentItemsResponse {
+  repeated AgentItem items = 1;
+  athena.common.v1.PageResponse page = 2;
+  // Opaque checkpoint for beginning the exact Agent's live stream after this
+  // durable snapshot. Present only for whole-Agent snapshots.
+  optional string stream_cursor = 3;
+}
+
+// Authenticated block operations for lab-owned experimental inference endpoints.
+service InferenceService {
+  rpc RegisterConnection(RegisterConnectionRequest) returns (RegisteredInferenceConnection);
+  rpc DisableConnection(DisableConnectionRequest) returns (DisableInferenceConnectionResponse);
+}
+
+message RegisterConnectionRequest {
+  optional string lab_id = 1;
+  string idempotency_key = 2;
+  string name = 3;
+  string endpoint_url = 4;
+  string model_key = 5;
+  string adapter = 6;
+  string auth_mode = 7;
+  optional string auth_header_name = 8;
+  optional string credential = 9;
+  optional int64 context_window_tokens = 10;
+  optional int64 auto_compact_input_tokens = 11;
+  repeated athena.common.v1.ThinkingChoice thinking_options = 12;
+}
+
+message RegisteredInferenceConnection {
+  string connection_id = 1;
+  string model_route_id = 2;
+  repeated athena.common.v1.ThinkingChoice thinking_options = 3;
+}
+
+message DisableConnectionRequest {
+  optional string lab_id = 1;
+  string connection_id = 2;
+}
+
+message DisableInferenceConnectionResponse {}

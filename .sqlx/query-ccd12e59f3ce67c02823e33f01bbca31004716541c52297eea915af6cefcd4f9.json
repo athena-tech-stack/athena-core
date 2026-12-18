@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT output_name, output_kind, expected_content_hash, expected_size_bytes,\n               mime_type, codec, source_artifact_id\n        FROM execution_output_preparations\n        WHERE id = $1 AND execution_attempt_id = $2 AND dispatch_id = $3\n        FOR KEY SHARE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "output_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "output_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "expected_content_hash",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "expected_size_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "mime_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "codec",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "source_artifact_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "ccd12e59f3ce67c02823e33f01bbca31004716541c52297eea915af6cefcd4f9"
+}

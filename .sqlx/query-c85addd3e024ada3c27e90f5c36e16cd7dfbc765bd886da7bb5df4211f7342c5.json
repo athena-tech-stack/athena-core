@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*)::bigint AS \"value!\" FROM execution_attempts WHERE run_id = $1 AND status IN ('dispatched', 'running', 'killing') AND dispatch_id IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c85addd3e024ada3c27e90f5c36e16cd7dfbc765bd886da7bb5df4211f7342c5"
+}

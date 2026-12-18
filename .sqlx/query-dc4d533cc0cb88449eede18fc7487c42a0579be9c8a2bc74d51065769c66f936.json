@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT selected_authoring_context_id, preferred_compute_endpoint_id, version FROM session_attachments WHERE id = $1 AND user_id = $2 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "selected_authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "preferred_compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "version",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "dc4d533cc0cb88449eede18fc7487c42a0579be9c8a2bc74d51065769c66f936"
+}

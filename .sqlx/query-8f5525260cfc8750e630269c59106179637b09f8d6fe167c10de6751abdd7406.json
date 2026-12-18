@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS( SELECT 1 FROM compute_endpoints endpoint JOIN compute_pools pool ON pool.id = endpoint.compute_pool_id JOIN compute_endpoint_repository_mounts mount ON mount.compute_endpoint_id = endpoint.id AND mount.workspace_id = $3 WHERE endpoint.id = $1 AND pool.lab_id = $4 AND (pool.scope = 'lab' OR (pool.scope = 'personal' AND pool.owner_user_id = $5)) AND endpoint.kind = 'daemon' AND endpoint.status = 'connected' AND endpoint.revoked_at IS NULL AND endpoint.connection_generation = $2 AND endpoint.connection_lease_expires_at > now()) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "8f5525260cfc8750e630269c59106179637b09f8d6fe167c10de6751abdd7406"
+}

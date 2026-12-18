@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT bundle.storage_key, bundle.manifest->'assets'->$5 AS \"asset!\" FROM inspector_bundles bundle JOIN inspector_bundle_references reference ON reference.lab_id = bundle.lab_id AND reference.revision = bundle.revision WHERE bundle.lab_id = $1 AND bundle.revision = $2 AND bundle.status = 'ready' AND bundle.manifest->'assets' ? $5 AND reference.binding_id = $3 AND reference.package_name = $4 AND (reference.is_current OR reference.retained_until > now())",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "storage_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "asset!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "da7e1888dbc83ef8ab6e9e9a0a22499c5be8dad915e5d331a678e02207c7568a"
+}

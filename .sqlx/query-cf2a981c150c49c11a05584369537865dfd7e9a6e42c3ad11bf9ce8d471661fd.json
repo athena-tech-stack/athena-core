@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT storage_key AS \"storage_key!\", staging_key\n        FROM code_bundle_uploads\n        WHERE lab_id = $1\n        ORDER BY id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "storage_key!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "staging_key",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "cf2a981c150c49c11a05584369537865dfd7e9a6e42c3ad11bf9ce8d471661fd"
+}

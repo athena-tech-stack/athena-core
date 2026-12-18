@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO athena_sessions (id, lab_id, created_by_user_id, title, visible, controller_run_id, controller_node_id, input_tokens, output_tokens, total_turns, total_cost_microusd) VALUES ($1, $2, $3, 'Second controller Session', false, $4, 'controller', 0, 0, 0, 0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "448938a6b13a37a7c2bc0c1c2540c338f508cd5a2115e26ff3e7b75f5b878105"
+}

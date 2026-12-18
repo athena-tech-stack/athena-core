@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET status = 'pending_placement', compute_pool_id = $2 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e4ff3318ccd778934902a379685b2d5ead86a216036fee8a50ee03275aba9acb"
+}

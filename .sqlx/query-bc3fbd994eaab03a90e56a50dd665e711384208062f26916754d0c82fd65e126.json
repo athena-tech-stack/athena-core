@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE authoring_context_discovery_refresh_claims SET expires_at = now() + interval '500 milliseconds' WHERE materialization_binding_id = $1 AND claim_token = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bc3fbd994eaab03a90e56a50dd665e711384208062f26916754d0c82fd65e126"
+}

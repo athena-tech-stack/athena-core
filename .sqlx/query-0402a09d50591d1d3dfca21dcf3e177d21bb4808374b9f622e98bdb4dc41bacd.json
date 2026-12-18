@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_initialization_intents SET connection_generation = $4 WHERE command_id = $1 AND target_compute_endpoint_id = $2 AND connection_generation = $3 AND status = 'dispatching'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0402a09d50591d1d3dfca21dcf3e177d21bb4808374b9f622e98bdb4dc41bacd"
+}

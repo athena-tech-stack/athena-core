@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT run.id FROM runs run WHERE EXISTS (SELECT 1 FROM execution_attempts attempt WHERE attempt.run_id = run.id AND attempt.compute_endpoint_id = $1 AND attempt.execution_backend = 'kubernetes' AND attempt.status IN ('dispatched','running','killing')) ORDER BY run.id FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b2e9b6af306c6622697641a7e220b1dc4e3ab8ef0800ba58ac3029223bc13584"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH RECURSIVE ancestry AS (\n            SELECT run.id AS locked_run_id,\n                   run.parent_run_id,\n                   0::bigint AS depth,\n                   ARRAY[run.id]::uuid[] AS path\n            FROM runs run\n            WHERE run.id = ANY($1)\n            UNION ALL\n            SELECT ancestry.locked_run_id,\n                   parent.parent_run_id,\n                   ancestry.depth + 1,\n                   ancestry.path || parent.id\n            FROM ancestry\n            JOIN runs parent ON parent.id = ancestry.parent_run_id\n            WHERE NOT parent.id = ANY(ancestry.path)\n        ),\n        lock_order AS (\n            SELECT locked_run_id, MAX(depth) AS depth\n            FROM ancestry\n            GROUP BY locked_run_id\n        )\n        SELECT run.id AS \"id!\"\n        FROM lock_order\n        JOIN runs run ON run.id = lock_order.locked_run_id\n        ORDER BY lock_order.depth, run.id\n        FOR UPDATE OF run\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c847c161f66d3efac6ebdda15e4dd8361482a80ab46343f97a41ff45d1ad33d6"
+}

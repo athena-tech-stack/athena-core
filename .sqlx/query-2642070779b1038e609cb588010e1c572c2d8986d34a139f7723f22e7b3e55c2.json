@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT (\n                (SELECT count(*) FROM lab_members lm WHERE lm.custom_role_id = $1)\n                + (SELECT count(*) FROM labs l WHERE l.default_team_custom_role_id = $1)\n                + (SELECT count(*) FROM api_credentials ac WHERE ac.custom_role_id = $1 AND ac.revoked_at IS NULL)\n                + (SELECT count(*) FROM session_transcripts st WHERE st.authority_custom_role_id = $1)\n                + (SELECT count(*) FROM runs rn WHERE rn.authority_custom_role_id = $1)\n            ) AS \"count!\"\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "2642070779b1038e609cb588010e1c572c2d8986d34a139f7723f22e7b3e55c2"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT lab.team_id FROM athena_sessions session JOIN labs lab ON lab.id = session.lab_id WHERE session.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "team_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0f98f66506b49cd01f3afe3dbbfd898a378bd571acc8a00aed13414b20fcc183"
+}

@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT id AS session_id,\n                   lab_id,\n                   (archived_at IS NULL AND archive_operation_id IS NULL) AS \"is_active!\"\n            FROM athena_sessions\n            WHERE id = $1\n              AND archived_at IS NULL\n              AND archive_operation_id IS NULL\n            FOR SHARE\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_active!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "284da766187161164c4ad384f18c7cd3a7bedc1dd95dad54e533078043a759fc"
+}

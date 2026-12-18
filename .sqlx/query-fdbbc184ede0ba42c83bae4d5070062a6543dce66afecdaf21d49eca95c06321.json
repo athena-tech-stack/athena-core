@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT trigger_run_sequence, budget_before, budget_after FROM gate_firings WHERE gate_id = $1 ORDER BY trigger_run_sequence) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "fdbbc184ede0ba42c83bae4d5070062a6543dce66afecdaf21d49eca95c06321"
+}

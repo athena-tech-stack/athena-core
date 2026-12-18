@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_user_states (id, session_id, user_id, authoring_compute_pool_id, authoring_pool_version, created_at, updated_at, last_activity) VALUES ($1, $2, $3, $4, $5, now(), now(), now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "80fdb135b38d731c5113de9fc5c2dd400659c0a5665f486f04bb3d72d5464122"
+}

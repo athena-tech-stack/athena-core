@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT observation.observed_head_sha, observation.observed_is_dirty, binding.materialized_path FROM context_materialization_observations observation JOIN context_materialization_bindings binding ON binding.id = observation.materialization_binding_id WHERE observation.materialization_binding_id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3b5851d7de6d863989e079f138ea323b8f749e658f288ffeaac42811c67acfdd"
+}

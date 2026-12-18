@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH previous AS MATERIALIZED ( SELECT binding.id, binding.materialized_path FROM context_materialization_bindings binding JOIN authoring_contexts context ON context.id = binding.authoring_context_id WHERE binding.id = $1 AND binding.authoring_context_id = $3 AND binding.compute_endpoint_id = $4 AND binding.workspace_id = $5 AND binding.binding_state = 'active' AND binding.released_at IS NULL AND context.retired_at IS NULL AND context.workspace_id = binding.workspace_id AND context.branch_name = $6 FOR UPDATE OF binding ) UPDATE context_materialization_bindings binding SET materialized_path = $2 FROM previous WHERE binding.id = previous.id RETURNING previous.materialized_path IS DISTINCT FROM $2 AS \"path_changed!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path_changed!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "180dfa463679fe4f022abe133c9a6d63ca6f4c2362feb4bbc16b42c15f657411"
+}

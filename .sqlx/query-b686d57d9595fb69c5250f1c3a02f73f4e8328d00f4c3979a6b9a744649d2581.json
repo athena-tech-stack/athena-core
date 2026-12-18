@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcript_items SET payload = jsonb_set(payload, '{usage_metered_at}', to_jsonb(now()), true) WHERE id = $1 AND kind = 'compaction_summary'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b686d57d9595fb69c5250f1c3a02f73f4e8328d00f4c3979a6b9a744649d2581"
+}

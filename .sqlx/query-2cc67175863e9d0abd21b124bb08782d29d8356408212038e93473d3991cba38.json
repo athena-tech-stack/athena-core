@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT run_id AS \"run_id!\", result\n        FROM core_control_idempotency_keys\n        WHERE request_id = $1\n          AND command_kind = 'request_run_kill'\n          AND command_scope = $2\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "result",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "2cc67175863e9d0abd21b124bb08782d29d8356408212038e93473d3991cba38"
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT model.id, connection.id, route.id, pricing.input_rate_per_m FROM models model JOIN model_routes route ON route.model_id = model.id JOIN inference_connections connection ON connection.id = route.inference_connection_id JOIN model_route_pricing pricing ON pricing.model_route_id = route.id WHERE route.bootstrap_key = 'new-route') SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7df9defbcfdbbd74b9f1f9616bc92bcef2c0575ae648bbc094b74803b066f00d"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (\n        SELECT live.payload,\n               (\n                   live.observed_is_dirty\n                   AND live.updated_at <=\n                       now() - ($2::bigint * interval '1 second')\n               ) AS refresh_due\n        FROM live_discovery_payloads live\n        JOIN context_materialization_bindings binding\n          ON binding.id = live.materialization_binding_id\n         AND binding.authoring_context_id = live.authoring_context_id\n         AND binding.compute_endpoint_id = live.compute_endpoint_id\n         AND binding.binding_state = 'active'\n         AND binding.released_at IS NULL\n        JOIN compute_endpoints endpoint\n          ON endpoint.id = live.compute_endpoint_id\n         AND endpoint.connection_generation = live.connection_generation\n         AND endpoint.status = 'connected'\n         AND endpoint.connection_lease_expires_at > now()\n         AND endpoint.revoked_at IS NULL\n        JOIN context_materialization_observations observation\n          ON observation.materialization_binding_id = binding.id\n         AND observation.authoring_context_id = binding.authoring_context_id\n         AND observation.connection_generation = endpoint.connection_generation\n        WHERE live.materialization_binding_id = $1\n          AND live.observed_head_sha\n                IS NOT DISTINCT FROM observation.observed_head_sha\n          AND live.observed_is_dirty = observation.observed_is_dirty\n          AND NOT EXISTS (\n              SELECT 1\n              FROM session_attachment_mutation_claims mutation\n              JOIN attachment_mutation_checkouts checkout ON checkout.claim_id = mutation.id\n              WHERE checkout.materialization_binding_id = live.materialization_binding_id\n                AND checkout.created_at >= live.updated_at\n          )\n        LIMIT 1\n        ) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "8c32620180394c50655e45aa023c91fc633b43b81b461b2b398f9d9e79ffce20"
+}

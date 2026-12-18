@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT identity.owner_user_id, compute_pool.lab_id FROM compute_identities identity JOIN compute_pools compute_pool ON compute_pool.id = identity.compute_pool_id WHERE identity.id = $1 AND identity.status = 'active' AND identity.revoked_at IS NULL AND compute_pool.retired_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "owner_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "5146b35a1042f2b344bab2e8a32f04c6e4cb4116bf5472266ddcdc3e540209af"
+}

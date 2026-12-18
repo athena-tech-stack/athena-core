@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET status = $2, pending_directive_count = $3 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "64bc67b5e2dceef3e25dbc910aa855caba1eaacf3509929a7c6b3e279cffab41"
+}

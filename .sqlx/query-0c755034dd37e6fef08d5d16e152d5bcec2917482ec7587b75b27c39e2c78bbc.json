@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE code_bundle_uploads\n        SET status = 'promoting', promotion_claim_id = $2,\n            promotion_claim_expires_at = $3\n        WHERE id = $1 AND (status = 'pending' OR\n             (status = 'promoting' AND promotion_claim_expires_at <= now()))\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0c755034dd37e6fef08d5d16e152d5bcec2917482ec7587b75b27c39e2c78bbc"
+}

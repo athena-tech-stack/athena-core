@@ -1,0 +1,42 @@
+# Installation-specific values for the released athena-core chart.
+# Release identity fields (sourceSha, edition, and image.reference) are already
+# fixed by the chart and must not be copied into this file.
+
+secretName: athena-core-runtime
+
+database:
+  host: postgres
+  port: 5432
+  user: athena
+  database: athena
+
+config:
+  CORS_ORIGINS: '["https://core.example.com"]'
+  FRONTEND_URL: https://core.example.com
+  SERVER_PUBLIC_URL: https://core.example.com
+  ATHENA_INSPECTOR_ORIGIN: https://inspectors.core.example.com
+  EMAIL_FROM: noreply@core.example.com
+
+  # Team limits and run-engine budgets are supplied by the generated chart defaults.
+  # Override individual settings here when the installation needs different values.
+
+  # Each durable store may independently use "s3" or "gcs".
+  MANAGED_ARTIFACT_STORE_PROVIDER: s3
+  MANAGED_ARTIFACT_STORE_S3_BUCKET: athena-managed-artifacts
+  MANAGED_ARTIFACT_STORE_S3_ENDPOINT_URL: https://s3.example.com
+  MANAGED_ARTIFACT_STORE_S3_PUBLIC_ENDPOINT_URL: https://s3.example.com
+  MANAGED_ARTIFACT_STORE_S3_RUNNER_ENDPOINT_URL: https://s3.example.com
+  MANAGED_ARTIFACT_STORE_S3_FORCE_PATH_STYLE: "true"
+
+  CODE_BUNDLE_STORE_PROVIDER: s3
+  CODE_BUNDLE_STORE_S3_BUCKET: athena-code-bundles
+  CODE_BUNDLE_STORE_S3_ENDPOINT_URL: https://s3.example.com
+  CODE_BUNDLE_STORE_S3_PUBLIC_ENDPOINT_URL: https://s3.example.com
+  CODE_BUNDLE_STORE_S3_RUNNER_ENDPOINT_URL: https://s3.example.com
+  CODE_BUNDLE_STORE_S3_FORCE_PATH_STYLE: "true"
+
+  # Native GCS alternative for either store:
+  # MANAGED_ARTIFACT_STORE_GCS_BUCKET: athena-managed-artifacts
+  # MANAGED_ARTIFACT_STORE_GCS_PREFIX: artifacts
+  # CODE_BUNDLE_STORE_GCS_BUCKET: athena-code-bundles
+  # CODE_BUNDLE_STORE_GCS_PREFIX: code-bundles

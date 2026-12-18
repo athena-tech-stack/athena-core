@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_bindings SET materialized_path = '/worktrees/concurrent-target' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "86e8f597e48ed2210fd1bb646953c4e4d57361e11bf52a577dda5a19bff5f9e8"
+}

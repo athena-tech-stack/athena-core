@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT transcript.session_id, directive.transcript_id FROM session_directives directive JOIN session_transcripts transcript ON transcript.id = directive.transcript_id WHERE directive.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "46320631b2d652c9bf9870ff8d33994279c46e575bb8e5c8a8cd89d51436b4e0"
+}

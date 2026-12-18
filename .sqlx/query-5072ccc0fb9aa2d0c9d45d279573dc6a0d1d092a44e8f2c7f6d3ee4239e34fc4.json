@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH superseded AS (\n            UPDATE execution_attempts\n            SET status = 'failed',\n                error_message = 'superseded by retry fixture',\n                completed_at = now()\n            WHERE id = $1\n            RETURNING *\n        )\n        INSERT INTO execution_attempts\n        SELECT (\n            jsonb_populate_record(\n                NULL::execution_attempts,\n                to_jsonb(superseded) || jsonb_build_object(\n                    'id', $2::uuid,\n                    'attempt_number', 2,\n                    'status', 'running',\n                    'dispatch_id', 'dispatch-action-launch-replacement',\n                    'dispatch_token', 'token-action-launch-replacement',\n                    'error_message', NULL::text,\n                    'completed_at', NULL::timestamptz\n                )\n            )\n        ).*\n        FROM superseded\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5072ccc0fb9aa2d0c9d45d279573dc6a0d1d092a44e8f2c7f6d3ee4239e34fc4"
+}

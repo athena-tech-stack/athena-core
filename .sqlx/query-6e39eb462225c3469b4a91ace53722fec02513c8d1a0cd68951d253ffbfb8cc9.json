@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            execution_outputs.id AS execution_output_id,\n            execution_outputs.execution_attempt_id AS \"execution_attempt_id?\",\n            execution_outputs.node_id,\n            execution_outputs.output_name,\n            execution_outputs.resolution_origin,\n            execution_outputs.value,\n            execution_outputs.source_execution_output_id\n        FROM execution_outputs\n        WHERE NOT execution_outputs.is_list_page AND execution_outputs.run_id = $1\n          AND execution_outputs.output_name = ANY($2)\n          AND execution_outputs.owner_kind = 'run'\n          AND execution_outputs.execution_attempt_id IS NULL\n          AND execution_outputs.node_id = '__workflow__'\n          AND execution_outputs.deleted_at IS NULL\n        ORDER BY execution_outputs.output_name ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "execution_output_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "execution_attempt_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "output_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "resolution_origin",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "value",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 6,
+        "name": "source_execution_output_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "6e39eb462225c3469b4a91ace53722fec02513c8d1a0cd68951d253ffbfb8cc9"
+}

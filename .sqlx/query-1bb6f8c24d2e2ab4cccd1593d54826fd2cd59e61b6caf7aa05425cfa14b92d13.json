@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, node_id, parent_node_id, parent_attempt_id, attempt_number, status,\n                  compute_pool_id, compute_endpoint_id, execution_backend\n           FROM execution_attempts WHERE run_id = $1 ORDER BY node_id COLLATE \"C\", attempt_number, id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "parent_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "attempt_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "execution_backend",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "1bb6f8c24d2e2ab4cccd1593d54826fd2cd59e61b6caf7aa05425cfa14b92d13"
+}

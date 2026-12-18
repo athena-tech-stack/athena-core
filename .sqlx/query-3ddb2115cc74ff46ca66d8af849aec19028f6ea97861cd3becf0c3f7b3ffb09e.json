@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*)::bigint AS \"value!\" FROM execution_attempts WHERE compute_endpoint_id = ANY($1) AND status NOT IN ('succeeded', 'failed', 'skipped', 'killed') AND dispatch_id IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3ddb2115cc74ff46ca66d8af849aec19028f6ea97861cd3becf0c3f7b3ffb09e"
+}

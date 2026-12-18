@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_turn_calls (id, turn_id, tool_index, tool_name, tool_input, routing_facts, invocation_meta, permission_decision, approval_phase_index, state, created_at) VALUES ($1, $2, 0, 'approval_test', '{}'::jsonb, '{}'::jsonb, '{}'::jsonb, '{\"action\":\"needs_confirmation\",\"mode\":\"ask\",\"reason\":null,\"chain\":[]}'::jsonb, 1, 'waiting_approval', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "68c9299af2eca0a4e2fdd432b45092ee9ff087064f6e3cd74fdf73a84b5eca5d"
+}

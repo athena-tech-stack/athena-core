@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE provider_connections SET name = COALESCE($3, name), description = CASE WHEN $7 THEN $4 ELSE description END, is_active = COALESCE($5, is_active), config_json = COALESCE($6, config_json), updated_at = now() WHERE id = $1 AND lab_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Bool",
+        "Jsonb",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "19ece605dc13bcc44e25274bed69df6fdae848ec5ea64121b1d0a619a3983a8d"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE models SET created_at = TIMESTAMPTZ '2020-01-01 00:00:00+00' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "07c3a8b3aef6fadfbc563aa49adb102fc868e87191ddd1aa4f8850998393fce1"
+}

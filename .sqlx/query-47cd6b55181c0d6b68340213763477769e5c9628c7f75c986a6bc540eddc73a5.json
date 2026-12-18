@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT intent.status, claim.status FROM session_attachment_placement_intents intent JOIN session_attachment_mutation_claims claim ON claim.id = $2 WHERE intent.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "47cd6b55181c0d6b68340213763477769e5c9628c7f75c986a6bc540eddc73a5"
+}

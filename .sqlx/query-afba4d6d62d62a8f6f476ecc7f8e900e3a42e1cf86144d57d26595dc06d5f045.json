@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_outbound_commands SET accepted_at = now() WHERE id IN ($1, $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "afba4d6d62d62a8f6f476ecc7f8e900e3a42e1cf86144d57d26595dc06d5f045"
+}

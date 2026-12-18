@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO mcp_oauth_tokens (token_hash,grant_id,kind,expires_at) VALUES ($1,$2,'access',$3),($4,$2,'refresh',$5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid",
+        "Timestamptz",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fd0753922ca7842e439cf46e9829a17c5d100b7c77d15902746cd2606495b4b8"
+}

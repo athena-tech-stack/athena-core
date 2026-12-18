@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM events WHERE run_id = $1 AND event_type = 'gate' AND payload->>'change' = 'fired' AND payload ->> 'gate_firing_id' = $2 ORDER BY run_sequence LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "70605bf7e4ef41d24a8e3a5baa9a7579154a5615cd54000126aea3ed70a1874f"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO context_materialization_observations (materialization_binding_id, authoring_context_id, connection_generation, observed_head_sha, observed_is_dirty, last_seen_at) VALUES ($1, $2, 2, $3, false, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "46e6a7fa25476fc419cfe2749035c500b7b49717de30919de0ba43253d7eef9d"
+}

@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT session.visible, session.archived_at, session.archive_operation_id, session.lifecycle_generation FROM athena_sessions session WHERE session.id = $1 AND session.lab_id = $2 FOR UPDATE OF session",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "visible",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 1,
+        "name": "archived_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "archive_operation_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "lifecycle_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "8b01a19d683f81f64804c3f4e85d5e897fdfe1a423e0fe0a73e6f3cb02a8260d"
+}

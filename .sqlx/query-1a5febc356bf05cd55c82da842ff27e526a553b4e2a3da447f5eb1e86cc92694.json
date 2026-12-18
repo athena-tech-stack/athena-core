@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT source_event_id AS \"source_event_id!\" FROM session_transcript_items WHERE transcript_id = $1 AND source_event_id = ANY($2) AND visible_to_model ORDER BY seq",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_event_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "1a5febc356bf05cd55c82da842ff27e526a553b4e2a3da447f5eb1e86cc92694"
+}

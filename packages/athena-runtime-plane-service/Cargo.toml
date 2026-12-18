@@ -1,0 +1,30 @@
+[package]
+name = "athena-runtime-plane-service"
+description = "Shared in-memory runtime state for Athena live daemon and session ownership."
+
+[package.edition]
+workspace = true
+
+[package.license]
+workspace = true
+
+[package.version]
+workspace = true
+
+[dependencies.chrono]
+workspace = true
+
+[dependencies.athena-runtime-plane]
+workspace = true
+
+[dependencies.serde_json]
+workspace = true
+
+[dependencies.tokio]
+workspace = true
+
+[dependencies.tokio-util]
+workspace = true
+
+[dependencies.uuid]
+workspace = true

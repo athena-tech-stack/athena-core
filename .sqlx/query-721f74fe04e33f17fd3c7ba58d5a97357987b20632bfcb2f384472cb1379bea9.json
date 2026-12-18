@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT status AS \"status!\", activity AS \"activity?\", active_tools AS \"active_tools!\"\n           FROM agent_activity WHERE id=$1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "activity?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "active_tools!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "721f74fe04e33f17fd3c7ba58d5a97357987b20632bfcb2f384472cb1379bea9"
+}

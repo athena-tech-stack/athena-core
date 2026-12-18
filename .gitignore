@@ -1,0 +1,164 @@
+# Planning docs (local only)
+.planning/
+.superpowers/
+/research-cli/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+!overlays/hosted/web/src/hosted/data/inspector-examples/packages/*/dist/
+!overlays/hosted/web/src/hosted/data/inspector-examples/packages/*/dist/index.html
+!overlays/hosted/web/src/hosted/data/inspector-examples/packages/*/dist/three.min.js
+downloads/
+eggs/
+.eggs/
+lib/
+!packages/athena-daemon-runtime-service/assets/inspector/lib/
+!packages/athena-daemon-runtime-service/assets/inspector/lib/*.js
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Environments
+.env
+.env.core
+.env.hosted
+.env.local
+.env.*.local
+.env*.local
+deploy/.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ruff
+.ruff_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Rust
+/target/
+/release-binary/
+/release-sdk/
+*.profraw
+*.profdata
+
+# Frontend build
+apps/web/dist/
+apps/web/src/data/gallery/
+
+# Local data
+*.db
+*.sqlite
+postgres_data/
+
+# Artifacts
+/artifacts/
+/tmp/
+testing/reports/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# uv
+.uv/
+.claude/
+
+# Testing reports (generated)
+testing/reports/coverage/
+testing/reports/verification/
+testing/reports/performance/
+overlays/*/testing/reports/
+testing/e2e/*.log
+
+# Generated audit explainers
+refactor-audits/decoupled-buckets/explainer.html
+
+# Manual
+.mcp.json
+testing/e2e/workspace
+athena-inspectors/
+claude-skills/
+bench4dt/
+
+# Admin build artifacts
+*.tsbuildinfo
+apps/admin/vite.config.d.ts
+apps/admin/vite.config.js
+
+# Athena local directories
+.athena/
+.athena-server-storage/
+gcp-credentials/
+deploy/gcp-credentials/
+
+# Video production packet (large MP4s)
+video-production-packet/
+
+# Remotion headless Chrome
+.remotion/
+
+# Catchup docs
+catchup/

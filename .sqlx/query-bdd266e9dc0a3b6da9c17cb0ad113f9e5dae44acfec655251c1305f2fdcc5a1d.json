@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM execution_output_value_links WHERE execution_output_id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bdd266e9dc0a3b6da9c17cb0ad113f9e5dae44acfec655251c1305f2fdcc5a1d"
+}

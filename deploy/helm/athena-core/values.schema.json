@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "cloudSqlProxy": {
+      "properties": {
+        "enabled": {
+          "const": false
+        },
+        "image": {
+          "const": "gcr.io/cloud-sql-connectors/cloud-sql-proxy@sha256:d3f195cb893f2abb2ce8f28a4d3eee9b5589750711b4fbf67c78ce215c520e96"
+        }
+      },
+      "required": [
+        "enabled",
+        "image"
+      ],
+      "type": "object"
+    },
+    "config": {
+      "properties": {
+        "ATHENA_INSPECTOR_ORIGIN": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "CODE_BUNDLE_STORE_GCS_BUCKET": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "CODE_BUNDLE_STORE_PROVIDER": {
+          "enum": [
+            "gcs",
+            "s3"
+          ]
+        },
+        "CODE_BUNDLE_STORE_S3_BUCKET": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "CORS_ORIGINS": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "FRONTEND_URL": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "MANAGED_ARTIFACT_STORE_GCS_BUCKET": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "MANAGED_ARTIFACT_STORE_PROVIDER": {
+          "enum": [
+            "gcs",
+            "s3"
+          ]
+        },
+        "MANAGED_ARTIFACT_STORE_S3_BUCKET": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "SERVER_PUBLIC_URL": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "not": {
+          "const": "ATHENA_KUBERNETES_MATERIALIZER_IMAGE"
+        }
+      },
+      "required": [
+        "CORS_ORIGINS",
+        "FRONTEND_URL",
+        "SERVER_PUBLIC_URL",
+        "ATHENA_INSPECTOR_ORIGIN",
+        "MANAGED_ARTIFACT_STORE_PROVIDER",
+        "CODE_BUNDLE_STORE_PROVIDER"
+      ],
+      "type": "object"
+    },
+    "database": {
+      "properties": {
+        "database": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "host": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "user": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "host",
+        "port",
+        "user",
+        "database"
+      ],
+      "type": "object"
+    },
+    "edition": {
+      "const": "core"
+    },
+    "image": {
+      "properties": {
+        "reference": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*@sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference"
+      ],
+      "type": "object"
+    },
+    "monitoring": {
+      "properties": {
+        "managedPrometheus": {
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "interval": {
+              "const": "60s"
+            }
+          },
+          "required": [
+            "enabled",
+            "interval"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "managedPrometheus"
+      ],
+      "type": "object"
+    },
+    "platformImages": {
+      "properties": {
+        "kubernetesMaterializer": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*@sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kubernetesMaterializer"
+      ],
+      "type": "object"
+    },
+    "secretName": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "sourceSha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sourceSha",
+    "edition",
+    "image",
+    "platformImages",
+    "cloudSqlProxy",
+    "monitoring",
+    "secretName",
+    "database",
+    "config"
+  ],
+  "type": "object"
+}

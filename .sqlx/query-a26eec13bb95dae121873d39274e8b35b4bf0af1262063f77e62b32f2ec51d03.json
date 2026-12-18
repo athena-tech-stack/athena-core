@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives directive SET status = 'pending', started_at = NULL WHERE directive.transcript_id = $1 AND directive.status = 'processing' AND NOT EXISTS ( SELECT 1 FROM session_turns turn WHERE turn.source_directive_id = directive.id ) RETURNING directive.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a26eec13bb95dae121873d39274e8b35b4bf0af1262063f77e62b32f2ec51d03"
+}

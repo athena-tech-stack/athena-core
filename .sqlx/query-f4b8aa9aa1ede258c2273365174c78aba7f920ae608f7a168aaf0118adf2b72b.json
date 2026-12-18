@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET approval_mode = $2, context_generation = context_generation + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f4b8aa9aa1ede258c2273365174c78aba7f920ae608f7a168aaf0118adf2b72b"
+}

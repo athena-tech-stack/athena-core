@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT backend.backend AS \"backend!\", backend.lane_limit\n        FROM compute_endpoint_backends backend\n        JOIN compute_endpoints endpoint ON endpoint.id = backend.compute_endpoint_id\n        WHERE backend.compute_endpoint_id = $1\n          AND (\n            backend.status = 'connected'\n            OR backend.runner_capabilities_connection_generation = endpoint.connection_generation\n            OR (\n              endpoint.last_heartbeat_at IS NOT NULL\n              AND backend.last_heartbeat_at = endpoint.last_heartbeat_at\n            )\n          )\n        ORDER BY backend.backend\n        FOR UPDATE OF backend\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "backend!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "lane_limit",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "0420eeae60441de772052033001456a4a50028574d5fee289f6c17c01f3a73ba"
+}

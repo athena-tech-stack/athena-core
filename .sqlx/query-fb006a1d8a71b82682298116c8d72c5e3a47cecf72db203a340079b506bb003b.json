@@ -1,0 +1,62 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT inspector.id, inspector.attachment_id, inspector.source_id,\n               inspector.package_name, inspector.display_name,\n               jsonb_array_length(inspector.recent_diagnostics) AS \"diagnostic_count!\",\n               (inspector.recent_diagnostics->-1->>'received_at')::timestamptz AS last_diagnostic_at\n        FROM overlay_inspectors inspector\n        JOIN session_attachments attachment ON attachment.id = inspector.attachment_id\n        JOIN athena_sessions session ON session.id = attachment.session_id\n        JOIN effective_lab_members member ON member.lab_id = session.lab_id AND member.user_id = $2\n        WHERE session.id = $1 AND session.archived_at IS NULL AND session.archive_operation_id IS NULL\n          AND attachment.user_id = $2 AND inspector.created_by = $2\n          AND ($3::uuid IS NULL OR attachment.id = $3)\n        ORDER BY inspector.created_at, inspector.id LIMIT $4 OFFSET $5\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "source_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "package_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "display_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "diagnostic_count!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "last_diagnostic_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "fb006a1d8a71b82682298116c8d72c5e3a47cecf72db203a340079b506bb003b"
+}

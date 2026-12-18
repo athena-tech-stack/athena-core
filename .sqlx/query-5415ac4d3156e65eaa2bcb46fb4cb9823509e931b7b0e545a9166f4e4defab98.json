@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT labs.team_id AS \"team_id!\"\n        FROM runs\n        JOIN labs ON labs.id = runs.lab_id\n        WHERE runs.id = ANY($1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "team_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5415ac4d3156e65eaa2bcb46fb4cb9823509e931b7b0e545a9166f4e4defab98"
+}

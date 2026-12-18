@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT plan.payload\n            FROM runs\n            JOIN compiled_execution_plans plan ON plan.run_id = runs.id\n            WHERE runs.id = $1 AND runs.lab_id = $2\n            FOR KEY SHARE OF runs, plan\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payload",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "68e5df8a1ad9aef120c757d587f7404722e31d0f251c65d1902c179b721246be"
+}

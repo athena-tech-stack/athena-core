@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT status, lease_expires_at > now(), lease_expires_at <= now() + interval '16 seconds', completed_at IS NULL FROM session_attachment_mutation_claims WHERE id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "12e38ff5cf297b42b5d12e0adf374a403e6bf3e8fc6231e5814ef51f4cac2363"
+}

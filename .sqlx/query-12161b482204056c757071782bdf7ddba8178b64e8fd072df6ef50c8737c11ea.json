@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT source.ended_at IS NOT NULL AS \"source_ended!\", replacement.ended_at IS NULL AS \"replacement_open!\" FROM session_transcripts source, session_transcripts replacement WHERE source.id = $1 AND replacement.id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_ended!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 1,
+        "name": "replacement_open!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "12161b482204056c757071782bdf7ddba8178b64e8fd072df6ef50c8737c11ea"
+}

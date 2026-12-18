@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT connection_generation, COALESCE(status = 'connected' AND revoked_at IS NULL\n          AND connection_lease_expires_at > now(), false) AS \"connected!\"\n         FROM compute_endpoints WHERE id = $1 FOR SHARE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "connected!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "17746dda0e516d2a294c4eb04348a225e155eeb8697a0fe68887db34a2cd9e5b"
+}

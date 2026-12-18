@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE authoring_contexts SET retired_at = now(), retirement_operation_id = $2, updated_at = now()\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "40e41c29ab092ed928b276fb155735875565e741d5d3c79d0419eb9a0c0c6f26"
+}

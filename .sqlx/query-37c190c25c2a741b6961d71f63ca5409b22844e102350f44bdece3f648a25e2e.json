@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE runtime_calls SET result_consumed_at = now() WHERE parent_execution_attempt_id = $1 AND result_consumed_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "37c190c25c2a741b6961d71f63ca5409b22844e102350f44bdece3f648a25e2e"
+}

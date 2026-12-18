@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT run_id AS \"run_id!\"\n        FROM run_policy_state\n        WHERE run_id = ANY($1)\n        ORDER BY run_id\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a332b471b2601bb80ada004642d08730960a669273e3f75d46d6d77278ddb9d0"
+}

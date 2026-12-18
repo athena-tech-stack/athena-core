@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT output.id AS \"id!\", output.lab_id AS \"lab_id!\", output.run_id AS \"run_id!\",\n                   reference.path AS \"path?\", reference.content_hash AS \"content_hash?\"\n            FROM execution_outputs output\n            LEFT JOIN execution_output_references reference ON reference.execution_output_id = output.id\n            WHERE output.deleted_at IS NULL AND EXISTS (\n                SELECT 1 FROM execution_output_references linked\n                WHERE linked.execution_output_id = output.id AND linked.artifact_id = $1\n            )\n            ORDER BY output.id, reference.path\n            FOR KEY SHARE OF output\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "path?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "content_hash?",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "4496848d19f942b0aae2431ea4d59d449372f01992750bf375a76d2f6bd62b0e"
+}

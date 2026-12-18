@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_initialization_intents SET status = 'succeeded', lease_expires_at = NULL, completed_at = now() WHERE id = $1 AND command_id = $2 AND status = 'dispatching'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "178f429c26b0f2afa661e0ce606849ff497157f5100772ed4f29e8ab72818b04"
+}

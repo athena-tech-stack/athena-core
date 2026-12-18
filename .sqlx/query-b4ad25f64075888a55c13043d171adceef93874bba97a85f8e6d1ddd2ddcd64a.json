@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT endpoint.id, compute_pool.lab_id, endpoint.connection_generation AS \"connection_generation!\" FROM compute_endpoints endpoint JOIN compute_pools compute_pool ON compute_pool.id = endpoint.compute_pool_id WHERE endpoint.kind = 'daemon' AND endpoint.status = 'connected' AND endpoint.connection_generation IS NOT NULL AND endpoint.connection_lease_expires_at > now() AND endpoint.revoked_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "connection_generation!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "b4ad25f64075888a55c13043d171adceef93874bba97a85f8e6d1ddd2ddcd64a"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO execution_output_references (execution_output_id, path, content_hash) VALUES ($1, '', $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c19189d10e44b6c92ee1979637a0d24c19a30abb67d897c5374300a5baa21fc4"
+}

@@ -1,0 +1,1149 @@
+syntax = "proto3";
+
+package athena.runtime.endpoint.v1;
+
+import "athena/common/v1/errors.proto";
+import "athena/discovery/v1/discovery.proto";
+import "athena/execution/v1/attempt.proto";
+import "athena/runtime/block/v1/block_worker.proto";
+import "athena/value/v1/value.proto";
+import "athena/workflow/v1/workflow.proto";
+
+// EndpointGatewayService is hosted by the Rust control plane. A customer-side
+// Rust endpoint always dials outward and maintains one reconnectable stream.
+service EndpointGatewayService {
+  rpc EndpointSession(stream EndpointSessionRequest) returns (stream EndpointSessionResponse);
+}
+
+// This is an exact bilateral protocol fence, not a negotiated version range.
+enum EndpointProtocolRevision {
+  ENDPOINT_PROTOCOL_REVISION_UNSPECIFIED = 0;
+  reserved 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V1", "ENDPOINT_PROTOCOL_REVISION_EXACT_V2", "ENDPOINT_PROTOCOL_REVISION_EXACT_V3", "ENDPOINT_PROTOCOL_REVISION_EXACT_V4", "ENDPOINT_PROTOCOL_REVISION_EXACT_V5", "ENDPOINT_PROTOCOL_REVISION_EXACT_V6", "ENDPOINT_PROTOCOL_REVISION_EXACT_V7", "ENDPOINT_PROTOCOL_REVISION_EXACT_V8", "ENDPOINT_PROTOCOL_REVISION_EXACT_V9", "ENDPOINT_PROTOCOL_REVISION_EXACT_V10", "ENDPOINT_PROTOCOL_REVISION_EXACT_V11", "ENDPOINT_PROTOCOL_REVISION_EXACT_V12", "ENDPOINT_PROTOCOL_REVISION_EXACT_V13", "ENDPOINT_PROTOCOL_REVISION_EXACT_V14", "ENDPOINT_PROTOCOL_REVISION_EXACT_V15", "ENDPOINT_PROTOCOL_REVISION_EXACT_V16", "ENDPOINT_PROTOCOL_REVISION_EXACT_V17", "ENDPOINT_PROTOCOL_REVISION_EXACT_V18", "ENDPOINT_PROTOCOL_REVISION_EXACT_V19", "ENDPOINT_PROTOCOL_REVISION_EXACT_V20", "ENDPOINT_PROTOCOL_REVISION_EXACT_V21", "ENDPOINT_PROTOCOL_REVISION_EXACT_V22", "ENDPOINT_PROTOCOL_REVISION_EXACT_V23";
+  reserved 24;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V24";
+  reserved 25;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V25";
+  reserved 26;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V26";
+  reserved 27;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V27";
+  reserved 28;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V28";
+  reserved 29;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V29";
+  reserved 30;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V30";
+  reserved 31;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V31";
+  reserved 32;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V32";
+  reserved 33;
+  reserved "ENDPOINT_PROTOCOL_REVISION_EXACT_V33";
+  ENDPOINT_PROTOCOL_REVISION_EXACT_V34 = 34;
+}
+
+// EndpointRole preserves the distinct products unified by one transport.
+enum EndpointRole {
+  ENDPOINT_ROLE_UNSPECIFIED = 0;
+  // Sync endpoints own authoring workspaces and may advertise process lanes.
+  ENDPOINT_ROLE_SYNC = 1;
+  // Runner endpoints own headless Docker or Kubernetes execution lanes.
+  ENDPOINT_ROLE_RUNNER = 2;
+}
+
+enum EndpointDrainState {
+  ENDPOINT_DRAIN_STATE_UNSPECIFIED = 0;
+  ENDPOINT_DRAIN_STATE_ACTIVE = 1;
+  ENDPOINT_DRAIN_STATE_DRAINING = 2;
+}
+
+// SessionFence must accompany every post-Hello endpoint frame.
+message SessionFence {
+  string compute_endpoint_id = 1;
+  uint64 connection_generation = 2;
+  string transport_session_id = 3;
+}
+
+// EndpointSessionRequest is every endpoint-to-control-plane frame.
+message EndpointSessionRequest {
+  reserved 9;
+  reserved "going_away";
+
+  oneof body {
+    Hello hello = 1;
+    ReconcileSnapshot reconcile_snapshot = 2;
+    ReconcileApplied reconcile_applied = 3;
+    EndpointHeartbeat heartbeat = 4;
+    CommandAccepted command_accepted = 5;
+    CommandResult command_result = 6;
+    AttemptEvent attempt_event = 7;
+    WorkClaim work_claim = 8;
+    SupervisorRelease supervisor_release = 10;
+  }
+}
+
+// Hello is the mandatory first frame. The bearer credential belongs in gRPC
+// metadata and is never serialized into this message.
+message Hello {
+  reserved 7, 9, 10;
+  reserved "backends", "max_inflight_commands", "max_inflight_attempts";
+
+  string compute_endpoint_id = 1;
+  string machine_id = 2;
+  uint64 connection_generation = 3;
+  EndpointRole role = 4;
+  // Informational executable release identity; compatibility is revision-owned.
+  string endpoint_version = 5;
+  EndpointProtocolRevision protocol_revision = 6;
+  repeated RepositoryObservation repositories = 8;
+  repeated AuthoringContextObservation authoring_contexts = 11;
+  // Single execution backend lane advertised by this endpoint (omitted only for
+  // authoring-only sync endpoints with --limit 0).
+  BackendCapability backend = 12;
+}
+
+// BackendCapability advertises one enrolled backend lane. Resource matching
+// remains server-owned and uses the canonical execution backend enumeration.
+message BackendCapability {
+  string compute_endpoint_backend_id = 1;
+  athena.execution.v1.ExecutionBackend backend = 2;
+  optional uint32 lane_limit = 3;
+  ResourceInventory resources = 4;
+}
+
+message ResourceInventory {
+  uint64 cpu_millis = 1;
+  uint64 memory_bytes = 2;
+  repeated GpuDevice gpus = 3;
+  repeated AcceleratorProfile accelerator_profiles = 4;
+}
+
+// GpuDevice preserves exact device identity for Docker allocation.
+message GpuDevice {
+  string device_id = 1;
+  uint64 memory_bytes = 2;
+  string accelerator_class = 3;
+}
+
+// AcceleratorProfile is a runner-local named Kubernetes scheduling profile.
+message AcceleratorProfile {
+  string name = 1;
+  string accelerator_class = 2;
+  uint64 gpu_memory_bytes = 3;
+  bool default = 4;
+}
+
+// RepositoryObservation is endpoint-local observed state, not authoring
+// identity. The server binds it to canonical contexts and placement records.
+message RepositoryObservation {
+  string workspace_id = 1;
+  string local_path = 2;
+  optional string repo_url = 3;
+  optional string canonical_remote_name = 4;
+  optional string current_branch = 5;
+  optional string last_commit_sha = 6;
+  bool is_dirty = 7;
+}
+
+enum ObservationConfidence {
+  OBSERVATION_CONFIDENCE_UNSPECIFIED = 0;
+  OBSERVATION_CONFIDENCE_EXACT = 1;
+  OBSERVATION_CONFIDENCE_UNCERTAIN = 2;
+}
+
+// AuthoringContextObservation reports generation-fenced physical state for one
+// server-issued binding. It never changes attachment selection or branch
+// identity and an uncertain observation is never portable.
+message AuthoringContextObservation {
+  MaterializationFence materialization = 1;
+  string materialized_path = 2;
+  optional string observed_head_sha = 3;
+  bool is_dirty = 4;
+  ObservationConfidence confidence = 5;
+  athena.discovery.v1.InspectorCatalogObservation inspector_catalog = 6;
+}
+
+// HelloAck admits one exact stream and mints its replacement fence.
+message HelloAck {
+  string transport_session_id = 1;
+  EndpointProtocolRevision protocol_revision = 2;
+  reserved 3;
+  reserved "required_endpoint_version";
+  uint32 lease_ttl_seconds = 4;
+  uint32 heartbeat_interval_seconds = 5;
+  uint64 credential_expires_unix_ms = 6;
+}
+
+// ReconcileSnapshot is mandatory after HelloAck and before new work. It
+// describes only endpoint-local effects that must be reconciled with durable
+// server truth.
+message ReconcileSnapshot {
+  reserved 6;
+  reserved "authoring_contexts";
+
+  SessionFence fence = 1;
+  string snapshot_id = 2;
+  repeated ActiveAttempt active_attempts = 3;
+  repeated LocalCommandState commands = 4;
+  repeated string unacked_attempt_event_ids = 5;
+}
+
+message ActiveAttempt {
+  string execution_attempt_id = 1;
+  string dispatch_id = 2;
+  string compute_endpoint_backend_id = 3;
+}
+
+enum LocalCommandPhase {
+  LOCAL_COMMAND_PHASE_UNSPECIFIED = 0;
+  LOCAL_COMMAND_PHASE_ACCEPTED = 1;
+  LOCAL_COMMAND_PHASE_RUNNING = 2;
+  LOCAL_COMMAND_PHASE_COMPLETED = 3;
+}
+
+message LocalCommandState {
+  string command_id = 1;
+  bytes payload_digest = 2;
+  LocalCommandPhase phase = 3;
+  optional string result_id = 4;
+}
+
+enum AttemptReconcileDisposition {
+  ATTEMPT_RECONCILE_DISPOSITION_UNSPECIFIED = 0;
+  ATTEMPT_RECONCILE_DISPOSITION_CONTINUE = 1;
+  ATTEMPT_RECONCILE_DISPOSITION_CANCEL = 2;
+  ATTEMPT_RECONCILE_DISPOSITION_STALE = 3;
+}
+
+message AttemptReconcileAction {
+  string execution_attempt_id = 1;
+  string dispatch_id = 2;
+  AttemptReconcileDisposition disposition = 3;
+  optional string reason = 4;
+  // Present for CONTINUE and CANCEL. CONTINUE authorizes the recovered live
+  // attempt; CANCEL authorizes only its durable terminal callback replay.
+  // STALE never carries a capability.
+  optional AttemptFence attempt_fence = 5;
+}
+
+enum CommandReconcileDisposition {
+  COMMAND_RECONCILE_DISPOSITION_UNSPECIFIED = 0;
+  COMMAND_RECONCILE_DISPOSITION_REPLAY = 1;
+  COMMAND_RECONCILE_DISPOSITION_WAIT_FOR_RESULT = 2;
+  COMMAND_RECONCILE_DISPOSITION_RESULT_ACKNOWLEDGED = 3;
+  COMMAND_RECONCILE_DISPOSITION_STALE = 4;
+}
+
+message CommandReconcileAction {
+  string command_id = 1;
+  CommandReconcileDisposition disposition = 2;
+  // Present only for REPLAY. The server owns the durable command body; the
+  // endpoint journal retains only identity and phase.
+  EndpointCommand command = 3;
+}
+
+// ReconcilePlan is server-authoritative recovery for one snapshot.
+message ReconcilePlan {
+  string reconciliation_id = 1;
+  string snapshot_id = 2;
+  repeated AttemptReconcileAction attempts = 3;
+  repeated CommandReconcileAction commands = 4;
+  repeated string replay_attempt_event_ids = 5;
+}
+
+message ReconcileApplied {
+  SessionFence fence = 1;
+  string reconciliation_id = 2;
+}
+
+// ReconcileActivated is the server's final admission fence. Endpoint-local
+// replay and recovered processes remain paused until this exact generation
+// and transport session are acknowledged.
+message ReconcileActivated {
+  SessionFence fence = 1;
+  string reconciliation_id = 2;
+}
+
+// EndpointHeartbeat renews the transport lease and reports bounded load.
+message EndpointHeartbeat {
+  reserved 3;
+  reserved "active_attempts";
+
+  SessionFence fence = 1;
+  EndpointDrainState drain_state = 2;
+  repeated RepositoryObservation repositories = 4;
+  uint32 command_queue_depth = 5;
+  uint32 callback_queue_depth = 6;
+  repeated AuthoringContextObservation authoring_contexts = 7;
+}
+
+// MaterializationFence identifies placement without changing logical resource
+// identity or the selected branch.
+message MaterializationFence {
+  string workspace_id = 1;
+  string authoring_context_id = 2;
+  string context_materialization_binding_id = 3;
+  string branch_name = 4;
+}
+
+message EnsureMaterializationCommand {
+  MaterializationFence materialization = 1;
+  string commit_sha = 2;
+  optional string requested_path = 3;
+}
+
+message DeleteMaterializationCommand {
+  MaterializationFence materialization = 1;
+  reserved 2;
+  reserved "require_clean";
+  string expected_path = 3;
+  bool repository_root = 4;
+  string retirement_operation_id = 5;
+}
+
+// Git discovers physical checkouts; ownership is admitted by the server.
+message FindManagedWorktreeCommand {
+  string workspace_id = 1;
+  reserved 2;
+  reserved "candidates";
+  string branch_name = 3;
+}
+
+message ManagedWorktreeFoundResult {
+  reserved 1;
+  reserved "source";
+  optional string worktree_path = 2;
+}
+
+// Observes and caches a server-admitted checkout; never changes files.
+message AdoptManagedWorktreeCommand {
+  reserved 1;
+  reserved "source";
+  MaterializationFence materialization = 2;
+  string worktree_path = 3;
+}
+
+message GetMaterializationStatusCommand {
+  MaterializationFence materialization = 1;
+  // Exact server-pinned physical path. Rebuild the in-memory binding cache only
+  // after verifying the enrolled repository root or an exact registered Git
+  // worktree. Directory names do not establish binding ownership.
+  string expected_path = 2;
+}
+
+message GetWorkspaceRegistryCommand {}
+
+message ListConfigsCommand {
+  MaterializationFence materialization = 1;
+}
+
+message ReadConfigCommand {
+  MaterializationFence materialization = 1;
+  string config_path = 2;
+}
+
+message DiscoverWorkspaceCommand {
+  reserved 3;
+  reserved "exact_commit_tree";
+
+  MaterializationFence materialization = 1;
+  repeated string scan_paths = 2;
+}
+
+// Read scanner configuration from the selected source without executing it.
+// An exact commit uses the same archive representation as publication discovery.
+message InspectDiscoveryCommand {
+  MaterializationFence materialization = 1;
+  optional string commit_sha = 2;
+}
+
+message DiscoveryInspectionResult {
+  MaterializationFence materialization = 1;
+  optional string commit_sha = 2;
+  uint64 timeout_seconds = 3;
+}
+
+message PrepareExactPublicationCommand {
+  MaterializationFence materialization = 1;
+  string lab_id = 2;
+  string repo_url = 3;
+  string commit_sha = 4;
+  bool upload_code_bundle = 5;
+  optional string workspace_id = 6;
+}
+
+message UploadCodeBundleCommand {
+  string workspace_id = 1;
+  string lab_id = 2;
+  string repo_url = 3;
+  string commit_sha = 4;
+}
+
+message CodeBundleUploadResult {
+  string repo_url = 1;
+  string commit_sha = 2;
+  string content_hash = 3;
+  uint64 size_bytes = 4;
+}
+
+message ScannerImageSource {
+  MaterializationFence materialization = 1;
+  string language = 2;
+}
+
+message PublishedBlockImageSource {
+  string workspace_id = 1;
+  string repo_url = 2;
+  string commit_sha = 3;
+  string block_key = 4;
+  athena.discovery.v1.DockerfileImageSpec image_spec = 5;
+}
+
+message ImageBuildSource {
+  oneof source {
+    ScannerImageSource scanner = 1;
+    PublishedBlockImageSource block = 2;
+  }
+}
+
+message InspectImageCommand {
+  ImageBuildSource source = 1;
+}
+
+// The inspected source must still match before and after the build. The
+// endpoint owns the checkout, Docker invocation, push, and source comparison.
+message BuildImageCommand {
+  ImageBuildSource source = 1;
+  ImageInspectionResult expected = 2;
+  string image_uri = 3;
+  uint64 timeout_seconds = 4;
+}
+
+message ImageInspectionResult {
+  string repo_url = 1;
+  optional string commit_sha = 2;
+  bool is_dirty = 3;
+  athena.discovery.v1.DockerfileImageSpec image_spec = 4;
+  optional MaterializationResult materialization = 5;
+}
+
+message ImageBuildResult {
+  ImageInspectionResult source = 1;
+  string image_uri = 2;
+  string image_digest = 3;
+  string log_summary = 4;
+}
+
+message GitStatusCommand {
+  MaterializationFence materialization = 1;
+}
+
+message GitCommitCommand {
+  MaterializationFence materialization = 1;
+  string message = 2;
+  repeated string paths = 3;
+}
+
+// Publish one exact commit. The endpoint observes origin, proves fast-forward
+// ancestry, and pushes with an exact lease (including absence for a new ref).
+// Athena published-head expectations belong exclusively to the control plane.
+message GitPushCommand {
+  MaterializationFence materialization = 1;
+  string remote_name = 2;
+  string branch_name = 3;
+  reserved 4;
+  reserved "expected_remote_head_sha";
+  string commit_sha = 5;
+}
+
+enum MaterializationReconcileMode {
+  MATERIALIZATION_RECONCILE_MODE_UNSPECIFIED = 0;
+  MATERIALIZATION_RECONCILE_MODE_FAST_FORWARD_ONLY = 1;
+  MATERIALIZATION_RECONCILE_MODE_REBASE = 2;
+  MATERIALIZATION_RECONCILE_MODE_MERGE = 3;
+}
+
+// ReconcileMaterializationCommand updates one clean, exact materialization
+// from its remote branch. The endpoint checks the optional remote-head CAS
+// before applying the explicitly selected reconcile mode.
+message ReconcileMaterializationCommand {
+  MaterializationFence materialization = 1;
+  string remote_name = 2;
+  string branch_name = 3;
+  MaterializationReconcileMode mode = 4;
+  optional string expected_remote_head_sha = 5;
+}
+
+message ListRemoteBranchesCommand {
+  string workspace_id = 1;
+  string remote_name = 2;
+}
+
+message GetRemoteHeadCommand {
+  string workspace_id = 1;
+  string remote_name = 2;
+  string branch_name = 3;
+}
+
+message ReadWorkspaceFileCommand {
+  MaterializationFence materialization = 1;
+  string relative_path = 2;
+  uint64 max_bytes = 3;
+}
+
+message WriteWorkspaceFileCommand {
+  MaterializationFence materialization = 1;
+  string relative_path = 2;
+  bytes content = 3;
+  optional bytes expected_sha256 = 4;
+}
+
+message SearchWorkspaceFilesCommand {
+  MaterializationFence materialization = 1;
+  string query = 2;
+  repeated string relative_paths = 3;
+  uint32 max_matches = 4;
+}
+
+message RefreshInspectorsCommand {
+  MaterializationFence materialization = 1;
+}
+
+// ExecuteRepositoryToolCommand is the typed endpoint boundary for repository
+// authoring tools whose recursive input/output documents are intentionally
+// owned by the tool implementation rather than the transport.
+message ExecuteRepositoryToolCommand {
+  MaterializationFence materialization = 1;
+  string tool_name = 2;
+  athena.value.v1.EncodedValue parameters = 3;
+}
+
+// Process sessions are endpoint-memory process handles. The control plane
+// generates process_session_id and durably pins its endpoint/materialization
+// route; endpoint restart intentionally loses the in-memory process.
+message StartProcessSessionCommand {
+  MaterializationFence materialization = 1;
+  string process_session_id = 2;
+  string cmd = 3;
+  optional string workdir = 4;
+  bool tty = 5;
+  uint32 yield_time_ms = 6;
+}
+
+message InteractProcessSessionCommand {
+  string process_session_id = 1;
+  optional bytes chars = 2;
+  uint32 yield_time_ms = 3;
+}
+
+message TerminateProcessSessionCommand {
+  string process_session_id = 1;
+  string reason = 2;
+}
+
+// Persistent daemon-side CPython REPL cell execution keyed by (owner_key, attachment_id).
+message RunPythonCellCommand {
+  reserved 7;
+  reserved "api_base_url";
+
+  MaterializationFence materialization = 1;
+  string owner_key = 2;
+  string attachment_id = 3;
+  string code = 4;
+  uint32 timeout_s = 5;
+  bool reset = 6;
+  optional string lab_id = 8;
+  optional string auth_token = 9;
+}
+
+message PythonCellDisplayOutput {
+  string data_json = 1;
+}
+
+message PythonCellResult {
+  string stdout = 1;
+  string stderr = 2;
+  optional string result = 3;
+  optional string error = 4;
+  optional string reset_reason = 5;
+  repeated PythonCellDisplayOutput display_outputs = 6;
+  repeated string waited_receipt_ids = 7;
+  bool display_outputs_truncated = 8;
+}
+
+message CancelCommand {
+  string target_command_id = 1;
+  string reason = 2;
+}
+
+message DrainEndpointCommand {
+  uint32 grace_seconds = 1;
+}
+
+// EndpointCommand is a durable, generation-targeted command. command_id is a
+// UUID and payload_digest is calculated over the typed payload bytes.
+message EndpointCommand {
+  string command_id = 1;
+  uint64 target_connection_generation = 2;
+  uint64 deadline_unix_ms = 3;
+  bytes payload_digest = 4;
+  reserved 10, 14, 15, 26, 27;
+  reserved "cleanup_materializations", "save_config", "resolve_config", "execute_web_tool", "fetch_inspector";
+  oneof payload {
+    EnsureMaterializationCommand ensure_materialization = 5;
+    DeleteMaterializationCommand delete_materialization = 6;
+    CancelCommand cancel = 7;
+    DrainEndpointCommand drain = 8;
+    GetMaterializationStatusCommand get_materialization_status = 9;
+    GetWorkspaceRegistryCommand get_workspace_registry = 11;
+    ListConfigsCommand list_configs = 12;
+    ReadConfigCommand read_config = 13;
+    DiscoverWorkspaceCommand discover_workspace = 16;
+    GitStatusCommand git_status = 17;
+    GitCommitCommand git_commit = 18;
+    GitPushCommand git_push = 19;
+    ListRemoteBranchesCommand list_remote_branches = 20;
+    GetRemoteHeadCommand get_remote_head = 21;
+    ReadWorkspaceFileCommand read_workspace_file = 22;
+    WriteWorkspaceFileCommand write_workspace_file = 23;
+    SearchWorkspaceFilesCommand search_workspace_files = 24;
+    RefreshInspectorsCommand refresh_inspectors = 25;
+    ReconcileMaterializationCommand reconcile_materialization = 28;
+    ExecuteRepositoryToolCommand execute_repository_tool = 29;
+    StartProcessSessionCommand start_process_session = 30;
+    InteractProcessSessionCommand interact_process_session = 31;
+    TerminateProcessSessionCommand terminate_process_session = 32;
+    PrepareExactPublicationCommand prepare_exact_publication = 33;
+    InspectImageCommand inspect_image = 34;
+    BuildImageCommand build_image = 35;
+    InspectDiscoveryCommand inspect_discovery = 36;
+    FindManagedWorktreeCommand find_managed_worktree = 37;
+    AdoptManagedWorktreeCommand adopt_managed_worktree = 38;
+    UploadCodeBundleCommand upload_code_bundle = 39;
+    RunPythonCellCommand run_python_cell = 40;
+  }
+}
+
+// CommandAccepted means the endpoint durably journaled this exact ID/digest.
+message CommandAccepted {
+  SessionFence fence = 1;
+  string command_id = 2;
+  bytes payload_digest = 3;
+}
+
+// CommandAcceptedAck confirms that acceptance was durably observed server-side.
+message CommandAcceptedAck {
+  string command_id = 1;
+}
+
+message MaterializationResult {
+  MaterializationFence materialization = 1;
+  string materialized_path = 2;
+  optional string head_sha = 3;
+  bool is_dirty = 4;
+}
+
+message WorkspaceRegistryEntry {
+  string workspace_id = 1;
+  string local_path = 2;
+  optional string repo_url = 3;
+  repeated AuthoringContextObservation authoring_contexts = 4;
+}
+
+message WorkspaceRegistryResult {
+  repeated WorkspaceRegistryEntry workspaces = 1;
+}
+
+message ConfigSummary {
+  string config_path = 1;
+  bytes sha256 = 2;
+}
+
+message ConfigListResult {
+  repeated ConfigSummary configs = 1;
+}
+
+message ConfigDocumentResult {
+  string config_path = 1;
+  bytes sha256 = 2;
+  athena.value.v1.EncodedValue document = 3;
+}
+
+message DiscoveryResult {
+  MaterializationFence materialization = 1;
+  athena.discovery.v1.DiscoverySnapshot snapshot = 2;
+}
+
+message GitStatusResult {
+  string branch_name = 1;
+  optional string head_sha = 2;
+  bool is_dirty = 3;
+  repeated string changed_paths = 4;
+}
+
+message GitCommitResult {
+  string commit_sha = 1;
+}
+
+message GitPushResult {
+  string remote_head_sha = 1;
+}
+
+message MaterializationReconciledResult {
+  MaterializationFence materialization = 1;
+  string remote_name = 2;
+  string branch_name = 3;
+  MaterializationReconcileMode mode = 4;
+  string head_sha = 5;
+}
+
+message RemoteBranch {
+  string branch_name = 1;
+  string head_sha = 2;
+}
+
+message RemoteBranchesResult {
+  repeated RemoteBranch branches = 1;
+}
+
+message RemoteHeadResult {
+  string branch_name = 1;
+  optional string head_sha = 2;
+}
+
+message WorkspaceFileResult {
+  string relative_path = 1;
+  bytes content = 2;
+  bytes sha256 = 3;
+}
+
+message WorkspaceFileWrittenResult {
+  string relative_path = 1;
+  bytes sha256 = 2;
+}
+
+message WorkspaceFileMatch {
+  string relative_path = 1;
+  uint64 byte_offset = 2;
+  string line = 3;
+}
+
+message WorkspaceFileSearchResult {
+  repeated WorkspaceFileMatch matches = 1;
+  bool truncated = 2;
+}
+
+message InspectorCatalogResult {
+  MaterializationFence materialization = 1;
+  string materialized_path = 2;
+  athena.discovery.v1.InspectorCatalogObservation catalog = 3;
+}
+
+message RepositoryToolResult {
+  MaterializationFence materialization = 1;
+  string tool_name = 2;
+  athena.value.v1.EncodedValue content = 3;
+  optional athena.value.v1.EncodedValue metadata = 4;
+}
+
+enum ProcessSessionPhase {
+  PROCESS_SESSION_PHASE_UNSPECIFIED = 0;
+  PROCESS_SESSION_PHASE_RUNNING = 1;
+  PROCESS_SESSION_PHASE_EXITED = 2;
+  PROCESS_SESSION_PHASE_TERMINATED = 3;
+  PROCESS_SESSION_PHASE_LOST = 4;
+}
+
+message ProcessSessionResult {
+  string process_session_id = 1;
+  ProcessSessionPhase phase = 2;
+  bytes output = 3;
+  uint64 original_output_bytes = 4;
+  uint64 omitted_output_bytes = 5;
+  bool truncated = 6;
+  optional int32 exit_code = 7;
+  bool tty = 8;
+}
+
+message EmptyCommandResult {}
+
+// CommandResult is replayable until the server acknowledges result_id.
+message CommandResult {
+  SessionFence fence = 1;
+  string command_id = 2;
+  string result_id = 3;
+  reserved 7, 11, 12, 23, 24, 25;
+  reserved "materialization_cleanup", "config_saved", "config_resolved", "web_tool", "inspector_fetch", "inspector_error";
+  oneof outcome {
+    MaterializationResult materialization = 4;
+    EmptyCommandResult completed = 5;
+    athena.common.v1.Failure failure = 6;
+    WorkspaceRegistryResult workspace_registry = 8;
+    ConfigListResult config_list = 9;
+    ConfigDocumentResult config_document = 10;
+    DiscoveryResult discovery = 13;
+    GitStatusResult git_status = 14;
+    GitCommitResult git_commit = 15;
+    GitPushResult git_push = 16;
+    RemoteBranchesResult remote_branches = 17;
+    RemoteHeadResult remote_head = 18;
+    WorkspaceFileResult workspace_file = 19;
+    WorkspaceFileWrittenResult workspace_file_written = 20;
+    WorkspaceFileSearchResult workspace_file_search = 21;
+    InspectorCatalogResult inspector_catalog = 22;
+    MaterializationReconciledResult materialization_reconciled = 26;
+    RepositoryToolResult repository_tool = 27;
+    ProcessSessionResult process_session = 28;
+    ImageInspectionResult image_inspection = 29;
+    ImageBuildResult image_build = 30;
+    DiscoveryInspectionResult discovery_inspection = 31;
+    ManagedWorktreeFoundResult managed_worktree_found = 32;
+    CodeBundleUploadResult code_bundle_upload = 33;
+    PythonCellResult python_cell = 34;
+  }
+}
+
+enum DurableAckDisposition {
+  DURABLE_ACK_DISPOSITION_UNSPECIFIED = 0;
+  DURABLE_ACK_DISPOSITION_APPLIED = 1;
+  DURABLE_ACK_DISPOSITION_ALREADY_APPLIED = 2;
+  DURABLE_ACK_DISPOSITION_STALE_REJECTED = 3;
+}
+
+message CommandResultAck {
+  string command_id = 1;
+  string result_id = 2;
+  DurableAckDisposition disposition = 3;
+}
+
+// AttemptFence is the complete execution capability checked for every event.
+message AttemptFence {
+  string execution_attempt_id = 1;
+  string dispatch_id = 2;
+  string dispatch_token = 3;
+  string compute_endpoint_backend_id = 4;
+}
+
+// Resource creation reports identity only. The worker's atomic task claim is
+// the sole dispatched -> running transition.
+message AttemptResourceCreated {
+  oneof resource {
+    ProcessResourceIdentity process = 1;
+    DockerResourceIdentity docker = 2;
+    KubernetesResourceIdentity kubernetes = 3;
+  }
+}
+
+message ProcessResourceIdentity {
+  uint32 pid = 1;
+  string process_start_id = 2;
+  int32 process_group_id = 3;
+}
+
+message DockerResourceIdentity {
+  string docker_host = 1;
+  string container_id = 2;
+}
+
+message KubernetesResourceIdentity {
+  string cluster = 1;
+  string namespace = 2;
+  string name = 3;
+  string uid = 4;
+}
+
+message AttemptCompleted {
+  athena.runtime.block.v1.BlockCompletion completion = 1;
+  athena.runtime.block.v1.EventDeliveryDiagnostic event_delivery_diagnostic = 2;
+}
+
+message AttemptKilled {
+  string reason = 1;
+  athena.runtime.block.v1.EventDeliveryDiagnostic event_delivery_diagnostic = 2;
+}
+
+message AttemptFailed {
+  // Fields 1-3 were the pre-canonical code/message/retryable tuple. Attempt
+  // events are journaled as protobuf bytes, so new meanings must never reuse
+  // those numbers even though the live protocol has an exact revision fence.
+  reserved 1, 2, 3;
+  reserved "code", "message", "retryable";
+  athena.common.v1.Failure failure = 4;
+  string traceback = 5;
+  athena.runtime.block.v1.EventDeliveryDiagnostic event_delivery_diagnostic = 6;
+}
+
+// AttemptEvent is durably replayed by stable event_id until its final ACK.
+message AttemptEvent {
+  reserved 4;
+  reserved "started";
+  SessionFence fence = 1;
+  string event_id = 2;
+  AttemptFence attempt = 3;
+  oneof event {
+    AttemptCompleted completed = 5;
+    AttemptFailed failed = 6;
+    AttemptKilled killed = 7;
+    AttemptResourceCreated resource_created = 8;
+    KubernetesResourceCleaned kubernetes_resource_cleaned = 9;
+  }
+}
+
+// A cleanup acknowledgement never authorizes deletion. The server must have
+// already issued durable cleanup intent for this dispatch and exact Job UID.
+message KubernetesResourceCleaned {
+  optional string job_uid = 1;
+}
+
+message SupervisorRelease {
+  SessionFence fence = 1;
+}
+
+message SupervisorReleased {}
+
+message AttemptEventAck {
+  string event_id = 1;
+  DurableAckDisposition disposition = 2;
+}
+
+message AttemptLeaseRenewal {
+  string execution_attempt_id = 1;
+  string dispatch_id = 2;
+}
+
+// WorkAvailable is a coalescible hint to offer capacity on this stream.
+// Only a fenced WorkClaim can acquire an assignment.
+message WorkAvailable {}
+
+// WorkClaim is endpoint pull/credit. The server remains the canonical matcher.
+message WorkClaim {
+  reserved 2;
+  reserved "compute_endpoint_backend_ids";
+
+  SessionFence fence = 1;
+  repeated AttemptLeaseRenewal lease_renewals = 3;
+  uint32 available_slots = 4;
+  optional string kubernetes_after_dispatch_id = 5;
+  optional string compute_endpoint_backend_id = 6;
+}
+
+// ResourceRequest preserves the portable authored requirements used by the
+// server matcher. Zero GPU count means no accelerator request.
+message ResourceRequest {
+  optional uint64 cpu_millis = 1;
+  optional uint64 memory_bytes = 2;
+  uint32 gpu_count = 3;
+  optional uint64 gpu_memory_bytes = 4;
+  optional string accelerator_class = 5;
+  optional uint64 shared_memory_bytes = 6;
+  optional uint64 ephemeral_storage_bytes = 7;
+}
+
+message ProcessResourceAllocation {}
+
+// DockerResourceAllocation is the exact whole-device selection. The endpoint
+// must pass these device IDs to Docker and must not choose substitutes.
+message DockerResourceAllocation {
+  repeated string gpu_device_ids = 1;
+}
+
+// KubernetesResourceAllocation names the exact advertised runner-local
+// accelerator profile selected by the server.
+message KubernetesResourceAllocation {
+  optional string accelerator_profile = 1;
+}
+
+message ResourceAllocation {
+  optional uint64 cpu_millis = 1;
+  optional uint64 memory_bytes = 2;
+  uint32 gpu_count = 6;
+  optional uint64 shared_memory_bytes = 7;
+  optional uint64 ephemeral_storage_bytes = 8;
+  oneof backend {
+    ProcessResourceAllocation process = 3;
+    DockerResourceAllocation docker = 4;
+    KubernetesResourceAllocation kubernetes = 5;
+  }
+}
+
+message ExecutionEnvironmentVariable {
+  string name = 1;
+  string value = 2;
+  bool sensitive = 3;
+}
+
+message ExecutionExecutable {
+  string kind = 1;
+  string file_path = 2;
+  string entrypoint = 3;
+  string language = 4;
+}
+
+// ProcessLaunch carries the process-specific launch command. The endpoint
+// materializes a detached worktree from AttemptAssignment.code_ref for every
+// attempt.
+message ProcessLaunch {
+  reserved 1;
+  reserved "materialization";
+  // Canonical BlockEnvironment.executable argv. The endpoint appends the
+  // fixed SDK harness module and executes the resulting argv directly.
+  repeated string executable_prefix = 2;
+}
+
+message ContainerLaunch {
+  string image = 1;
+  optional string image_digest = 2;
+  repeated string executable_prefix = 3;
+}
+
+// KubernetesLaunch keeps the user-authored worker image separate from the
+// platform-owned materializer image used to prepare its shared workspace.
+message KubernetesLaunch {
+  ContainerLaunch worker = 1;
+  // Exact repository@sha256 digest selected by the control plane.
+  string materializer_image = 2;
+}
+
+message CodeBundleRef {
+  string bundle_id = 1;
+  string storage_key = 2;
+  string content_hash = 3;
+  optional uint64 size_bytes = 4;
+  string download_url = 5;
+  string archive_format = 6;
+}
+
+message AttemptLaunch {
+  oneof backend {
+    ProcessLaunch process = 1;
+    ContainerLaunch docker = 2;
+    KubernetesLaunch kubernetes = 3;
+  }
+}
+
+message AttemptAssignment {
+  AttemptFence attempt = 1;
+  string run_id = 2;
+  string node_id = 3;
+  // Published container work is repository-addressed and need not have a
+  // mutable workspace. Process work carries the enrolled workspace whose Git
+  // repository supplies the exact detached execution checkout.
+  optional string workspace_id = 4;
+  athena.execution.v1.ExecutionBackend backend = 5;
+  athena.workflow.v1.CodeRef code_ref = 6;
+  optional string compute_pool_name = 7;
+  optional string compute_pool_id = 8;
+  // Task inputs/config are delivered through BlockWorker.ReadTaskInputs.
+  reserved 9, 10;
+  reserved "config", "inputs";
+  ResourceRequest resource_request = 11;
+  ResourceAllocation resource_allocation = 12;
+  ExecutionExecutable executable = 13;
+  repeated ExecutionEnvironmentVariable environment = 14;
+  AttemptLaunch launch = 15;
+  optional CodeBundleRef code_bundle = 16;
+  repeated string input_artifact_ids = 17;
+  reserved 18;
+  reserved "worker_reuse_policy";
+  repeated string secret_names = 19;
+  optional string effective_cache_key = 20;
+  optional uint32 max_execution_seconds = 21;
+  optional uint32 unschedulable_timeout_seconds = 22;
+  // Required captured attempt policy, forwarded unchanged to the worker.
+  optional uint32 runner_reconnect_grace_seconds = 23;
+}
+
+message WorkAssignments {
+  repeated AttemptAssignment assignments = 1;
+  repeated string cancel_dispatch_ids = 2;
+  uint32 lease_ttl_seconds = 3;
+  repeated KubernetesDispatchPlan kubernetes_dispatches = 4;
+  optional string kubernetes_next_dispatch_id = 5;
+}
+
+// Durable dispatch intent, replayed even when the replacement runner has no
+// local journal. Only cleanup=true authorizes deletion of an exact Job UID.
+message KubernetesDispatchPlan {
+  AttemptFence attempt = 1;
+  string cluster = 2;
+  string namespace = 3;
+  string job_name = 4;
+  optional string job_uid = 5;
+  bool cleanup = 6;
+  optional AttemptAssignment assignment = 7;
+  reserved 8;
+  reserved "secrets";
+  KubernetesPlacement placement = 9;
+  KubernetesWorkerConfiguration workers = 10;
+}
+
+message KubernetesWorkerConfiguration {
+  repeated KubernetesEnvironmentVariable env = 1;
+  repeated KubernetesBlockSecret block_secrets = 2;
+  repeated KubernetesConfigFile config_files = 3;
+  optional string service_account_name = 4;
+  repeated string image_pull_secrets = 5;
+}
+
+message KubernetesKeyReference {
+  string name = 1;
+  string key = 2;
+}
+
+message KubernetesEnvironmentVariable {
+  string name = 1;
+  oneof source {
+    string value = 2;
+    KubernetesKeyReference config_map_key_ref = 3;
+  }
+}
+
+message KubernetesBlockSecret {
+  string logical_name = 1;
+  string secret_name = 2;
+  string secret_key = 3;
+  optional string as_env = 4;
+  optional string mount_path = 5;
+}
+
+message KubernetesConfigFile {
+  string config_map_name = 1;
+  string config_map_key = 2;
+  string mount_path = 3;
+}
+
+message KubernetesPlacement {
+  optional string resource_name = 1;
+  map<string, string> node_selector = 2;
+  repeated KubernetesToleration tolerations = 3;
+}
+
+message KubernetesToleration {
+  string key = 1;
+  string operator = 2;
+  string value = 3;
+  string effect = 4;
+  optional int64 toleration_seconds = 5;
+}
+
+message DrainEndpoint {
+  uint32 grace_seconds = 1;
+}
+
+// EndpointSessionResponse is every control-plane-to-endpoint frame.
+message EndpointSessionResponse {
+  oneof body {
+    HelloAck hello_ack = 1;
+    ReconcilePlan reconcile_plan = 2;
+    EndpointCommand command = 3;
+    CommandAcceptedAck command_accepted_ack = 4;
+    CommandResultAck command_result_ack = 5;
+    AttemptEventAck attempt_event_ack = 6;
+    WorkAssignments work_assignments = 7;
+    DrainEndpoint drain = 8;
+    ReconcileActivated reconcile_activated = 9;
+    SupervisorReleased supervisor_released = 10;
+    WorkAvailable work_available = 11;
+  }
+}

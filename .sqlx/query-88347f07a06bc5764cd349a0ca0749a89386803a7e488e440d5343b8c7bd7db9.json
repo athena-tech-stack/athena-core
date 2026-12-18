@@ -1,0 +1,65 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT session.id, session.title, session.created_by_user_id, actor.authoring_compute_pool_id, COALESCE(actor.authoring_pool_version, 0) AS \"authoring_pool_version!\", session.archived_at, session.created_at, session.last_activity FROM athena_sessions session LEFT JOIN session_user_states actor ON actor.session_id = session.id AND actor.user_id = $2 WHERE session.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "created_by_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "authoring_compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "authoring_pool_version!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "archived_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "last_activity",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      null,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "88347f07a06bc5764cd349a0ca0749a89386803a7e488e440d5343b8c7bd7db9"
+}

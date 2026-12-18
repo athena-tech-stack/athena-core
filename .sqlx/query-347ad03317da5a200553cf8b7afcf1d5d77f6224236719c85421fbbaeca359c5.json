@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inspector_bundles SET status = 'validating', lease_id = $3, lease_expires_at = now() + interval '5 minutes' WHERE lab_id = $1 AND revision = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "347ad03317da5a200553cf8b7afcf1d5d77f6224236719c85421fbbaeca359c5"
+}

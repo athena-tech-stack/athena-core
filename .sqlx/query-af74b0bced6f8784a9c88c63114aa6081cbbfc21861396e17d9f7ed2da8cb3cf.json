@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM session_attachment_mutation_claims WHERE session_id = $1 AND user_id = $2 AND status = 'active' AND lease_expires_at > now()) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "af74b0bced6f8784a9c88c63114aa6081cbbfc21861396e17d9f7ed2da8cb3cf"
+}

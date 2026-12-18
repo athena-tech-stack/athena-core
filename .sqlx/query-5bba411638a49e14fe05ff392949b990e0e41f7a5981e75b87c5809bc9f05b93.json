@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT endpoint.worker_limit AS \"worker_limit!\", count(backend.id) FILTER (WHERE backend.status = 'connected')::bigint AS \"connected_backends!\" FROM compute_endpoints endpoint LEFT JOIN compute_endpoint_backends backend ON backend.compute_endpoint_id = endpoint.id WHERE endpoint.id = $1 GROUP BY endpoint.worker_limit) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "5bba411638a49e14fe05ff392949b990e0e41f7a5981e75b87c5809bc9f05b93"
+}

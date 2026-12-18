@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM runtime_call_input_lineage WHERE runtime_call_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ada4eb004eab6e7844967c1f781d1a11eb8d49d4b473db951622d3e02e942be5"
+}

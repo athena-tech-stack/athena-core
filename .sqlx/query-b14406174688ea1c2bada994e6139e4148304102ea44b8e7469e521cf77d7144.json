@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE runtime_calls\n        SET state = $2,\n            child_root_node_id = COALESCE(child_root_node_id, $3),\n            error_kind = $4,\n            error_message = $5,\n            version = version + 1,\n            updated_at = now()\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b14406174688ea1c2bada994e6139e4148304102ea44b8e7469e521cf77d7144"
+}

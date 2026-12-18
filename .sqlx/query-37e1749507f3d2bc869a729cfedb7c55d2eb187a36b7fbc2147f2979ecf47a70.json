@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_policy_state policy SET applied_sequence = head.available_sequence FROM run_event_heads head WHERE policy.run_id = $1 AND head.run_id = policy.run_id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "37e1749507f3d2bc869a729cfedb7c55d2eb187a36b7fbc2147f2979ecf47a70"
+}

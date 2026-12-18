@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO gate_firing_actions (\n                gate_firing_id, action_index, action, status, result\n            )\n            VALUES ($1, $2, $3, 'pending', '{}'::jsonb)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "103eb15f470ae6ff81bbdfebd3cfb8b3c7d1f1a5a16232ebf0342ca45335c336"
+}

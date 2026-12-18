@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM code_bundles WHERE id = ANY($1) AND gc_claim_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5f453be2c263ae28cd78103d3135d9a5633dcf3c145da3d39a3ebb38d4dddb82"
+}

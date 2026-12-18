@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(MAX(seq), 0) + 1 AS \"next_seq!\",\n                  MAX(seq) FILTER (WHERE visible_to_model AND kind != 'compaction_summary') AS last_visible\n           FROM session_transcript_items WHERE transcript_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "next_seq!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "last_visible",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "51a810b698f5c9454feef261290b1c350d5db09de8b0ef28aa6b138191ba7cbf"
+}

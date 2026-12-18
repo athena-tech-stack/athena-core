@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH positioned AS (\n            SELECT request.request_id, request.kind, request.state, request.payload,\n                   COALESCE(request.approval_phase_index, 0) AS phase_index,\n                   row_number() OVER (\n                       PARTITION BY COALESCE(request.approval_phase_index, 0)\n                       ORDER BY call.tool_index\n                   ) AS ordinal,\n                   count(*) OVER (\n                       PARTITION BY COALESCE(request.approval_phase_index, 0)\n                   ) AS total\n            FROM session_pending_requests request\n            JOIN session_turn_calls call ON call.id = request.turn_call_id\n                                       AND call.turn_id = request.turn_id\n            WHERE request.turn_id = $1\n              AND request.kind = 'permission_request' AND request.state = ANY($2)\n        )\n        SELECT request_id, kind, state, payload, ordinal AS \"ordinal!\", total AS \"total!\"\n        FROM positioned\n        WHERE phase_index = (SELECT MIN(phase_index) FROM positioned)\n        ORDER BY (state = 'pending') DESC, ordinal\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "state",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 4,
+        "name": "ordinal!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "total!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "81c7be79781e396b71e00ddf6e4dab87575c02bbbf30e66b3bd8be86b5ec850c"
+}

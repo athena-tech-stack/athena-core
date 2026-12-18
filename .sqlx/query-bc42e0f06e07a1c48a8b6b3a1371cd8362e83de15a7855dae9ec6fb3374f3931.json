@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT g.id FROM mcp_oauth_grants g JOIN users u ON u.id = g.user_id\n             WHERE g.id = $1 AND g.user_id = $2 AND g.resource = $3 AND g.scope = 'athena:tools'\n               AND g.revoked_at IS NULL AND g.expires_at > clock_timestamp() AND u.is_active\n             FOR SHARE OF g, u",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "bc42e0f06e07a1c48a8b6b3a1371cd8362e83de15a7855dae9ec6fb3374f3931"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT lab.team_id, transcript.lifecycle_generation, route.adapter FROM session_transcripts transcript JOIN model_routes route ON route.id = transcript.model_route_id JOIN athena_sessions session ON session.id = transcript.session_id JOIN labs lab ON lab.id = session.lab_id WHERE transcript.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "1210c3df8e28050edfaf7e813dcf0263146ef5068aef531556ee113e99808d1e"
+}

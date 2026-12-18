@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT bool_and(revoked_at IS NOT NULL) AS \"value!\" FROM compute_endpoint_credentials WHERE compute_endpoint_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a4aa7e4064fc41d254a47915fcbd0b202b51f02b0f9354d89b5f39298ec707a3"
+}

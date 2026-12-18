@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT id, connection_owner_id, connection_generation FROM compute_endpoints WHERE status = 'connected' AND revoked_at IS NULL AND connection_owner_id IS NOT NULL AND connection_generation IS NOT NULL AND connection_lease_expires_at <= $1 ORDER BY id FOR UPDATE SKIP LOCKED) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "acf88697cdf70aa32ef5bf410154705834c94be82a745cfaedf1dc1d008c7fc4"
+}

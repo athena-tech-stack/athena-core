@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT binding.id AS materialization_binding_id,\n               endpoint.id AS compute_endpoint_id,\n               endpoint.connection_generation AS \"connection_generation!\",\n               binding.binding_kind,\n               binding.materialized_path\n        FROM context_materialization_bindings binding\n        JOIN compute_endpoints endpoint\n          ON endpoint.id = binding.compute_endpoint_id\n         AND endpoint.kind = 'daemon'\n         AND endpoint.status = 'connected'\n         AND endpoint.revoked_at IS NULL\n         AND endpoint.connection_owner_id IS NOT NULL\n         AND endpoint.connection_generation IS NOT NULL\n         AND endpoint.connection_lease_expires_at > now()\n        JOIN compute_pools pool\n          ON pool.id = endpoint.compute_pool_id\n         AND pool.lab_id = $1\n         AND pool.retired_at IS NULL\n         AND (\n              pool.scope = 'lab'\n              OR (pool.scope = 'personal' AND pool.owner_user_id = $2)\n         )\n        JOIN effective_lab_members member\n          ON member.lab_id = pool.lab_id AND member.user_id = $2\n        JOIN compute_endpoint_repository_mounts mount\n          ON mount.compute_endpoint_id = endpoint.id\n         AND mount.workspace_id = $3\n        WHERE binding.authoring_context_id = $4\n          AND binding.workspace_id = $3\n          AND binding.binding_state = 'active'\n          AND binding.released_at IS NULL\n          AND ($5::uuid IS NULL OR pool.id = $5)\n        ORDER BY binding.bound_at, binding.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "materialization_binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "connection_generation!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "binding_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "materialized_path",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "69f135fb64d1587df3f43357014a558878049949de81a1dce817c4769240b150"
+}

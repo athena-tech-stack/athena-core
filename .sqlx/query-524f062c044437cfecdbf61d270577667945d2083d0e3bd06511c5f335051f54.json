@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT command.payload_proto, command.expires_at, claim.lease_expires_at FROM compute_endpoint_outbound_commands command JOIN image_builds build ON build.id=command.id JOIN session_attachment_mutation_claims claim ON claim.id=build.mutation_claim_id WHERE build.id=$1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payload_proto",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 1,
+        "name": "expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "lease_expires_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "524f062c044437cfecdbf61d270577667945d2083d0e3bd06511c5f335051f54"
+}

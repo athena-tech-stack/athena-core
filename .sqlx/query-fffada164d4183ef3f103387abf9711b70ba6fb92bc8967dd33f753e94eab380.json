@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET last_observed_at = statement_timestamp() WHERE id = $1 RETURNING last_observed_at AS \"last_observed_at!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "last_observed_at!",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "fffada164d4183ef3f103387abf9711b70ba6fb92bc8967dd33f753e94eab380"
+}

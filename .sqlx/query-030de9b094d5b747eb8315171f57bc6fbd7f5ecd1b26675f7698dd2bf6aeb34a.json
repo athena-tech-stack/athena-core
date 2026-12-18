@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT request_digest, result\n        FROM core_control_idempotency_keys\n        WHERE request_id = $1\n          AND command_kind = 'request_node_kill'\n          AND command_scope = $2\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_digest",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "result",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "030de9b094d5b747eb8315171f57bc6fbd7f5ecd1b26675f7698dd2bf6aeb34a"
+}

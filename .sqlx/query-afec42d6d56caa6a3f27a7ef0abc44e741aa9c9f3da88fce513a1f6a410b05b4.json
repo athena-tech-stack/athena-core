@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO authoring_contexts (id, lab_id, workspace_id, repo_id, branch_name) VALUES ($1, $2, $3, 'github.com/test/references', 'main')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "afec42d6d56caa6a3f27a7ef0abc44e741aa9c9f3da88fce513a1f6a410b05b4"
+}

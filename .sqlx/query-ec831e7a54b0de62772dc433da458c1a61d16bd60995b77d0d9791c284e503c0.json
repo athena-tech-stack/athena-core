@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE runtime_calls\n                SET state = 'killed',\n                    error_kind = 'runtime_call_canceled',\n                    error_message = 'Runtime call was canceled before child admission',\n                    cancel_requested_at = now(),\n                    version = version + 1,\n                    updated_at = now()\n                WHERE id = $1\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ec831e7a54b0de62772dc433da458c1a61d16bd60995b77d0d9791c284e503c0"
+}

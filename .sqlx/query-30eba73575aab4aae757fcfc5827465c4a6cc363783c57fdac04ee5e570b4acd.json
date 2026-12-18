@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compiled_execution_plans (id, run_id, workflow_key, payload) VALUES ($1, $2, 'wake-focus', '{\"execution\":{}}'::jsonb)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "30eba73575aab4aae757fcfc5827465c4a6cc363783c57fdac04ee5e570b4acd"
+}

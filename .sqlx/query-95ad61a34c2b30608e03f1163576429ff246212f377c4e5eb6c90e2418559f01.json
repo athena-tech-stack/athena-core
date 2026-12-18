@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET connection_lease_expires_at = clock_timestamp() WHERE id = $1 AND kubernetes_config IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "95ad61a34c2b30608e03f1163576429ff246212f377c4e5eb6c90e2418559f01"
+}

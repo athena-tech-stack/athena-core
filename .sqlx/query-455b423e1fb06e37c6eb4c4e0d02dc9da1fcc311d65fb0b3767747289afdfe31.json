@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT owner_kind AS \"owner_kind!\",\n               owner_id AS \"owner_id!\",\n               input_name AS \"input_name!\"\n        FROM (\n            SELECT 'runtime_call'::text AS owner_kind,\n                   input.runtime_call_id AS owner_id,\n                   input.input_path AS input_name\n            FROM runtime_call_input_lineage input\n            JOIN runtime_calls call ON call.id = input.runtime_call_id\n            WHERE call.state IN ('pending', 'running')\n              AND (\n                  input.artifact_id = ANY($1)\n                  OR input.source_execution_output_id = ANY($2)\n              )\n\n            UNION ALL\n\n            SELECT 'attempt'::text AS owner_kind,\n                   input.execution_attempt_id AS owner_id,\n                   input.input_path AS input_name\n            FROM execution_input_lineage input\n            JOIN execution_attempts attempt ON attempt.id = input.execution_attempt_id\n            WHERE attempt.status NOT IN ('succeeded', 'failed', 'skipped', 'killed')\n              AND input.source_execution_output_id = ANY($2)\n\n            UNION ALL\n\n            SELECT 'run'::text AS owner_kind,\n                   input.run_id AS owner_id,\n                   input.input_path AS input_name\n            FROM run_input_lineage input\n            JOIN runs ON runs.id = input.run_id\n            WHERE runs.status NOT IN ('succeeded', 'failed', 'killed')\n              AND (\n                  input.artifact_id = ANY($1)\n                  OR input.source_execution_output_id = ANY($2)\n              )\n        ) pins\n        ORDER BY owner_kind, owner_id, input_name\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "owner_kind!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "owner_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "input_name!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "455b423e1fb06e37c6eb4c4e0d02dc9da1fcc311d65fb0b3767747289afdfe31"
+}

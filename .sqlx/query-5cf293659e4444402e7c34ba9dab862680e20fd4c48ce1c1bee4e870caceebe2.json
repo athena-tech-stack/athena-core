@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO context_materialization_bindings (id, authoring_context_id, compute_endpoint_id, workspace_id, binding_kind, binding_state, materialized_path, bound_at) VALUES ($1, $2, $3, $4, 'managed_worktree', 'active', '/worktrees/dirty-preferred', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5cf293659e4444402e7c34ba9dab862680e20fd4c48ce1c1bee4e870caceebe2"
+}

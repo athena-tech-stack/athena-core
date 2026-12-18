@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT EXISTS (\n                SELECT 1 FROM artifacts\n                WHERE id = $1 AND lab_id = $2\n                  AND content_hash IS NOT DISTINCT FROM $3\n                  AND run_id IS NOT DISTINCT FROM $4\n                  AND node_id IS NOT DISTINCT FROM $5\n                  AND producer_attempt_id IS NOT DISTINCT FROM $6\n            ) AS \"exists!\"\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d7e3301f08dda35247559fb0d3d9b32f8e2bdd86d97e2c4868df63dd95452695"
+}

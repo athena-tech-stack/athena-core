@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT run_id, available_sequence, retained_from_sequence\n        FROM run_event_heads\n        WHERE run_id = ANY($1)\n        ORDER BY run_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "available_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "retained_from_sequence",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "69a87569d62620fe6dde3b4ae65493edfd1c2568359e9eb72aa1f821e3316f13"
+}

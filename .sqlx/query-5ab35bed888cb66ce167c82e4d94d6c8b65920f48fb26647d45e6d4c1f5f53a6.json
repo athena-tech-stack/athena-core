@@ -1,0 +1,126 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH page AS MATERIALIZED (\n            SELECT firing.id\n            FROM gate_firings firing\n            JOIN events event\n              ON event.id = firing.trigger_event_id\n             AND event.run_sequence = firing.trigger_run_sequence\n            WHERE firing.gate_id = $1\n              AND ($2::bigint IS NULL OR firing.trigger_run_sequence < $2)\n            ORDER BY firing.trigger_run_sequence DESC\n            LIMIT $3\n        )\n        SELECT\n            firing.id AS firing_id,\n            firing.gate_id,\n            firing.budget_before,\n            firing.budget_after,\n            firing.fired_at,\n            (SELECT COALESCE(jsonb_agg(jsonb_build_object(\n                    'run_id', d.target_run_id, 'node_ids', d.node_ids, 'input', d.input,\n                    'resolved_at', d.decided_at) ORDER BY d.id), '[]'::jsonb)\n                FROM gate_firing_decisions d WHERE d.gate_firing_id = firing.id) AS \"decisions!\",\n            CASE WHEN NOT EXISTS (SELECT FROM gate_firing_open_reviews pending\n                                 WHERE pending.gate_firing_id = firing.id)\n                 THEN (SELECT greatest(max(d.decided_at), (\n                            SELECT max(delivery.updated_at) FROM gate_run_action_deliveries delivery\n                            JOIN gate_firing_actions a USING (gate_firing_id, action_index)\n                            WHERE delivery.gate_firing_id = firing.id AND a.action IN ('pause','hold')\n                        )) FROM gate_firing_decisions d WHERE d.gate_firing_id = firing.id\n                        HAVING count(*) > 0)\n            END AS \"resolved_at?\",\n            EXISTS (SELECT FROM gate_firing_open_reviews pending\n                    WHERE pending.gate_firing_id = firing.id) AS \"has_open_reviews!\",\n            event.id AS event_id,\n            event.run_id AS event_run_id,\n            event.run_sequence AS event_run_sequence,\n            event.execution_attempt_id,\n            event.event_type,\n            event.event_name,\n            event.node_id,\n            event.payload AS event_payload,\n            event.created_at AS event_created_at,\n            COALESCE(\n                jsonb_agg(\n                    jsonb_build_object(\n                        'action_index', action.action_index,\n                        'action', action.action,\n                        'status', action.status,\n                        'result', action.result,\n                        'run_results', COALESCE((\n                            SELECT jsonb_agg(jsonb_build_object('run_id', delivery.run_id, 'status', delivery.status, 'result', delivery.result) ORDER BY delivery.run_id)\n                            FROM gate_run_action_deliveries delivery\n                            WHERE delivery.gate_firing_id = action.gate_firing_id AND delivery.action_index = action.action_index\n                        ), '[]'::jsonb)\n                    )\n                    ORDER BY action.action_index\n                ) FILTER (WHERE action.gate_firing_id IS NOT NULL),\n                '[]'::jsonb\n            ) AS \"actions!\"\n        FROM page\n        JOIN gate_firings firing ON firing.id = page.id\n        JOIN events event\n          ON event.id = firing.trigger_event_id\n         AND event.run_sequence = firing.trigger_run_sequence\n        LEFT JOIN gate_firing_actions action ON action.gate_firing_id = firing.id\n        GROUP BY\n            firing.id,\n            event.id,\n            event.run_sequence\n        ORDER BY firing.trigger_run_sequence DESC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "firing_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "gate_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "budget_before",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "budget_after",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "fired_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 5,
+        "name": "decisions!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 6,
+        "name": "resolved_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "has_open_reviews!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "event_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "event_run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "event_run_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 11,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 12,
+        "name": "event_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 13,
+        "name": "event_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 14,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "event_payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 16,
+        "name": "event_created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 17,
+        "name": "actions!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      null,
+      null,
+      null,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "5ab35bed888cb66ce167c82e4d94d6c8b65920f48fb26647d45e6d4c1f5f53a6"
+}

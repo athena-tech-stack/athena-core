@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT session.id, transcript.id, transcript.model_route_id, transcript.user_id, session.lab_id, lab.team_id, EXISTS (SELECT 1 FROM effective_lab_members member WHERE member.lab_id = session.lab_id AND member.user_id = transcript.user_id) FROM athena_sessions session JOIN session_transcripts transcript ON transcript.id = $2 AND transcript.session_id = session.id JOIN labs lab ON lab.id = session.lab_id WHERE session.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "78e0fd9718b41b8f446651712b8f29f73c65b678615afda3d2471d034126edac"
+}

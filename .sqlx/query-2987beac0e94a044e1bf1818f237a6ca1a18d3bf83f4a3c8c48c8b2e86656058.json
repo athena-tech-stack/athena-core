@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO run_block_pause_requests (run_id, execution_attempt_id, request_id, reason, input_schema)\n         VALUES ($1, $2, $3, $4, $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2987beac0e94a044e1bf1818f237a6ca1a18d3bf83f4a3c8c48c8b2e86656058"
+}

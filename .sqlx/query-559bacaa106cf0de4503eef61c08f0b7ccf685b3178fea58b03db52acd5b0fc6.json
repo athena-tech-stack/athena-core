@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\" FROM session_transcripts transcript JOIN athena_sessions session ON session.id = transcript.session_id WHERE session.lab_id = $1 AND transcript.user_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "559bacaa106cf0de4503eef61c08f0b7ccf685b3178fea58b03db52acd5b0fc6"
+}

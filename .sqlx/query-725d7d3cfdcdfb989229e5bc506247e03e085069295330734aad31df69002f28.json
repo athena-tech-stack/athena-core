@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_outputs\n        SET deleted_at = $2, deleted_reason = $3\n        WHERE deleted_at IS NULL AND EXISTS (SELECT 1 FROM execution_output_references reference WHERE reference.execution_output_id = execution_outputs.id AND reference.artifact_id = $1)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "725d7d3cfdcdfb989229e5bc506247e03e085069295330734aad31df69002f28"
+}

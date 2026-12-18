@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE model_routes route SET is_active = false, updated_at = now() WHERE route.is_active = true AND NOT (route.id = ANY($1)) AND ( EXISTS ( SELECT 1 FROM inference_connections connection WHERE connection.id = route.inference_connection_id AND connection.scope = 'installation' ) OR EXISTS ( SELECT 1 FROM models model WHERE model.id = route.model_id AND model.scope = 'installation' AND NOT (model.id = ANY($2)) ) )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "38d5e6f308f044056dac396578fc84b133f3f7b75cdf11e1c8c02e6fc701d1b9"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT status AS \"status!\", promotion_claim_id AS \"promotion_claim_id?\" FROM artifact_uploads WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "promotion_claim_id?",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "bb32c7415108565e0255144f708aa235253f27664afacb5eaf338b99b075804f"
+}

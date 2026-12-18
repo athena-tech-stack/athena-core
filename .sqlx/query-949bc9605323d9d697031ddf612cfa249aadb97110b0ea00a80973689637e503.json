@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT attachment.id AS attachment_id, session.id AS session_id, session.title AS session_title\n             FROM session_attachments attachment\n             JOIN authoring_contexts context ON context.id = attachment.selected_authoring_context_id\n             JOIN athena_sessions session ON session.id = attachment.session_id\n             WHERE context.workspace_id = $1 AND context.branch_name = $2\n               AND attachment.user_id = $3 AND session.lab_id = $4\n               AND session.archived_at IS NULL\n               AND ($5::uuid IS NULL OR attachment.id > $5)\n               AND ($7::uuid IS NULL OR session.id = $7)\n             ORDER BY attachment.id LIMIT $6",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "session_title",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "949bc9605323d9d697031ddf612cfa249aadb97110b0ea00a80973689637e503"
+}

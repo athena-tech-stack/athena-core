@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT backend.id, backend.compute_endpoint_id, backend.backend, backend.status, backend.lane_limit, backend.last_heartbeat_at, backend.disconnected_at, backend.created_at FROM compute_endpoint_backends backend JOIN compute_endpoints endpoint ON endpoint.id = backend.compute_endpoint_id WHERE backend.compute_endpoint_id = ANY($1) AND ( backend.status = 'connected' OR backend.runner_capabilities_connection_generation = endpoint.connection_generation OR (endpoint.last_heartbeat_at IS NOT NULL AND backend.last_heartbeat_at = endpoint.last_heartbeat_at) ) ORDER BY backend.created_at ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "backend",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "lane_limit",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "last_heartbeat_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "disconnected_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "272c2219835bfc33997557e1e8f4386b74d190acce70153d27ab8284f2e2c6de"
+}

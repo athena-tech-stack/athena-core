@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, content_hash, lab_id, name, source_kind, external_uri, run_id, mime_type, tags, metadata, created_at) VALUES ($1, $2, $3, 'art', 'managed', NULL, $4, 'application/octet-stream', ARRAY['checkpoint']::varchar[], '{}'::jsonb, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7d8b0098fec80b02a139b81e0c5b8904febb5af88e2e466212b74599186aeec3"
+}

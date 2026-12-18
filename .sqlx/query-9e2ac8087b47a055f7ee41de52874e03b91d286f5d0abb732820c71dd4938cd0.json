@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT seed_commit_sha FROM session_attachments WHERE session_id = $1 AND position = 0",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "seed_commit_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "9e2ac8087b47a055f7ee41de52874e03b91d286f5d0abb732820c71dd4938cd0"
+}

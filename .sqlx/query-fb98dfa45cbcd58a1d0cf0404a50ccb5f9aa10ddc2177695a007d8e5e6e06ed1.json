@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT turn.phase, call.state, turn.completed_at IS NULL, call.completed_at IS NULL FROM session_turns turn JOIN session_turn_calls call ON call.turn_id = turn.id WHERE turn.id = $1 AND call.id = $2) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "fb98dfa45cbcd58a1d0cf0404a50ccb5f9aa10ddc2177695a007d8e5e6e06ed1"
+}

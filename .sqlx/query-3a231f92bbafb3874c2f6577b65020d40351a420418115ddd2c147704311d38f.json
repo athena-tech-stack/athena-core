@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT context.repo_id AS \"repo_id!\",\n                   COALESCE(context.repo_url, workspace.repo_url, context.repo_id) AS \"repo_url!\",\n                   context.branch_name AS \"branch_name!\"\n            FROM authoring_contexts context\n            JOIN workspaces workspace\n              ON workspace.id = context.workspace_id\n             AND workspace.lab_id = context.lab_id\n            WHERE context.id = $1\n              AND context.lab_id = $2\n              AND context.workspace_id = $3\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "repo_id!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "repo_url!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "branch_name!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false
+    ]
+  },
+  "hash": "3a231f92bbafb3874c2f6577b65020d40351a420418115ddd2c147704311d38f"
+}

@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT st.authority_kind, st.authority_role, st.authority_custom_role_id FROM session_transcripts st JOIN athena_sessions s ON s.id = st.session_id WHERE st.id = $1 AND st.session_id = $2 AND s.lab_id = $3 AND st.user_id = $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "authority_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "authority_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "authority_custom_role_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "08be1d6ed08e2e665fb2924b3ec8c22c62daa2fc9ab24cca3b1b07694961eb0b"
+}

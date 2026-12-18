@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_mutation_claims SET lease_expires_at = GREATEST(lease_expires_at, now() + ($2::bigint * interval '1 second')) WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3d8c7ad1d6be99af826d0ff5a3e5c7de004cc8d4581453a271e1d9daa459df7a"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_credentials SET revoked_at = COALESCE(revoked_at, $2) WHERE compute_endpoint_id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "71f4c5432e205777ac82204de49b5f2edb11a66a7bc4a6d58c6d4be1a6eeb0a4"
+}

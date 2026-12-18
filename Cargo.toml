@@ -1,0 +1,229 @@
+[workspace]
+members = [
+    "packages/athena-control-api",
+    "packages/athena-core-control",
+    "packages/athena-core-control-service",
+    "packages/athena-daemon-runtime-service",
+    "packages/athena-proto",
+    "packages/athena-json-contracts",
+    "packages/athena-runtime-plane",
+    "packages/athena-runtime-plane-service",
+    "packages/athena-data-plane",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "Apache-2.0"
+version = "0.10.1"
+
+[workspace.dependencies]
+aws-config = "1.9"
+aws-credential-types = "1.2"
+base64 = "0.22"
+bigdecimal = "0.4"
+csv = "1"
+dialoguer = "0.12"
+dotenvy = "0.15"
+flate2 = "1"
+fs2 = "0.4"
+futures-util = "0.3"
+hex = "0.4"
+hyper = "1"
+jsonwebtoken = "9"
+libc = "0.2"
+prost = "0.13"
+prost-types = "0.13"
+protoc-bin-vendored = "3"
+psl = "2"
+regex = "1"
+bcrypt = "0.15"
+hmac = "0.12"
+rust_decimal = "1"
+serde_yaml = "0.9"
+semver = "1"
+sha2 = "0.10"
+tar = "0.4"
+thiserror = "1"
+url = "2"
+tonic = "0.12"
+tonic-build = "0.12"
+tonic-web = "0.12"
+tower = "0.5"
+tracing = "0.1"
+
+[workspace.dependencies.pulldown-cmark]
+version = "0.13.6"
+default-features = false
+
+[workspace.dependencies.athena-core-control]
+path = "packages/athena-core-control"
+
+[workspace.dependencies.athena-core-control-service]
+path = "packages/athena-core-control-service"
+
+[workspace.dependencies.athena-data-plane]
+path = "packages/athena-data-plane"
+
+[workspace.dependencies.athena-proto]
+path = "packages/athena-proto"
+
+[workspace.dependencies.athena-json-contracts]
+path = "packages/athena-json-contracts"
+
+[workspace.dependencies.athena-daemon-runtime-service]
+path = "packages/athena-daemon-runtime-service"
+
+[workspace.dependencies.athena-runtime-plane]
+path = "packages/athena-runtime-plane"
+
+[workspace.dependencies.athena-runtime-plane-service]
+path = "packages/athena-runtime-plane-service"
+
+[workspace.dependencies.aide]
+version = "0.13"
+features = [
+    "axum",
+]
+
+[workspace.dependencies.axum]
+version = "0.7"
+features = [
+    "http2",
+]
+
+[workspace.dependencies.chrono]
+version = "0.4"
+features = [
+    "serde",
+]
+
+[workspace.dependencies.clap]
+version = "4"
+features = [
+    "derive",
+]
+
+[workspace.dependencies.hyper-util]
+version = "0.1"
+features = [
+    "client-legacy",
+    "http1",
+    "tokio",
+]
+
+[workspace.dependencies.nix]
+version = "0.31"
+features = [
+    "dir",
+    "process",
+    "signal",
+    "term",
+]
+
+[workspace.dependencies.reqwest]
+version = "0.12"
+default-features = false
+features = [
+    "json",
+    "rustls-tls",
+    "rustls-tls-native-roots",
+    "stream",
+]
+
+[workspace.dependencies.rmcp]
+version = "3.4.0"
+default-features = false
+features = [
+    "server",
+    "transport-streamable-http-server",
+]
+
+[workspace.dependencies.rusqlite]
+version = "0.32"
+features = [
+    "bundled",
+]
+
+[workspace.dependencies.schemars]
+version = "0.8"
+features = [
+    "uuid1",
+    "chrono",
+]
+
+[workspace.dependencies.serde]
+version = "1"
+features = [
+    "derive",
+]
+
+[workspace.dependencies.serde_json]
+version = "1"
+features = [
+    "arbitrary_precision",
+    "raw_value",
+]
+
+[workspace.dependencies.sqlx]
+version = "0.8"
+features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "json",
+    "rust_decimal",
+    "migrate",
+    "macros",
+]
+
+[workspace.dependencies.tokio]
+version = "1"
+features = [
+    "fs",
+    "io-util",
+    "macros",
+    "net",
+    "process",
+    "rt-multi-thread",
+    "signal",
+    "time",
+]
+
+[workspace.dependencies.tokio-stream]
+version = "0.1"
+features = [
+    "net",
+    "sync",
+]
+
+[workspace.dependencies.tokio-util]
+version = "0.7"
+features = [
+    "rt",
+]
+
+[workspace.dependencies.tower-http]
+version = "0.6"
+features = [
+    "cors",
+    "fs",
+]
+
+[workspace.dependencies.tracing-subscriber]
+version = "0.3"
+features = [
+    "env-filter",
+    "fmt",
+]
+
+[workspace.dependencies.uuid]
+version = "1"
+features = [
+    "serde",
+    "v4",
+]
+
+[profile.dev.package.sqlx-macros]
+opt-level = 3

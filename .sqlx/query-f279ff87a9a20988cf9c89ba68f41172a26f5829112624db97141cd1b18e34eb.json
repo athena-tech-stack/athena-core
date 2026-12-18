@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT runs.lab_id, runs.launch_source, plan.payload\n           FROM runs JOIN compiled_execution_plans plan ON plan.run_id = runs.id WHERE runs.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "launch_source",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 2,
+        "name": "payload",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f279ff87a9a20988cf9c89ba68f41172a26f5829112624db97141cd1b18e34eb"
+}

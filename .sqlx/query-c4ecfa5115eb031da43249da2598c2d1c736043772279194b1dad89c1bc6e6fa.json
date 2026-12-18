@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_pending_requests SET state = 'response_queued', response_payload = $2 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c4ecfa5115eb031da43249da2598c2d1c736043772279194b1dad89c1bc6e6fa"
+}

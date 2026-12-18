@@ -1,0 +1,168 @@
+name: athena-core
+
+# Complete, single-machine Athena Core deployment. Release packaging fills the
+# image variables in .env.core.example with immutable repository digests. The
+# repository-root docker-compose.yml is development infrastructure only.
+
+x-athena-service: &athena-service
+  image: ${ATHENA_CORE_IMAGE:?ATHENA_CORE_IMAGE must be an immutable release image}
+  environment:
+    ATHENA_KUBERNETES_MATERIALIZER_IMAGE: ${ATHENA_KUBERNETES_MATERIALIZER_IMAGE:?ATHENA_KUBERNETES_MATERIALIZER_IMAGE must be an immutable image}
+    MANAGED_ARTIFACT_STORE_S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?storage access key must be set}
+    MANAGED_ARTIFACT_STORE_S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?storage secret must be set}
+    CODE_BUNDLE_STORE_S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?storage access key must be set}
+    CODE_BUNDLE_STORE_S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?storage secret must be set}
+  pull_policy: missing
+  env_file:
+    - .env.core
+  init: true
+  stop_grace_period: 120s
+  logging: &bounded-logs
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:?POSTGRES_IMAGE must be an immutable release image}
+    pull_policy: missing
+    restart: unless-stopped
+    stop_grace_period: 120s
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER must be set}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB must be set}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    logging: *bounded-logs
+
+  minio:
+    image: ${MINIO_IMAGE:?MINIO_IMAGE must be an immutable release image}
+    pull_policy: missing
+    restart: unless-stopped
+    stop_grace_period: 120s
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?storage access key must be set}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?storage secret must be set}
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:?MINIO_API_PORT must be set}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:?MINIO_CONSOLE_PORT must be set}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "mcli alias set local http://127.0.0.1:9000 \"$${MINIO_ROOT_USER}\" \"$${MINIO_ROOT_PASSWORD}\" >/dev/null && mcli ready local --quiet"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    logging: *bounded-logs
+
+  minio-init:
+    image: ${MINIO_MC_IMAGE:?MINIO_MC_IMAGE must be an immutable release image}
+    pull_policy: missing
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - >-
+        mcli alias set local http://minio:9000
+        "$${MINIO_ROOT_USER}"
+        "$${MINIO_ROOT_PASSWORD}";
+        mcli mb --ignore-existing local/$${MANAGED_ARTIFACT_STORE_S3_BUCKET};
+        mcli mb --ignore-existing local/$${CODE_BUNDLE_STORE_S3_BUCKET}
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?storage access key must be set}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?storage secret must be set}
+      MANAGED_ARTIFACT_STORE_S3_BUCKET: ${MANAGED_ARTIFACT_STORE_S3_BUCKET:?managed artifact bucket must be set}
+      CODE_BUNDLE_STORE_S3_BUCKET: ${CODE_BUNDLE_STORE_S3_BUCKET:?code bundle bucket must be set}
+    logging: *bounded-logs
+
+  validate-config:
+    <<: *athena-service
+    restart: "no"
+    entrypoint: ["/app/bin/athena-control-api"]
+    command: ["validate-config"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+
+  migrate:
+    <<: *athena-service
+    restart: "no"
+    entrypoint: ["/app/bin/athena-control-api"]
+    command: ["migrate"]
+    depends_on:
+      validate-config:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+
+  edge:
+    <<: *athena-service
+    restart: unless-stopped
+    entrypoint: ["/app/bin/athena-control-api"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      minio-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${ATHENA_PORT:?ATHENA_PORT must be set}:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 15s
+
+  runtime-worker:
+    <<: *athena-service
+    restart: unless-stopped
+    entrypoint: ["python", "-m", "athena_runtime_worker"]
+    network_mode: service:edge
+    # The edge readiness gate requires this worker. Start after the edge
+    # process, not after edge readiness, so the two services cannot deadlock.
+    depends_on:
+      edge:
+        condition: service_started
+
+  caddy:
+    image: ${CADDY_IMAGE:?CADDY_IMAGE must be an immutable release image}
+    pull_policy: missing
+    profiles: ["public"]
+    restart: unless-stopped
+    stop_grace_period: 120s
+    depends_on:
+      edge:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN must be set for the public profile}
+      INSPECTOR_DOMAIN: ${INSPECTOR_DOMAIN:?INSPECTOR_DOMAIN must be set for the public profile}
+      MANAGED_ARTIFACT_STORE_S3_BUCKET: ${MANAGED_ARTIFACT_STORE_S3_BUCKET:?managed artifact bucket must be set}
+      CODE_BUNDLE_STORE_S3_BUCKET: ${CODE_BUNDLE_STORE_S3_BUCKET:?code bundle bucket must be set}
+    logging: *bounded-logs
+
+volumes:
+  postgres_data:
+  minio_data:
+  caddy_data:
+  caddy_config:

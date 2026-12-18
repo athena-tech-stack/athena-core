@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT bootstrap_key AS \"bootstrap_key!\" FROM model_routes WHERE is_active AND bootstrap_key IS NOT NULL ORDER BY sort_order, bootstrap_key",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "bootstrap_key!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "3f23459348a829b6380373389e24e909e7d7fa8f6ca8ffe9f98c915b50be4f0f"
+}

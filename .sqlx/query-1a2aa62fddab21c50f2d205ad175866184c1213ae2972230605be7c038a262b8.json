@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH requested_heads AS MATERIALIZED (\n            SELECT run_id, available_sequence, retained_from_sequence\n            FROM run_event_heads\n            WHERE run_id = ANY($1)\n        )\n        SELECT\n            requested_heads.run_id,\n            requested_heads.available_sequence,\n            requested_heads.retained_from_sequence,\n            EXISTS (\n                SELECT 1\n                FROM requested_heads AS bounds\n                JOIN events\n                  ON events.run_id = bounds.run_id\n                 AND events.delivery_sequence IS NULL\n                 AND events.run_sequence >= bounds.retained_from_sequence\n                 AND events.run_sequence <= bounds.available_sequence\n            ) AS \"has_pending!\"\n        FROM requested_heads\n        ORDER BY requested_heads.run_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "available_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "retained_from_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "has_pending!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "1a2aa62fddab21c50f2d205ad175866184c1213ae2972230605be7c038a262b8"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO workspaces (id, lab_id, name, repo_url, created_at) VALUES ($1, $2, 'shared-workspace', 'https://example.test/repo.git', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f9bd36bfbe9812388b766e228d5c385b1181494c68175dfa802973c79947f917"
+}

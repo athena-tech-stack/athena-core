@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM session_turns WHERE usage_metered_at IS NULL OR budget_status = 'pending' OR (budget_status = 'processing' AND budget_claimed_at < now() - interval '5 minutes') ORDER BY created_at ASC LIMIT $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e96526f6afe6752c2645d26c1e09737c26d6e40996bd551fc14feca6aa4e15b1"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO execution_attempts (\n            id, execution_plan_id, run_id, node_id, parent_node_id, parent_attempt_id,\n            runtime_call_id, attempt_number, status, resolution, materialized_node, execution_backend,\n            queue_timeout_s, priority, system_retry_count, system_retry_limit,\n            runner_reconnect_grace_s, placement_failures, completed_at)\n        SELECT gen_random_uuid(), p.execution_plan_id, p.run_id, call.call_key, p.node_id, p.id,\n               call.id, 1, 'failed', 'executed', p.materialized_node, p.execution_backend,\n               p.queue_timeout_s, p.priority, 0, p.system_retry_limit, p.runner_reconnect_grace_s, '[]'::jsonb, now()\n        FROM execution_attempts p JOIN runtime_calls call ON call.parent_execution_attempt_id=p.id\n        WHERE p.id=$1\n    ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f92fa9a0afff01a8c0eff16f3b3125e294c15cce0065efb40a82e8be5ab18a8b"
+}

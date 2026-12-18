@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM session_transcript_runtime_claims WHERE transcript_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f1f65b1b105dd936918508e92c44a4146edd7ad5160370db7682ff62f0752687"
+}

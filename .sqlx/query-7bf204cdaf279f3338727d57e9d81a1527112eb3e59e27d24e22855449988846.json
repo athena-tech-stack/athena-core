@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inference_admission_requests SET observed_tokens = $2 WHERE id = $1 AND admitted_at IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7bf204cdaf279f3338727d57e9d81a1527112eb3e59e27d24e22855449988846"
+}

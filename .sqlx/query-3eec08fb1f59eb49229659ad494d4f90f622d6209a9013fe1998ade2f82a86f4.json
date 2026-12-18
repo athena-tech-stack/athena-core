@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (INSERT INTO workspaces (id, lab_id, name, repo_url, last_seen_at, created_at) VALUES ($1, $2, $3, $4, $5, $5) ON CONFLICT (lab_id, repo_url) DO UPDATE SET name = COALESCE($6, workspaces.name), last_seen_at = EXCLUDED.last_seen_at RETURNING id, name, (xmax = 0) AS \"created_workspace!\") SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Timestamptz",
+        "Varchar"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3eec08fb1f59eb49229659ad494d4f90f622d6209a9013fe1998ade2f82a86f4"
+}

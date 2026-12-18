@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_attachments (id, session_id, user_id, workspace_id, position, seed_branch_name, selected_authoring_context_id) VALUES ($1, $2, $3, $4, 0, 'main', $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "17fa410ec442e527639c539ac9f9c803fa3c46d6ef192e4ddb8af86aa9c869c1"
+}

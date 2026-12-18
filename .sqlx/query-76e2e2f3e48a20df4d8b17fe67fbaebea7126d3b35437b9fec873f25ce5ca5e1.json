@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO execution_attempts (\n            id, execution_plan_id, run_id, node_id, parent_node_id, parent_attempt_id,\n            runtime_call_id, attempt_number, status, resolution, materialized_node,\n            execution_backend, queue_timeout_s, priority, system_retry_count,\n            system_retry_limit, runner_reconnect_grace_s, placement_failures, completed_at)\n        SELECT gen_random_uuid(), a.execution_plan_id, a.run_id,\n               CASE WHEN kind = 'descendant' THEN a.node_id || '/history/' || n ELSE a.node_id END,\n               CASE WHEN kind = 'descendant' THEN a.node_id ELSE a.parent_node_id END,\n               CASE WHEN kind = 'descendant' THEN a.id ELSE a.parent_attempt_id END,\n               a.runtime_call_id, CASE WHEN kind = 'retry' THEN n + 1 ELSE 1 END,\n               'succeeded', 'executed', a.materialized_node, a.execution_backend,\n               a.queue_timeout_s, a.priority, 0, a.system_retry_limit,\n               a.runner_reconnect_grace_s, '[]'::jsonb, now()\n        FROM execution_attempts a CROSS JOIN generate_series(1, 10000) AS history(n)\n             CROSS JOIN (VALUES ('descendant'), ('retry')) AS fixture(kind)\n        WHERE a.id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "76e2e2f3e48a20df4d8b17fe67fbaebea7126d3b35437b9fec873f25ce5ca5e1"
+}

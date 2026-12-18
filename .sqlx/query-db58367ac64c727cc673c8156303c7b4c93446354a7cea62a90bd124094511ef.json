@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT runtime_calls.id AS \"runtime_call_id!\",\n                   runtime_calls.updated_at AS \"updated_at!\"\n            FROM runtime_calls\n            WHERE runtime_calls.run_id = $1\n              AND runtime_calls.state IN ('pending', 'running')\n              AND (runtime_calls.updated_at, runtime_calls.id) > ($2, $3)\n            ORDER BY runtime_calls.updated_at, runtime_calls.id\n            LIMIT $4\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "runtime_call_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "updated_at!",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "db58367ac64c727cc673c8156303c7b4c93446354a7cea62a90bd124094511ef"
+}

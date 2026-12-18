@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE lab_members SET role = 'admin', custom_role_id = NULL WHERE lab_id = $1 AND user_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f1bd408e294ef9a4015f4b9e729826cb4e5fad07ee257dfb5ea15b926a08878b"
+}

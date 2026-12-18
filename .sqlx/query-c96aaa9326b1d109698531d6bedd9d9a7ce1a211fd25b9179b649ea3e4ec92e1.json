@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT content_hash AS \"content_hash!\", size_bytes AS \"size_bytes!\"\n        FROM managed_artifact_blobs\n        WHERE lab_id = $1\n        ORDER BY content_hash\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "content_hash!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "size_bytes!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "c96aaa9326b1d109698531d6bedd9d9a7ce1a211fd25b9179b649ea3e4ec92e1"
+}

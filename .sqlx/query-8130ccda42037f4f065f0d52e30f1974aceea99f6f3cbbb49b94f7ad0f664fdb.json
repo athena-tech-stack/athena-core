@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_schedules SET owner_process_id = $2, generation = generation + 1,\n            lease_expires_at = clock_timestamp() + interval '2 minutes',\n            next_tick_at = clock_timestamp()\n            WHERE run_id = $1\n            RETURNING run_id, owner_process_id AS \"owner_process_id!\", generation",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "owner_process_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "8130ccda42037f4f065f0d52e30f1974aceea99f6f3cbbb49b94f7ad0f664fdb"
+}

@@ -1,0 +1,79 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT\n                    events.id,\n                    events.run_id,\n                    events.run_sequence,\n                    events.execution_attempt_id,\n                    events.event_type,\n                    events.event_name,\n                    events.node_id,\n                    events.payload,\n                    events.created_at\n                FROM UNNEST($1::uuid[], $2::bigint[], $3::bigint[])\n                    AS bounds(run_id, position, snapshot_upper)\n                JOIN events\n                  ON events.run_id = bounds.run_id\n                 AND events.run_sequence > bounds.position\n                 AND events.run_sequence <= bounds.snapshot_upper\n                WHERE ($4::text[] IS NULL OR events.event_type = ANY($4))\n                  AND ($5::text IS NULL OR events.event_name = $5)\n                  AND (NOT $6::boolean OR events.node_id IS NOT DISTINCT FROM $7::text)\n                  AND ($9::double precision IS NULL OR\n                       CASE WHEN events.event_type = 'metric'\n                            THEN (events.payload ->> 'step')::double precision END >= $9)\n                  AND ($10::double precision IS NULL OR\n                       CASE WHEN events.event_type = 'metric'\n                            THEN (events.payload ->> 'step')::double precision END <= $10)\n                ORDER BY events.id ASC\n                LIMIT $8\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "event_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "event_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Int8Array",
+        "Int8Array",
+        "TextArray",
+        "Text",
+        "Bool",
+        "Text",
+        "Int8",
+        "Float8",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "1eab36594128aec894b9e0783d45fb3cab71c68836905c65b031957d3812df4f"
+}

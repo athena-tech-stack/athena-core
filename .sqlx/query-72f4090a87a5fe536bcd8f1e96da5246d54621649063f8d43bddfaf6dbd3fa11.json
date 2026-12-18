@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inspector_bundles (lab_id, revision, storage_key, size_bytes, status, upload_id, endpoint_id, binding_id, upload_expires_at) VALUES ($1, $2, $3, $4, 'pending', $5, $6, $7, $8)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Int8",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "72f4090a87a5fe536bcd8f1e96da5246d54621649063f8d43bddfaf6dbd3fa11"
+}

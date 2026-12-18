@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO session_directives\n            (id, transcript_id, kind, status, coalescing_key, source_run_id,\n             source_gate_firing_id, payload)\n        VALUES ($1, $2, 'system_event', 'pending', $3, $4, $5, $6)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4f0fd96a0be058d08f5693017e7f71a4f33d46dbb3e04a38ae9d73e09cae189d"
+}

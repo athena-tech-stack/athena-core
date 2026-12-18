@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM session_transcript_runtime_claims WHERE transcript_id = $1 AND team_id = $2 AND lifecycle_generation = $3 AND claim_token = $4 AND owner_process_id = $5",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "938d730f4615de5803ccef289f4024a77b9fb1e820d64341b476671b90aeec45"
+}

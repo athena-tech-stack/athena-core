@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_credentials SET revoked_at = now() - interval '10 minutes' WHERE token_hash = $1 AND kind = 'refresh'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "13c9f19ba5a68f35a9514873e99c88caa51f1c14d4673685a4984ee848fee404"
+}

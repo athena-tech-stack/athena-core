@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (\n        SELECT context.branch_name, context.lab_id,\n               context.workspace_id, binding.materialized_path\n        FROM authoring_context_discovery_refresh_claims refresh\n        JOIN context_materialization_bindings binding\n          ON binding.id = refresh.materialization_binding_id\n         AND binding.authoring_context_id = refresh.authoring_context_id\n         AND binding.compute_endpoint_id = refresh.compute_endpoint_id\n         AND binding.binding_state = 'active'\n         AND binding.released_at IS NULL\n        JOIN compute_endpoints endpoint\n          ON endpoint.id = refresh.compute_endpoint_id\n         AND endpoint.connection_generation = refresh.connection_generation\n         AND endpoint.status = 'connected'\n         AND endpoint.connection_lease_expires_at > now()\n         AND endpoint.revoked_at IS NULL\n        JOIN authoring_contexts context\n          ON context.id = refresh.authoring_context_id\n         AND context.workspace_id = binding.workspace_id\n        WHERE refresh.materialization_binding_id = $1\n          AND refresh.authoring_context_id = $2\n          AND refresh.compute_endpoint_id = $3\n          AND refresh.connection_generation = $4\n          AND refresh.claim_token = $5\n          AND refresh.expires_at > now()\n          AND NOT EXISTS (\n              SELECT 1\n              FROM session_attachment_mutation_claims mutation\n              JOIN attachment_mutation_checkouts checkout ON checkout.claim_id = mutation.id\n              WHERE checkout.authoring_context_id = refresh.authoring_context_id\n                AND checkout.compute_endpoint_id = refresh.compute_endpoint_id\n                AND ((mutation.status = 'active' AND mutation.lease_expires_at > now())\n                     OR checkout.created_at >= refresh.created_at)\n          )\n          AND NOT EXISTS (\n              SELECT 1\n              FROM live_discovery_payloads live\n              WHERE live.materialization_binding_id = refresh.materialization_binding_id\n                AND live.updated_at > refresh.created_at\n          )\n        FOR UPDATE OF refresh, binding\n        FOR KEY SHARE OF context\n        ) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7a6129792133167c0f9c26a08dd3b37467e3886eb8fbe5264d2319f7f1f055b3"
+}

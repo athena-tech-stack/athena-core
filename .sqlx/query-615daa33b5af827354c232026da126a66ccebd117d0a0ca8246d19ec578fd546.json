@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT output.id AS \"id!\" FROM execution_outputs output\n        WHERE output.lab_id = $1\n          AND ($2::uuid[] IS NULL OR output.id = ANY($2))\n          AND (output.is_list_page OR NOT EXISTS (SELECT 1 FROM runs WHERE id = output.run_id))\n          AND NOT EXISTS (SELECT 1 FROM run_input_lineage WHERE source_execution_output_id = output.id)\n          AND NOT EXISTS (SELECT 1 FROM execution_input_lineage WHERE source_execution_output_id = output.id)\n          AND NOT EXISTS (SELECT 1 FROM runtime_call_input_lineage WHERE source_execution_output_id = output.id)\n          AND NOT EXISTS (SELECT 1 FROM runtime_call_outputs WHERE execution_output_id = output.id)\n          AND NOT EXISTS (SELECT 1 FROM execution_output_value_links WHERE source_execution_output_id = output.id)\n          AND NOT EXISTS (SELECT 1 FROM execution_output_list_pages WHERE page_output_id = output.id)\n        ORDER BY output.id LIMIT 128 FOR UPDATE OF output",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "615daa33b5af827354c232026da126a66ccebd117d0a0ca8246d19ec578fd546"
+}

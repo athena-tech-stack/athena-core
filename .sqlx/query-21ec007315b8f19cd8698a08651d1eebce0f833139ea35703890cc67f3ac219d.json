@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT replacement.model_id, replacement.inference_connection_id, replacement.id, replacement.is_active, retired.id, retired.is_active FROM model_routes replacement JOIN model_routes retired ON retired.model_id = replacement.model_id AND retired.inference_connection_id = replacement.inference_connection_id WHERE replacement.bootstrap_key = 'replacement-route' AND retired.bootstrap_key = 'stable-route') SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "21ec007315b8f19cd8698a08651d1eebce0f833139ea35703890cc67f3ac219d"
+}

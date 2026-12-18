@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM mcp_oauth_grants WHERE expires_at <= now() OR revoked_at IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "a4e8699a751ec2cd217153efeb3dcb1c31dda28af06e3bce629175a1adaa63ef"
+}

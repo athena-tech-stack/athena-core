@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO athena_sessions (id, lab_id, created_by_user_id, visible, controller_run_id, controller_node_id, title, archived_at, archive_operation_id, lifecycle_generation, input_tokens, output_tokens, total_turns, total_cost_microusd) VALUES ($1, $4, $5, false, $6, $7, 'active unlisted candidate', NULL, NULL, 1, 0, 0, 0, 0), ($2, $4, $5, false, $6, $7, 'archived candidate', now(), $8, 2, 0, 0, 0, 0), ($3, $4, $5, false, $6, 'different-node', 'different node', NULL, NULL, 1, 0, 0, 0, 0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e018c7fa3f7f29b9262e3949fea96a1cdc4d3582529bd95c6994c101b1b1391b"
+}

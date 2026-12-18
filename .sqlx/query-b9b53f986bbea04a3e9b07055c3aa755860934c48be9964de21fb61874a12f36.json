@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM overlay_inspectors WHERE id = $1 AND attachment_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b9b53f986bbea04a3e9b07055c3aa755860934c48be9964de21fb61874a12f36"
+}

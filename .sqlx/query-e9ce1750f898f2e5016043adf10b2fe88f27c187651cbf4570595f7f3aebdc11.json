@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT labs.team_id\n        FROM runs\n        JOIN labs ON runs.lab_id = labs.id\n        WHERE runs.id = $1\n        FOR UPDATE OF runs\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "team_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e9ce1750f898f2e5016043adf10b2fe88f27c187651cbf4570595f7f3aebdc11"
+}

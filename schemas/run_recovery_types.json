@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RunRecoveryContracts",
+  "$defs": {
+    "AttemptRecoveryProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Durable execution retry history within this logical attempt. Redispatch preserves its UUID and attempt_number. SDK request retries are excluded.",
+      "required": [
+        "retry_count",
+        "system_retry_count",
+        "block_retry_count",
+        "history_complete",
+        "retries"
+      ],
+      "properties": {
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "system_retry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "block_retry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "history_complete": {
+          "type": "boolean",
+          "description": "False when retained history does not cover every counted execution retry."
+        },
+        "retries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExecutionRetry"
+          }
+        }
+      }
+    },
+    "ExecutionRetryCategory": {
+      "type": "string",
+      "enum": [
+        "system",
+        "block"
+      ]
+    },
+    "ExecutionRetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "category",
+        "at",
+        "reason",
+        "backend",
+        "details"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Sequence number across system and block retries within this logical attempt."
+        },
+        "at": {
+          "type": "string",
+          "description": "RFC 3339 time of the execution retry decision."
+        },
+        "reason": {
+          "type": "string"
+        },
+        "backend": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {},
+        "category": {
+          "$ref": "#/$defs/ExecutionRetryCategory"
+        }
+      }
+    }
+  }
+}

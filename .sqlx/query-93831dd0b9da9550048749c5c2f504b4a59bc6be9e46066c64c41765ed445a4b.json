@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT identity.id FROM compute_identities identity JOIN compute_pools compute_pool ON compute_pool.id = identity.compute_pool_id WHERE identity.id = $1 AND compute_pool.lab_id = $2 AND identity.status = 'active' FOR UPDATE OF identity",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "93831dd0b9da9550048749c5c2f504b4a59bc6be9e46066c64c41765ed445a4b"
+}

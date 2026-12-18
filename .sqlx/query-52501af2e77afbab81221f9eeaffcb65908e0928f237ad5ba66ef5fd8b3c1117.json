@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_outbound_commands SET result_id = $2, result_proto = $3, completed_at = now(), last_error = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "52501af2e77afbab81221f9eeaffcb65908e0928f237ad5ba66ef5fd8b3c1117"
+}

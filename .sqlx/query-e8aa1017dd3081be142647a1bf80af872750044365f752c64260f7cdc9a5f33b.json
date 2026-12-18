@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_turn_calls (id, turn_id, tool_index, tool_use_id, tool_name, tool_input, routing_facts, invocation_meta, permission_decision, state, created_at) VALUES ($1, $2, $3, 'provider-call', 'evaluate', '{\"candidate\": 1}'::jsonb, '{}'::jsonb, '{}'::jsonb, '{}'::jsonb, $4, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e8aa1017dd3081be142647a1bf80af872750044365f752c64260f7cdc9a5f33b"
+}

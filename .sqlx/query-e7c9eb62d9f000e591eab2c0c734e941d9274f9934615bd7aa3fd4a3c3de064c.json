@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        DELETE FROM managed_artifact_blobs\n        WHERE lab_id = $1 AND content_hash = $2 AND size_bytes = $3\n          AND gc_claim_id = $4 AND gc_claim_expires_at > now()\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e7c9eb62d9f000e591eab2c0c734e941d9274f9934615bd7aa3fd4a3c3de064c"
+}

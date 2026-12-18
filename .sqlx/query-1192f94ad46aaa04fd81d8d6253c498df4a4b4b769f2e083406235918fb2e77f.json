@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE code_bundle_uploads SET status = 'uploaded' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1192f94ad46aaa04fd81d8d6253c498df4a4b4b769f2e083406235918fb2e77f"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE gates SET predicate = '{\"type\":\"not_a_predicate\"}'::jsonb WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "107ca3468d2898b1b1eebb5198b1a1651c492a26f90ce398786aff54c4f89ab5"
+}

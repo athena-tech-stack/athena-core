@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_backends SET status = 'disconnected', disconnected_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d2ae95182b2fd0be5308b44ff6415ebcd0c87e9bfc37b6dd766cf399731dac0b"
+}

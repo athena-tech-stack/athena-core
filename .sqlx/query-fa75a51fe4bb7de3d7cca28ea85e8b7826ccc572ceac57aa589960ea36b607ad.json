@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT payload ? 'usage_metered_at' AS \"value!\" FROM session_transcript_items WHERE transcript_id = $1 AND kind = 'compaction_summary'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "fa75a51fe4bb7de3d7cca28ea85e8b7826ccc572ceac57aa589960ea36b607ad"
+}

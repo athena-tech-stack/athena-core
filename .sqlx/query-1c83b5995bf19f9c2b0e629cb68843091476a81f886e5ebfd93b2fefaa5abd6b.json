@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET model_route_id = $2, thinking = $3, context_generation = context_generation + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1c83b5995bf19f9c2b0e629cb68843091476a81f886e5ebfd93b2fefaa5abd6b"
+}

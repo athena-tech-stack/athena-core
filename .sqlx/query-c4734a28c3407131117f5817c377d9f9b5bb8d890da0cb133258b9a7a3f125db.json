@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET status = 'running' WHERE run_id = $1 AND node_id = 'a'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c4734a28c3407131117f5817c377d9f9b5bb8d890da0cb133258b9a7a3f125db"
+}

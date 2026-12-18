@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE models SET is_manifest_present = false, updated_at = now() WHERE scope = 'installation' AND is_manifest_present = true AND NOT (id = ANY($1))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eb4dfce07d7ee4e144f519756b0261515ce5b03cd9caad998948542cab8a9a61"
+}

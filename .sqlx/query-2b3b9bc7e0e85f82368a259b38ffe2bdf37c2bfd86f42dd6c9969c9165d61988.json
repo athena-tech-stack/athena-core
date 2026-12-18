@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO team_members (id, team_id, user_id, role, created_at) VALUES ($1, $2, $3, 'admin', now() + interval '1 minute')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2b3b9bc7e0e85f82368a259b38ffe2bdf37c2bfd86f42dd6c9969c9165d61988"
+}

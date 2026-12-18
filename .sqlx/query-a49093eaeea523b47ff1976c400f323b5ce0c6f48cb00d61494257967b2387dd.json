@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO lab_memory_preferences (lab_id, user_id, memory_access_disabled) VALUES ($1, $2, $3) ON CONFLICT (lab_id, user_id) DO UPDATE SET memory_access_disabled = EXCLUDED.memory_access_disabled",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a49093eaeea523b47ff1976c400f323b5ce0c6f48cb00d61494257967b2387dd"
+}

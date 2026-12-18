@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT endpoint.id FROM compute_endpoints endpoint JOIN compute_pools compute_pool ON compute_pool.id = endpoint.compute_pool_id WHERE endpoint.id = $1 AND compute_pool.lab_id = $2 AND endpoint.enrolled_by_user_id IS NOT DISTINCT FROM $3 AND endpoint.revoked_at IS NULL AND ($3::uuid IS NULL OR EXISTS ( SELECT 1 FROM effective_lab_members member WHERE member.lab_id = compute_pool.lab_id AND member.user_id = $3 )) FOR UPDATE OF endpoint",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5c3197fa6312cc1d3bc89e2a7f327233fc2a7ca51c7f7958d29199d6fa947dbf"
+}

@@ -1,0 +1,117 @@
+{
+  "skills": [
+    {
+      "skill_id": "athena:operating-guide",
+      "name": "Athena Operating Guide",
+      "description": "Preloaded Athena operating, authoring, orchestration, execution, and analysis guidance.",
+      "when_to_use": "Injected on every managed Agent turn; external clients load it before operating Athena.",
+      "visibility": "injected",
+      "capabilities": [
+        "apply_patch",
+        "athena_artifact",
+        "athena_assignable_roles",
+        "athena_attachment_git",
+        "athena_code_bundle",
+        "athena_compute",
+        "athena_compute_pool",
+        "athena_create_gate",
+        "athena_credential",
+        "athena_gate_control",
+        "athena_gate_get",
+        "athena_get_discovery",
+        "athena_image_build",
+        "athena_inspector",
+        "athena_link",
+        "athena_list_image_specs",
+        "athena_list_model_routes",
+        "athena_node_control",
+        "athena_note",
+        "athena_observe",
+        "athena_people",
+        "athena_place_session_attachment",
+        "athena_publish_commit",
+        "athena_python",
+        "athena_run_control",
+        "athena_run_get",
+        "athena_run_plan",
+        "athena_run_profile",
+        "athena_skill",
+        "athena_web",
+        "current_time",
+        "exec_command",
+        "request_user_input",
+        "sleep",
+        "tool_search",
+        "write_stdin"
+      ],
+      "content_path": "packages/athena-core-control/catalog/session_skills/operating_guide.md"
+    },
+    {
+      "skill_id": "athena:python-sdk-reference",
+      "name": "athena-python-sdk-reference",
+      "description": "Generated reference for the public Athena Python SDK surface.",
+      "when_to_use": "Load when exact Athena Python SDK signatures, types, defaults, or return surfaces matter.",
+      "visibility": "discoverable",
+      "capabilities": [
+        "athena_get_discovery",
+        "athena_python",
+        "exec_command",
+        "apply_patch"
+      ],
+      "content_path": "packages/athena-sdk/python/API_REFERENCE.md"
+    },
+    {
+      "skill_id": "athena:http-api-reference",
+      "name": "athena-http-api-reference",
+      "description": "Generated reference for the public Athena HTTP/JSON API (OpenAPI endpoints, schemas, auth, and curl examples).",
+      "when_to_use": "Load when calling Athena's HTTP/JSON API directly from scripts, applications, or curl using Team or Lab API keys.",
+      "visibility": "discoverable",
+      "capabilities": [
+        "athena_get_discovery",
+        "exec_command",
+        "apply_patch"
+      ],
+      "content_path": "packages/athena-core-control/catalog/http_api/API_REFERENCE.md"
+    },
+    {
+      "skill_id": "athena:inspector-authoring",
+      "name": "Athena Inspector Authoring",
+      "description": "Self-sufficient inspector package, build, runtime-global, theme, bridge-data, lifecycle, and verification contracts.",
+      "when_to_use": "Load before creating, modifying, or diagnosing any inspector. Covers package/build ownership, embedded browser globals, bridge data access, lifecycle behavior, and verification.",
+      "visibility": "discoverable",
+      "capabilities": [
+        "athena_get_discovery",
+        "exec_command",
+        "apply_patch"
+      ],
+      "content_path": "packages/athena-daemon-runtime-service/assets/inspector/AUTHORING_REFERENCE.md"
+    },
+    {
+      "skill_id": "athena:inspector-visualization",
+      "name": "Athena Inspector Visualization",
+      "description": "Inspector readability, CSS overrides, visual verification, layouts, and release-matched chart, canvas, shared UI, and Three.js scene contracts.",
+      "when_to_use": "Load when creating or refining inspector presentation, diagnosing styling or readability, composing layouts, or using chart, canvas, shared UI, or Three.js helpers.",
+      "visibility": "discoverable",
+      "capabilities": [
+        "athena_get_discovery",
+        "exec_command",
+        "apply_patch"
+      ],
+      "content_path": "packages/athena-daemon-runtime-service/assets/inspector/VISUALIZATION_REFERENCE.md"
+    },
+    {
+      "skill_id": "athena:external-documentation",
+      "name": "Athena External Documentation",
+      "description": "Generated user documentation for external clients: connection, topology, direct operations, managed Agent delegation, and authoring.",
+      "when_to_use": "Load when operating Athena from an external coding agent or configuring clients, endpoints, and runners. Not preloaded into managed Agents.",
+      "visibility": "discoverable",
+      "capabilities": [
+        "athena_skill",
+        "athena_get_discovery",
+        "exec_command",
+        "apply_patch"
+      ],
+      "content_path": "packages/athena-core-control/catalog/session_skills/external_documentation.md"
+    }
+  ]
+}

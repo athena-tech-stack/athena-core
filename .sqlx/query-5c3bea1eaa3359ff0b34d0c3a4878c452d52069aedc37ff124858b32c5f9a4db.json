@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_event_delivery_state SET assigned_sequence = $1 WHERE singleton = 1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5c3bea1eaa3359ff0b34d0c3a4878c452d52069aedc37ff124858b32c5f9a4db"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints target SET machine_id = source.machine_id FROM compute_endpoints source WHERE source.id = $1 AND target.id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1d27fb3724eb2c9273679e38d10cf1ded967e7e9bb96a2d05d6f6f7113af205a"
+}

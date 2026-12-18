@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "nav": [
+    {
+      "title": "Getting Started",
+      "page": {
+        "slug": "setup",
+        "source": "packages/athena-core-control/catalog/docs/setup.md"
+      }
+    },
+    {
+      "title": "CLI Reference",
+      "page": {
+        "slug": "cli",
+        "source": "packages/athena-core-control/catalog/docs/cli.md"
+      }
+    },
+    {
+      "title": "Self-hosting",
+      "items": [
+        {
+          "title": "Overview",
+          "page": {
+            "slug": "self-hosting",
+            "source": "packages/athena-core-control/catalog/docs/self-hosting.md"
+          }
+        },
+        {
+          "title": "Docker Compose",
+          "page": {
+            "slug": "self-hosting/docker",
+            "source": "packages/athena-core-control/catalog/docs/self-hosting/docker.md"
+          }
+        },
+        {
+          "title": "Kubernetes",
+          "page": {
+            "slug": "self-hosting/kubernetes",
+            "source": "packages/athena-core-control/catalog/docs/self-hosting/kubernetes.md"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Python SDK",
+      "items": [
+        {
+          "title": "Overview",
+          "page": {
+            "slug": "sdk",
+            "source": "packages/athena-core-control/catalog/docs/sdk/index.md"
+          }
+        },
+        {
+          "title": "Decorators",
+          "page": {
+            "slug": "sdk/decorators",
+            "source": "packages/athena-core-control/catalog/docs/sdk/decorators.md",
+            "description": "Define workflows and blocks with inputs, outputs, Hydra config, and execution environments."
+          }
+        },
+        {
+          "title": "Control Flow",
+          "page": {
+            "slug": "sdk/control-flow",
+            "source": "packages/athena-core-control/catalog/docs/sdk/control-flow.md",
+            "description": "Compose parallel fan-out, conditional branches, and stateful loops with map_each, choose, and loop_until."
+          }
+        },
+        {
+          "title": "BlockContext",
+          "page": {
+            "slug": "sdk/block-context",
+            "source": "packages/athena-core-control/catalog/docs/sdk/block-context.md",
+            "description": "Runtime inputs, config, secrets & credentials, metrics, logs, and progress reporting."
+          }
+        },
+        {
+          "title": "Artifacts",
+          "page": {
+            "slug": "sdk/artifacts",
+            "source": "packages/athena-core-control/catalog/docs/sdk/artifacts.md",
+            "description": "Register, pass, resolve, and load durable outputs."
+          }
+        },
+        {
+          "title": "Agents and Runs",
+          "page": {
+            "slug": "sdk/evolutionary",
+            "source": "packages/athena-core-control/catalog/docs/sdk/evolutionary.md",
+            "description": "Launch published workflows, direct agents in Sessions, and read Run outputs from Python."
+          }
+        },
+        {
+          "title": "API Reference",
+          "page": {
+            "slug": "sdk/api",
+            "source": "packages/athena-sdk/python/API_REFERENCE.md",
+            "external_docs": false,
+            "description": "Generated signatures, types, defaults, and public operations."
+          }
+        }
+      ]
+    },
+    {
+      "title": "HTTP API",
+      "items": [
+        {
+          "title": "Overview",
+          "page": {
+            "slug": "api",
+            "source": "packages/athena-core-control/catalog/http_api/OVERVIEW.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Identity",
+          "page": {
+            "slug": "api/identity",
+            "source": "packages/athena-core-control/catalog/http_api/domains/identity.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Labs",
+          "page": {
+            "slug": "api/labs",
+            "source": "packages/athena-core-control/catalog/http_api/domains/labs.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Runs",
+          "page": {
+            "slug": "api/runs",
+            "source": "packages/athena-core-control/catalog/http_api/domains/runs.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Sessions",
+          "page": {
+            "slug": "api/sessions",
+            "source": "packages/athena-core-control/catalog/http_api/domains/sessions.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Workspaces",
+          "page": {
+            "slug": "api/workspaces",
+            "source": "packages/athena-core-control/catalog/http_api/domains/workspaces.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Artifacts",
+          "page": {
+            "slug": "api/artifacts",
+            "source": "packages/athena-core-control/catalog/http_api/domains/artifacts.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Compute",
+          "page": {
+            "slug": "api/compute",
+            "source": "packages/athena-core-control/catalog/http_api/domains/compute.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Notes",
+          "page": {
+            "slug": "api/notes",
+            "source": "packages/athena-core-control/catalog/http_api/domains/notes.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Models",
+          "page": {
+            "slug": "api/models",
+            "source": "packages/athena-core-control/catalog/http_api/domains/models.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Gates",
+          "page": {
+            "slug": "api/gates",
+            "source": "packages/athena-core-control/catalog/http_api/domains/gates.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Events",
+          "page": {
+            "slug": "api/events",
+            "source": "packages/athena-core-control/catalog/http_api/domains/events.md",
+            "external_docs": false
+          }
+        },
+        {
+          "title": "Credentials",
+          "page": {
+            "slug": "api/credentials",
+            "source": "packages/athena-core-control/catalog/http_api/domains/credentials.md",
+            "external_docs": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "Features",
+      "items": [
+        {
+          "title": "Overview",
+          "page": {
+            "slug": "features",
+            "source": "packages/athena-core-control/catalog/docs/features/index.md",
+            "description": "Event-driven coding agents, inspectors, config, memory, gates, compute, meta-workflows, evolution, and RL.",
+            "video": {
+              "id": "consolidation",
+              "sourceFile": "athena-consolidation-v11-1080p.mp4",
+              "version": "v11"
+            }
+          }
+        },
+        {
+          "title": "Event-Driven Coding Agents",
+          "page": {
+            "slug": "features/agent",
+            "source": "packages/athena-core-control/catalog/docs/features/agent.md",
+            "description": "Sync repositories, build pipelines, run them, and recover cleanly from failures.",
+            "video": {
+              "id": "workflow-recovery",
+              "sourceFile": "athena-workflow-recovery-website-v3-1080p.mp4",
+              "version": "v3"
+            }
+          }
+        },
+        {
+          "title": "Metrics, Artifacts & Inspectors",
+          "page": {
+            "slug": "features/inspectors",
+            "source": "packages/athena-core-control/catalog/docs/features/inspectors.md",
+            "description": "Durable artifacts with lineage and live browser views for metrics, events, and outputs.",
+            "video": {
+              "id": "inspectors",
+              "sourceFile": "athena-inspectors-website-v3-1080p.mp4",
+              "version": "v3"
+            }
+          }
+        },
+        {
+          "title": "Config",
+          "page": {
+            "slug": "features/config",
+            "source": "packages/athena-core-control/catalog/docs/features/config.md",
+            "description": "Hydra block configuration and Run Profile overrides for reproducible experiments and sweeps.",
+            "video": {
+              "id": "configuration",
+              "sourceFile": "athena-configuration-website-v3-1080p.mp4",
+              "version": "v3"
+            }
+          }
+        },
+        {
+          "title": "Memory",
+          "page": {
+            "slug": "features/memory",
+            "source": "packages/athena-core-control/catalog/docs/features/memory.md",
+            "description": "Persistent lab notes, revision history, and reference graphs linking findings to runs and artifacts.",
+            "video": {
+              "id": "memory",
+              "sourceFile": "athena-memory-website-v3-1080p.mp4",
+              "version": "v3"
+            }
+          }
+        },
+        {
+          "title": "Gates",
+          "page": {
+            "slug": "features/gates",
+            "source": "packages/athena-core-control/catalog/docs/features/gates.md",
+            "description": "Event-driven control-plane policies to hold, pause, kill, start runs, or wake agents on live metrics.",
+            "video": {
+              "id": "gates",
+              "sourceFile": "athena-gates-website-v3-1080p.mp4",
+              "version": "v3"
+            }
+          }
+        },
+        {
+          "title": "Compute",
+          "page": {
+            "slug": "features/compute",
+            "source": "packages/athena-core-control/catalog/docs/features/compute.md",
+            "description": "Attach process, Docker, and Kubernetes endpoints and schedule one workflow across compute pools.",
+            "video": {
+              "id": "compute",
+              "sourceFile": "athena-compute-website-v3-1080p.mp4",
+              "version": "v3"
+            }
+          }
+        },
+        {
+          "title": "Provenance",
+          "page": {
+            "slug": "features/provenance",
+            "source": "packages/athena-core-control/catalog/docs/features/provenance.md",
+            "description": "Commit-pinned runs, deterministic caching, and run seeding with full lineage.",
+            "video": {
+              "id": "provenance",
+              "sourceFile": "athena-provenance-website-v3-1080p.mp4",
+              "version": "v3"
+            }
+          }
+        },
+        {
+          "title": "Sessions & MCP",
+          "page": {
+            "slug": "features/mcp",
+            "source": "packages/athena-core-control/catalog/docs/features/mcp.md",
+            "description": "Collaborate in shared sessions with private branch bindings and connect external coding agents over MCP.",
+            "video": {
+              "id": "collaboration",
+              "sourceFile": "athena-collaboration-website-v4-1080p.mp4",
+              "version": "v4"
+            }
+          }
+        },
+        {
+          "title": "Research Workflows",
+          "page": {
+            "slug": "features/research-workflows",
+            "source": "packages/athena-core-control/catalog/docs/features/research-workflows.md",
+            "description": "Build a meta-workflow that gives Agents tasks during a Run and evaluates their work.",
+            "video": {
+              "id": "workflows-with-agents",
+              "sourceFile": "athena-workflows-with-agents-1080p.mp4",
+              "version": "v1"
+            }
+          }
+        },
+        {
+          "title": "Evolutionary Workflows",
+          "page": {
+            "slug": "features/evolutionary",
+            "source": "packages/athena-core-control/catalog/docs/features/evolutionary.md",
+            "description": "Branch, evaluate, and select candidate implementations with durable lineage.",
+            "video": {
+              "id": "evolutionary",
+              "sourceFile": "athena-evolutionary-website-v3-1080p.mp4",
+              "version": "v3"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

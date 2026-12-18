@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM inspector_bundles WHERE lab_id = $1 AND revision = $2 AND upload_id = $3 AND lease_id = $4 AND lease_expires_at > now() AND status = 'validating' AND NOT accounted RETURNING storage_key, upload_expires_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "storage_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "upload_expires_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "a9b0cd343c73aaf7be15f45f9731622541761bf661894d85b37e7e27c473ecdf"
+}

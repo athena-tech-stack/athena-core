@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcript_runtime_claims SET lease_expires_at = now() - interval '1 second' WHERE transcript_id = $1 AND claim_token = $2 AND owner_process_id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5ff307739a5360927b93fde492edc040dcb90f10596fcd67478f9794a91f0c3f"
+}

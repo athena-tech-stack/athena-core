@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET kind = 'daemon', worker_limit = 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "84b6c3059cdf8aadc45d693eec0abe6388960aadd0955f4fdaf667f6ae09a6bf"
+}

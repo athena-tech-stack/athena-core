@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM authoring_context_discovery_refresh_claims refresh WHERE refresh.expires_at <= now() OR NOT EXISTS ( SELECT 1 FROM context_materialization_bindings binding WHERE binding.id = refresh.materialization_binding_id AND binding.authoring_context_id = refresh.authoring_context_id AND binding.compute_endpoint_id = refresh.compute_endpoint_id AND binding.binding_state = 'active' AND binding.released_at IS NULL )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "3bf684ce778abf92bec62603183a237dc5a7ad322fa8b8b8f8a725df87bbcebe"
+}

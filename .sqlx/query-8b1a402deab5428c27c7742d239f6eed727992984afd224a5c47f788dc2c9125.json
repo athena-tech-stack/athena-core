@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT call.id, call.turn_id, turn.session_id, turn.source_directive_id, call.tool_index, call.tool_use_id, call.tool_name, call.tool_input, call.routing_facts, call.invocation_meta FROM session_turn_calls call JOIN session_turns turn ON turn.id = call.turn_id WHERE turn.transcript_id = $1 AND call.state = 'running' AND call.invocation_meta->>'mutation_tier' IN ('mutating', 'destructive') ORDER BY turn.turn_index, call.tool_index, call.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "turn_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "source_directive_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "tool_index",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "tool_use_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "tool_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "tool_input",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "routing_facts",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "invocation_meta",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "8b1a402deab5428c27c7742d239f6eed727992984afd224a5c47f788dc2c9125"
+}

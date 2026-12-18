@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT requested.run_id AS \"requested_run_id!\",\n               run_record.id AS \"existing_run_id?\",\n               run_record.lab_id AS \"lab_id?\"\n        FROM UNNEST($1::uuid[]) WITH ORDINALITY AS requested(run_id, ordinal)\n        LEFT JOIN runs AS run_record ON run_record.id = requested.run_id\n        ORDER BY requested.ordinal\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "requested_run_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "existing_run_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "lab_id?",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null,
+      true,
+      true
+    ]
+  },
+  "hash": "37a51d3b7983cf54382c42748a80f3426c365579b66dbc0ce2ff35552a3f4675"
+}

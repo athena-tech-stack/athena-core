@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_user_states (id, session_id, user_id, created_at, updated_at, last_activity) SELECT $1, session.id, member.user_id, now(), now(), now() FROM athena_sessions session JOIN effective_lab_members member ON member.lab_id = session.lab_id AND member.user_id = $3 WHERE session.id = $2 ON CONFLICT (session_id, user_id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fe36ae92a0a628162068bd43f8f6d87a62df535eeab4d28c171c2a5d8b401dd3"
+}

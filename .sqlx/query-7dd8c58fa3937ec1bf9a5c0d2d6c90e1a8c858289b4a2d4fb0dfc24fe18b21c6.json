@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM inference_connections WHERE scope = 'installation' AND bootstrap_key = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "7dd8c58fa3937ec1bf9a5c0d2d6c90e1a8c858289b4a2d4fb0dfc24fe18b21c6"
+}

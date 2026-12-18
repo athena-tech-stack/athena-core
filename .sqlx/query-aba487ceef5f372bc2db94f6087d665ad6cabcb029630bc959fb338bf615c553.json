@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO compute_endpoint_repository_mounts (\n            id, compute_endpoint_id, workspace_id, local_path, canonical_remote_name\n        )\n        VALUES ($1, $2, $3, $4, COALESCE($5, 'origin'))\n        ON CONFLICT (compute_endpoint_id, workspace_id) DO UPDATE SET\n            local_path = EXCLUDED.local_path,\n            canonical_remote_name = COALESCE(\n                $5, compute_endpoint_repository_mounts.canonical_remote_name, 'origin'\n            )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "aba487ceef5f372bc2db94f6087d665ad6cabcb029630bc959fb338bf615c553"
+}

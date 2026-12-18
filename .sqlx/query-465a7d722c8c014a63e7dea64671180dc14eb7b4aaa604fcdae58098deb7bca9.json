@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM execution_output_list_pages WHERE list_output_id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "465a7d722c8c014a63e7dea64671180dc14eb7b4aaa604fcdae58098deb7bca9"
+}

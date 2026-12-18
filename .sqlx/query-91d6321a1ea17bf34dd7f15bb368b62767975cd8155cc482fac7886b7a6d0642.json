@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO managed_artifact_blobs (id, lab_id, content_hash, size_bytes, ref_count, gc_pending_at)\n             VALUES (gen_random_uuid(), $1, $2, 10, 0, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "91d6321a1ea17bf34dd7f15bb368b62767975cd8155cc482fac7886b7a6d0642"
+}

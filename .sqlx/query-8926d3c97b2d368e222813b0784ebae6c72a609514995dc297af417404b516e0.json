@@ -1,0 +1,126 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, session_id, parent_agent_id, controller_run_id, controller_node_id, ordinal, model_route_id, thinking, approval_mode, authority_kind, authority_role, authority_custom_role_id, memory_namespaces, starter_preview, status, pending_directive_count, created_at, ended_at FROM session_transcripts WHERE id = $1 AND session_id = $2 AND user_id = $3 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_agent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "controller_run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "controller_node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "ordinal",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "model_route_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "thinking",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "approval_mode",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "authority_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "authority_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 11,
+        "name": "authority_custom_role_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 12,
+        "name": "memory_namespaces",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 13,
+        "name": "starter_preview",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 14,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 15,
+        "name": "pending_directive_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 16,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 17,
+        "name": "ended_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "8926d3c97b2d368e222813b0784ebae6c72a609514995dc297af417404b516e0"
+}

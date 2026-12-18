@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*)::bigint AS \"value!\" FROM session_attachments attachment JOIN workspaces workspace ON workspace.id = attachment.workspace_id WHERE attachment.session_id = $1 AND workspace.repo_url = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "095d64243c6ea60eb5618a6f85cb3e444288d833c10895a6dd56faebfe1251e5"
+}

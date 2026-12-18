@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT execution_attempt_id, compute_endpoint_backend_id, launch_assignment FROM kubernetes_dispatches WHERE dispatch_id = $1 AND compute_endpoint_id = $2 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_backend_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "launch_assignment",
+        "type_info": "Bytea"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "4c56b131f4ce8a1f4880c7b65c7eff26ab9ee84dd912e12dac45337f2f7049e2"
+}

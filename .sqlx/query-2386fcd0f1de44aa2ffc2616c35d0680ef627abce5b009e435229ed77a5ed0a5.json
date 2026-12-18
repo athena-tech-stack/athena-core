@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inspector_bundle_references reference SET is_current = false, retained_until = now() + interval '15 minutes' FROM context_materialization_bindings binding JOIN authoring_contexts context ON context.id = binding.authoring_context_id WHERE reference.binding_id = binding.id AND reference.is_current AND (binding.released_at IS NOT NULL OR binding.binding_state <> 'active' OR context.retired_at IS NOT NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "2386fcd0f1de44aa2ffc2616c35d0680ef627abce5b009e435229ed77a5ed0a5"
+}

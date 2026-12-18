@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET ended_at = now() WHERE id = ANY($1) AND ended_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b4c328e45660b4e49dcbbffc7b830b8d5477f827332c1d12e2837f61b74650ac"
+}

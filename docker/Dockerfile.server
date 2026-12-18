@@ -1,0 +1,100 @@
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+
+FROM rust:1-slim@sha256:3b2879047d42784ca9403ad20c51ed3df361a50f1df96f5777d39b4e33aa65cd AS rust-builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    libssl-dev \
+    perl \
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/* /var/log/apt/* \
+    && rm -f /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+
+WORKDIR /app
+# Offline checked-SQL builds use the generated query inventory for this
+# materialized product.
+ENV SQLX_OFFLINE=true
+COPY Cargo.toml Cargo.lock ./
+COPY proto/ proto/
+COPY .sqlx/ .sqlx/
+
+COPY packages/athena-control-api/ packages/athena-control-api/
+COPY packages/athena-core-control/ packages/athena-core-control/
+COPY packages/athena-core-control-service/ packages/athena-core-control-service/
+COPY packages/athena-daemon-runtime-service/ packages/athena-daemon-runtime-service/
+COPY packages/athena-data-plane/ packages/athena-data-plane/
+COPY packages/athena-json-contracts/ packages/athena-json-contracts/
+COPY packages/athena-proto/ packages/athena-proto/
+COPY packages/athena-runtime-plane/ packages/athena-runtime-plane/
+COPY packages/athena-runtime-plane-service/ packages/athena-runtime-plane-service/
+
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/app/target \
+    cargo build --release --locked -p athena-control-api && \
+    cp /app/target/release/athena-control-api /app/athena-control-api
+
+FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS web-builder
+
+WORKDIR /app/apps/web
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci
+
+COPY apps/web/ ./
+COPY packages/athena-contracts/ /app/packages/athena-contracts/
+COPY packages/athena-frontend/ /app/packages/athena-frontend/
+COPY packages/athena-core-control/catalog/docs/ /app/packages/athena-core-control/catalog/docs/
+
+RUN npm run build
+
+FROM python:3.11-slim@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff AS py-builder
+
+WORKDIR /app
+RUN pip install --no-cache-dir build hatchling
+
+COPY packages/athena-runtime-worker/ /app/packages/athena-runtime-worker/
+
+RUN python -m build --wheel /app/packages/athena-runtime-worker -o /app/dist/
+
+FROM python:3.11-slim@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff AS runtime
+
+ARG ATHENA_SOURCE_REVISION=unknown
+ARG ATHENA_SOURCE_REPOSITORY=https://github.com/athena-tech-stack/athena-monolith
+
+LABEL org.opencontainers.image.title="Athena core server" \
+    org.opencontainers.image.licenses="Apache-2.0" \
+    org.opencontainers.image.revision="${ATHENA_SOURCE_REVISION}" \
+    org.opencontainers.image.source="${ATHENA_SOURCE_REPOSITORY}" \
+    dev.athena.edition="core"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 \
+    curl \
+    && rm -rf /var/lib/apt/lists/* /var/log/apt/* \
+    && rm -f /var/log/dpkg.log /var/cache/ldconfig/aux-cache
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1
+
+COPY --from=py-builder /app/dist/*.whl /tmp/wheels/
+COPY --from=py-builder /app/packages/athena-runtime-worker/runtime-requirements.txt /tmp/runtime-requirements.txt
+RUN pip install --no-cache-dir --no-compile --require-hashes -r /tmp/runtime-requirements.txt && \
+    pip install --no-cache-dir --no-compile --no-deps /tmp/wheels/*.whl && \
+    python -c "from athena_runtime_worker._pb import pb, pb_grpc; import athena_runtime_worker.context" && \
+    rm -rf /tmp/wheels /tmp/runtime-requirements.txt
+COPY --from=web-builder /app/apps/web/dist /app/static
+COPY --from=rust-builder /app/athena-control-api /app/bin/athena-control-api
+COPY --from=rust-builder /app/packages/athena-control-api/config/inference-models.yaml /app/config/inference-models.yaml
+
+COPY docker/entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+RUN useradd --create-home --shell /bin/bash athena
+USER athena
+
+ENV PYTHONUNBUFFERED=1 \
+    ENVIRONMENT=production
+
+EXPOSE 8000
+
+ENTRYPOINT ["/app/entrypoint.sh"]

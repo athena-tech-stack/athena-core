@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT connection.scope FROM model_routes route JOIN inference_connections connection ON connection.id = route.inference_connection_id WHERE route.id = $1 FOR UPDATE OF route",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "scope",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "31d397dd0036ab110122d1eda2d09c803cc896bff5ad8583f13dddf7e0859576"
+}

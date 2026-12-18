@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_directives (id, transcript_id, kind, status, payload, created_at) VALUES ($1, $3, 'user_message', 'processing', '{}'::jsonb, now()), ($2, $3, 'permission_response', 'processing', jsonb_build_object('request_id', $4::text, 'approved', true), now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "32dc392fe7140b8ab437ebc3ae155755db1b24a5c7a1adcced8357c5d13de1e2"
+}

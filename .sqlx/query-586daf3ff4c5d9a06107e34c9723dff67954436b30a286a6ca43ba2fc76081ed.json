@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_outputs\n        SET deleted_at = $2,\n            deleted_reason = $3\n        WHERE id = ANY($1)\n          AND deleted_at IS NULL\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Timestamptz",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "586daf3ff4c5d9a06107e34c9723dff67954436b30a286a6ca43ba2fc76081ed"
+}

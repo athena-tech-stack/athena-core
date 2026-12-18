@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT policy.applied_sequence < head.available_sequence AS \"pending!\" FROM run_policy_state policy JOIN run_event_heads head USING (run_id) WHERE run_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "pending!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "363291ebd0a51fd3efb1f5d5115ae6f675d353b6efcde50b21e97d2d985f41a7"
+}

@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO context_materialization_observations (materialization_binding_id, authoring_context_id, connection_generation, observed_head_sha, observed_is_dirty, observation_confidence, last_discovered_sha, last_seen_at, created_at, updated_at) VALUES ($1, $2, $3, $4::varchar, $5, 'exact', CASE WHEN $6 THEN $4::varchar ELSE NULL END, now(), now(), now()) ON CONFLICT (materialization_binding_id) DO UPDATE SET authoring_context_id = EXCLUDED.authoring_context_id, connection_generation = EXCLUDED.connection_generation, observed_head_sha = EXCLUDED.observed_head_sha, observed_is_dirty = EXCLUDED.observed_is_dirty, observation_confidence = EXCLUDED.observation_confidence, last_discovered_sha = CASE WHEN $6 THEN EXCLUDED.last_discovered_sha ELSE context_materialization_observations.last_discovered_sha END, last_seen_at = EXCLUDED.last_seen_at, updated_at = EXCLUDED.updated_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Varchar",
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2cadda29e2aa364408840f00f8d6e1cf5e4dbb993d1b31c45660ea3c7f0bbb0e"
+}

@@ -1,0 +1,190 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT resolution,\n        execution_backend,\n        queue_timeout_s AS queue_timeout_seconds,\n        priority,\n        system_retry_count,\n        block_retry_count,\n        system_retry_limit,\n        block_retry_limit,\n        created_at AS \"created_at?\",\n        id AS \"execution_attempt_id!\",\n        node_id AS \"node_id!\",\n        attempt_number AS \"attempt_number!\",\n        status AS \"status!\",\n        workspace_id AS \"workspace_id?\",\n        compute_pool_id AS \"compute_pool_id?\",\n        compute_endpoint_id AS \"compute_endpoint_id?\",\n        compute_endpoint_backend_id AS \"compute_endpoint_backend_id?\",\n        claimed_connection_generation AS \"claimed_connection_generation?\",\n        dispatch_id AS \"dispatch_id?\",\n        enqueued_at AS \"enqueued_at?\",\n        queue_expires_at AS \"queue_expires_at?\",\n        claimed_at AS \"claimed_at?\",\n        lease_expires_at AS \"lease_expires_at?\",\n        placement_failures,\n        backend_handle AS \"backend_handle?\",\n        error_message AS \"error_message?\",\n        started_at AS \"started_at?\",\n        completed_at AS \"completed_at?\",\n        last_observed_at AS \"last_observed_at?\"\n        FROM execution_attempts WHERE run_id = $1 ORDER BY node_id, attempt_number",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "resolution",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "execution_backend",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "queue_timeout_seconds",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "priority",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "system_retry_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "block_retry_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "system_retry_limit",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "block_retry_limit",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "execution_attempt_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "node_id!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "attempt_number!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 12,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 13,
+        "name": "workspace_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 14,
+        "name": "compute_pool_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 15,
+        "name": "compute_endpoint_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 16,
+        "name": "compute_endpoint_backend_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 17,
+        "name": "claimed_connection_generation?",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 18,
+        "name": "dispatch_id?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 19,
+        "name": "enqueued_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 20,
+        "name": "queue_expires_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 21,
+        "name": "claimed_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 22,
+        "name": "lease_expires_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 23,
+        "name": "placement_failures",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 24,
+        "name": "backend_handle?",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 25,
+        "name": "error_message?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 26,
+        "name": "started_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 27,
+        "name": "completed_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 28,
+        "name": "last_observed_at?",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "a3230e6ba2a77330e1ac364704117f908c519c9b3b073d360510f9252a7f6ec8"
+}

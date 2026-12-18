@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM context_materialization_bindings WHERE authoring_context_id = $1 AND compute_endpoint_id = $2 AND binding_kind = 'repository_root' ORDER BY bound_at DESC, id DESC LIMIT 1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "919deb4269ab295fcd127704e3c9fa7173d2d28f6b8d0c1cd1e3cb836fcfcbb1"
+}

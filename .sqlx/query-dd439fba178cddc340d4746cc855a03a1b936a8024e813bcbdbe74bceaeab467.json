@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO mcp_oauth_clients (id, name, redirect_uris) VALUES ($1, 'test', '[]')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dd439fba178cddc340d4746cc855a03a1b936a8024e813bcbdbe74bceaeab467"
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE identity_links SET email = $2, email_verified = $3, display_name = $4, raw_claims = $5, last_login_at = now(), updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Bool",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b1998caad91e37c40dd9d27876e9bee11615a81d8d7737a59a921c30c47fa8db"
+}

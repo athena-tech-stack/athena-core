@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT target.note_id, target.revision, target.target_type, target.target_id\n            FROM unnest($1::uuid[], $2::bigint[]) AS page(note_id, revision)\n            JOIN note_revision_targets target\n              ON target.note_id = page.note_id AND target.revision = page.revision\n            ORDER BY target.note_id, target.revision, target.target_type, target.target_id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "note_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "revision",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "target_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "target_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "8ae8da8c9b1f338fc692474384bac0d6c8584ad47fe5904c6a8d79169eb79db8"
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO model_routes (id, model_id, inference_connection_id, adapter, thinking_options, is_active, sort_order, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, true, COALESCE((SELECT MAX(sort_order) + 1 FROM model_routes WHERE model_id = $2), 0), now(), now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "14ec1b84312835dc9c9c5664ef62dc9ab67535688712a317613df0f03531617a"
+}

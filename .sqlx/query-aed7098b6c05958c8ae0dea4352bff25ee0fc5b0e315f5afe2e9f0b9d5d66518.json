@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET authority_kind = $2, authority_role = $3, authority_custom_role_id = $4, context_generation = context_generation + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "aed7098b6c05958c8ae0dea4352bff25ee0fc5b0e315f5afe2e9f0b9d5d66518"
+}

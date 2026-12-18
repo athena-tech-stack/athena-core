@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO published_snapshots (id, lab_id, repo_id, commit_sha, manifest, discovery_payload, sdk_versions, scan_errors, created_at) VALUES ($1, $2, $3, $4, '{}'::jsonb, $5, '{}'::jsonb, '[]'::jsonb, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "76fbe5c2907b30ea257a049cf0a42e32b4c6f94650a2ca0c3b5dc7c689ac1d32"
+}

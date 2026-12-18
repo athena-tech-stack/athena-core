@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT input_rate_per_m, output_rate_per_m, cache_read_rate_per_m, cache_write_rate_per_m FROM model_route_pricing WHERE model_route_id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "fa1eae90f4940264ec18253626f733ac2863cb9b5e8d65a3ffd5555647646ca2"
+}

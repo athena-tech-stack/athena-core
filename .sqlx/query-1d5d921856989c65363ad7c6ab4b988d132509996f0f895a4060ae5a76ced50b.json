@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT request_id, command_kind, run_id, result FROM core_control_idempotency_keys WHERE request_id LIKE 'retained-failure-upgrade-%' AND command_kind IN ('authorized_run_kill', 'authorized_release_held_nodes') ORDER BY request_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "command_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "result",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "1d5d921856989c65363ad7c6ab4b988d132509996f0f895a4060ae5a76ced50b"
+}

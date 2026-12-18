@@ -1,0 +1,83 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT binding.id AS materialization_binding_id,\n               context.id AS authoring_context_id,\n               context.lab_id,\n               context.workspace_id,\n               binding.binding_kind,\n               endpoint.id AS compute_endpoint_id,\n               endpoint.connection_generation AS \"connection_generation!\",\n               context.branch_name,\n               observation.observed_head_sha AS head_sha,\n               COALESCE(observation.observed_is_dirty, false) AS \"is_dirty!\",\n               binding.materialized_path\n        FROM authoring_contexts context\n        JOIN context_materialization_bindings binding\n          ON binding.authoring_context_id = context.id\n         AND binding.workspace_id = context.workspace_id\n         AND binding.compute_endpoint_id = $2\n         AND binding.binding_state = 'active'\n         AND binding.released_at IS NULL\n        JOIN compute_endpoints endpoint\n          ON endpoint.id = binding.compute_endpoint_id\n         AND endpoint.kind = 'daemon'\n         AND endpoint.status = 'connected'\n         AND endpoint.connection_generation IS NOT NULL\n         AND endpoint.connection_lease_expires_at > now()\n         AND endpoint.revoked_at IS NULL\n        JOIN compute_pools pool\n          ON pool.id = endpoint.compute_pool_id\n         AND pool.lab_id = context.lab_id\n        LEFT JOIN context_materialization_observations observation\n          ON observation.materialization_binding_id = binding.id\n         AND observation.authoring_context_id = context.id\n        WHERE context.id = $1\n        ORDER BY binding.bound_at DESC, binding.id DESC\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "materialization_binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "binding_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "connection_generation!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "branch_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "head_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "is_dirty!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 10,
+        "name": "materialized_path",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      null,
+      false
+    ]
+  },
+  "hash": "dac2e6686240513ae61087aff19a7e14bdae2e2a41125eaf9cee7036be797323"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_endpoint_credentials (id, compute_endpoint_id, kind, token_hash, expires_at) VALUES ($1, $2, 'access', $3, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "23db4bcb4620aed7cc4403b08e8510e9646213a61ea5fae969453397c59e74fd"
+}

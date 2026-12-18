@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT status AS \"status!\", staging_key, blob_key AS \"blob_key!\",\n               created_at AS \"created_at!\", promotion_claim_expires_at\n        FROM artifact_uploads\n        WHERE id = $1\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "staging_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "blob_key!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "created_at!",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "promotion_claim_expires_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "77ee233a3a50ba4ae0435467395724250cd037adfb0a86702e855d06032572c5"
+}

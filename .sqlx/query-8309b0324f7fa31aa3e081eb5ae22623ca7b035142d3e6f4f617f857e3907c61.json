@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_attachment_mutation_claims (id, session_id, attachment_id, user_id, authoring_context_id, claim_token, operation_kind, status, lease_expires_at, created_at) VALUES ($1, $2, $3, $4, $5, $6, 'released_root_race_blocker', 'active', now() + interval '2 minutes', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8309b0324f7fa31aa3e081eb5ae22623ca7b035142d3e6f4f617f857e3907c61"
+}

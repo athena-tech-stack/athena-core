@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE artifacts SET source_kind = 'external', external_uri = CASE id WHEN $1 THEN 's3://mixed/left.bin' ELSE 's3://mixed/right.bin' END WHERE id = ANY($2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d10f2966730ab1db9403c41f1dcf6d6d8089add302c952916ce5fcd7589df1dd"
+}

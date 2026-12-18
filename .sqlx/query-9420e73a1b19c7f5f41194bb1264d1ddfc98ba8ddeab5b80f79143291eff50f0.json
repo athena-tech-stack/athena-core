@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO image_versions (id, lab_id, repo_url, commit_sha, is_dirty, image_spec_hash, fingerprint_mode, image_fingerprint, platform, image_spec, image_uri, image_digest, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (lab_id,repo_url,image_spec_hash,fingerprint_mode,image_fingerprint,platform) DO UPDATE SET image_uri=EXCLUDED.image_uri, image_digest=EXCLUDED.image_digest, commit_sha=EXCLUDED.commit_sha, is_dirty=EXCLUDED.is_dirty, created_by=EXCLUDED.created_by, created_at=EXCLUDED.created_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Bool",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Jsonb",
+        "Text",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9420e73a1b19c7f5f41194bb1264d1ddfc98ba8ddeab5b80f79143291eff50f0"
+}

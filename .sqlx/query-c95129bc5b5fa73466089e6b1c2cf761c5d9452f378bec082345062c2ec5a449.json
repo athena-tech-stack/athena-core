@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE gate_firing_actions SET webhook_lease_until = now() WHERE webhook_claim_token = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c95129bc5b5fa73466089e6b1c2cf761c5d9452f378bec082345062c2ec5a449"
+}

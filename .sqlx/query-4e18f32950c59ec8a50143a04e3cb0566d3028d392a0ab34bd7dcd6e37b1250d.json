@@ -1,0 +1,48 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH dimensions AS MATERIALIZED (\n            SELECT * FROM placement_queue_dimensions($2::jsonb, $3::jsonb)\n        ), counts AS MATERIALIZED (\n            SELECT resource_class, backend_mask, depth\n            FROM placement_queue_counts WHERE compute_pool_id = $1\n        ), backend_depths AS (\n            SELECT backend, COALESCE(sum(counts.depth), 0)::bigint AS depth\n            FROM dimensions\n            CROSS JOIN LATERAL unnest(dimensions.backends) AS backends(backend)\n            CROSS JOIN LATERAL placement_queue_dimensions(NULL, jsonb_build_array(backend)) bucket\n            LEFT JOIN counts ON counts.resource_class = dimensions.resource_class\n                            AND counts.backend_mask & bucket.backend_mask <> 0\n            GROUP BY backend\n        )\n        SELECT dimensions.resource_class AS \"resource_class!\",\n               dimensions.backends AS \"backends!\",\n               (SELECT COALESCE(sum(depth), 0)::bigint FROM counts) AS \"pool_depth!\",\n               (SELECT COALESCE(sum(depth), 0)::bigint FROM counts\n                WHERE resource_class = dimensions.resource_class) AS \"queue_depth!\",\n               (SELECT COALESCE(jsonb_object_agg(backend, depth), '{}'::jsonb)\n                FROM backend_depths) AS \"depth_by_backend!\"\n        FROM dimensions\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "resource_class!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "backends!",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 2,
+        "name": "pool_depth!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "queue_depth!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "depth_by_backend!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "4e18f32950c59ec8a50143a04e3cb0566d3028d392a0ab34bd7dcd6e37b1250d"
+}

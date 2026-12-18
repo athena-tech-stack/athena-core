@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT binding.id, binding.binding_kind, binding.materialized_path, observation.connection_generation, observation.observed_head_sha, observation.observed_is_dirty, observation.observation_confidence, observation.updated_at FROM context_materialization_bindings binding LEFT JOIN context_materialization_observations observation ON observation.materialization_binding_id = binding.id AND observation.authoring_context_id = binding.authoring_context_id WHERE binding.authoring_context_id = $1 AND binding.compute_endpoint_id = $2 AND binding.workspace_id = $3 AND binding.binding_state = 'active' AND binding.released_at IS NULL FOR UPDATE OF binding) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3a93538dff0cf95f7282b83b7c9b81deb39273af8536cc1d90c6d44bec7af77c"
+}

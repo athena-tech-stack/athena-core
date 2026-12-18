@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT target_connection_generation, result_id, result_proto FROM compute_endpoint_outbound_commands WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "target_connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "result_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "result_proto",
+        "type_info": "Bytea"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "5fe810fa3204e820d06870905e7813b3812d6dc9a358848b0587f6b710a89c66"
+}

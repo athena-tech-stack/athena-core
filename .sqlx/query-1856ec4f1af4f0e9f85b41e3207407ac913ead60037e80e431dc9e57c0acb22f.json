@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO runs (id, lab_id, experiment_id, principal_user_id, launch_source, launch_session_id, launch_transcript_id, name, run_number, workflow_key, status, completed_at) VALUES ($1, $2, $3, $4, $5, $6, $7, 'Archived session run', 1, 'workflow', 'succeeded', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Jsonb",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1856ec4f1af4f0e9f85b41e3207407ac913ead60037e80e431dc9e57c0acb22f"
+}

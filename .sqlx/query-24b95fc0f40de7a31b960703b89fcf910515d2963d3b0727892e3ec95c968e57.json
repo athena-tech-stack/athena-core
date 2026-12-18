@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT discovery_payload FROM published_snapshots WHERE lab_id = $1 AND repo_id = $2 AND commit_sha = $3 LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "discovery_payload",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "24b95fc0f40de7a31b960703b89fcf910515d2963d3b0727892e3ec95c968e57"
+}

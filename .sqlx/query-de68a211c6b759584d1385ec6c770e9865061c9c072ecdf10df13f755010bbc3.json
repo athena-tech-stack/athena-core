@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT l.team_id, l.default_team_role, l.default_team_custom_role_id\n                FROM labs l WHERE l.id = $1\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "team_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "default_team_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "default_team_custom_role_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "de68a211c6b759584d1385ec6c770e9865061c9c072ecdf10df13f755010bbc3"
+}

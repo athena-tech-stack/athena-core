@@ -1,0 +1,41 @@
+[package]
+name = "athena-runtime-plane"
+
+[package.edition]
+workspace = true
+
+[package.license]
+workspace = true
+
+[package.version]
+workspace = true
+
+[dependencies.athena-core-control]
+workspace = true
+
+[dependencies.athena-json-contracts]
+workspace = true
+
+[dependencies.athena-proto]
+workspace = true
+
+[dependencies.chrono]
+workspace = true
+
+[dependencies.schemars]
+workspace = true
+
+[dependencies.serde]
+workspace = true
+
+[dependencies.serde_json]
+workspace = true
+
+[dependencies.sha2]
+workspace = true
+
+[dependencies.thiserror]
+workspace = true
+
+[dependencies.uuid]
+workspace = true

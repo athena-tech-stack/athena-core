@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_schedules SET next_tick_at = clock_timestamp() WHERE run_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d2cd47a5fadf90ccf4eb31c679458a5bf133e093af1dbc237acd95b2b801fd12"
+}

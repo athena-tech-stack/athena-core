@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT context.lab_id, published.commit_sha FROM authoring_contexts context LEFT JOIN published_branch_heads published ON published.lab_id = context.lab_id AND published.repo_id = context.repo_id AND published.branch_name = context.branch_name WHERE context.id = $1 AND context.workspace_id = $2 FOR KEY SHARE OF context) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "07efcd728c9e93364b053e05aa14fca2e4ac9668931b0fecc68d9f5d291c6d49"
+}

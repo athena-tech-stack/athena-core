@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM authoring_contexts WHERE id = ANY($1) ORDER BY workspace_id, branch_name COLLATE \"C\" FOR SHARE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0543ae74103cf97103b6b81f0e01dfe6b85b7b6c56edcf655fb74e841af77efc"
+}

@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT lab_id AS \"lab_id!\", content_hash AS \"content_hash!\" FROM managed_artifact_blobs WHERE ref_count <= 0 AND gc_pending_at IS NOT NULL AND (gc_claim_expires_at IS NULL OR gc_claim_expires_at <= now()) AND ($1::uuid IS NULL OR (lab_id, content_hash) > ($1, $2)) ORDER BY lab_id, content_hash LIMIT $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "content_hash!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "c916785c63efad4e43d4c79a2e6908a962653ba219aa15c8ce76930c4bb6dc7d"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT parent_execution_attempt_id AS \"parent_execution_attempt_id!\"\n        FROM runtime_calls\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "parent_execution_attempt_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "84af48258ab2d74846e6eb4d3dd461180dabdd4f796711f3cd1d9ae8243ad061"
+}

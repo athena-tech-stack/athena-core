@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives directive SET status = 'processed', completed_at = COALESCE(directive.completed_at, now()) WHERE directive.transcript_id = $1 AND directive.status = 'processing' AND directive.kind = 'permission_response' AND EXISTS ( SELECT 1 FROM session_pending_requests request JOIN session_turns turn ON turn.id = request.turn_id WHERE turn.transcript_id = directive.transcript_id AND request.kind = 'permission_request' AND request.request_id = directive.payload->>'request_id' AND request.state = 'resolved' )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "415b3cb9b3b337c73f27d5ef1b0f95ff1a72b178819176713f4a020794dd9cfb"
+}

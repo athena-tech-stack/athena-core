@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH runnable_transcripts AS ( SELECT transcript.id AS transcript_id, lab.team_id, transcript.lifecycle_generation, route.adapter, session.last_activity, transcript.ordinal, NOT EXISTS ( SELECT 1 FROM session_directives interrupt WHERE interrupt.transcript_id = transcript.id AND interrupt.kind = 'interrupt' AND interrupt.status IN ('pending', 'processing') ) AS requires_inference_worker FROM session_transcripts transcript JOIN model_routes route ON route.id = transcript.model_route_id JOIN athena_sessions session ON session.id = transcript.session_id JOIN labs lab ON lab.id = session.lab_id WHERE transcript.ended_at IS NULL AND session.archived_at IS NULL AND session.archive_operation_id IS NULL AND transcript.lifecycle_generation = session.lifecycle_generation AND EXISTS ( SELECT 1 FROM session_directives directive LEFT JOIN LATERAL ( SELECT turn.phase FROM session_turns turn WHERE turn.transcript_id = transcript.id AND turn.source_directive_id = directive.id ORDER BY turn.turn_index DESC LIMIT 1 ) latest_turn ON true WHERE directive.transcript_id = transcript.id AND directive.status IN ('pending', 'processing') AND ( (directive.status = 'processing' AND ( directive.kind = 'interrupt' OR COALESCE(latest_turn.phase NOT IN ( 'waiting_approval', 'waiting_session_question' ), true) )) OR (directive.status = 'pending' AND ( directive.kind = 'interrupt' OR (transcript.status = 'waiting' AND directive.kind IN ( 'session_response', 'permission_response' )) OR (transcript.status <> 'waiting' AND ( directive.kind IN ('user_message', 'session_response', 'permission_response', 'system_event') )) )) ) ) ) , ranked AS ( SELECT candidate.transcript_id, candidate.team_id, candidate.lifecycle_generation, candidate.adapter, candidate.requires_inference_worker, row_number() OVER ( PARTITION BY candidate.team_id ORDER BY candidate.last_activity ASC, candidate.ordinal ASC, candidate.transcript_id ASC ) AS team_position FROM runnable_transcripts candidate WHERE NOT EXISTS ( SELECT 1 FROM session_transcript_runtime_claims claim WHERE claim.transcript_id = candidate.transcript_id AND claim.lease_expires_at > now() ) AND ($1::uuid IS NULL OR candidate.team_id > $1) AND ($2::uuid IS NULL OR candidate.team_id <= $2) AND (candidate.adapter = ANY($3::text[]) OR NOT candidate.requires_inference_worker) AND NOT (candidate.team_id = ANY($4::uuid[])) AND NOT (candidate.transcript_id = ANY($5::uuid[])) ) SELECT transcript_id, team_id, lifecycle_generation, adapter, requires_inference_worker AS \"requires_inference_worker!\" FROM ranked WHERE team_position = 1 ORDER BY team_id ASC LIMIT $6",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "transcript_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "team_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "lifecycle_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "adapter",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "requires_inference_worker!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "TextArray",
+        "UuidArray",
+        "UuidArray",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "4e106f05099b13b5d4d0dfecbacf92d8c1ebd6d621ce98fdaabf6e9ff4660c86"
+}

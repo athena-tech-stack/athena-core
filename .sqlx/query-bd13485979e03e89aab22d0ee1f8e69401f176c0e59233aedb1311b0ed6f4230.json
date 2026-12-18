@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO users (id, email, is_active, email_verified, created_at, personal_team_id, selected_team_id) VALUES ($1, $2, true, true, now(), $3, $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bd13485979e03e89aab22d0ee1f8e69401f176c0e59233aedb1311b0ed6f4230"
+}

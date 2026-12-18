@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO authoring_context_discovery_refresh_claims (\n            materialization_binding_id, authoring_context_id,\n            compute_endpoint_id, connection_generation,\n            claim_token, expires_at, created_at\n        )\n        SELECT $1, $2, $3, $4, $5,\n               now() + ($6::bigint * interval '1 second'), clock_timestamp()\n        WHERE NOT EXISTS (\n            SELECT 1\n            FROM session_attachment_mutation_claims mutation\n              JOIN attachment_mutation_checkouts checkout ON checkout.claim_id = mutation.id\n            WHERE checkout.authoring_context_id = $2\n              AND checkout.compute_endpoint_id = $3\n              AND mutation.status = 'active'\n              AND mutation.lease_expires_at > now()\n        )\n        ON CONFLICT (materialization_binding_id) DO UPDATE SET\n            authoring_context_id = EXCLUDED.authoring_context_id,\n            compute_endpoint_id = EXCLUDED.compute_endpoint_id,\n            connection_generation = EXCLUDED.connection_generation,\n            claim_token = EXCLUDED.claim_token,\n            expires_at = EXCLUDED.expires_at,\n            created_at = EXCLUDED.created_at\n        WHERE (\n               authoring_context_discovery_refresh_claims.expires_at <= now()\n            OR authoring_context_discovery_refresh_claims.authoring_context_id\n                 <> EXCLUDED.authoring_context_id\n            OR authoring_context_discovery_refresh_claims.compute_endpoint_id\n                 <> EXCLUDED.compute_endpoint_id\n            OR authoring_context_discovery_refresh_claims.connection_generation\n                 <> EXCLUDED.connection_generation\n        )\n        AND NOT EXISTS (\n            SELECT 1\n            FROM session_attachment_mutation_claims mutation\n              JOIN attachment_mutation_checkouts checkout ON checkout.claim_id = mutation.id\n            WHERE checkout.authoring_context_id = EXCLUDED.authoring_context_id\n              AND checkout.compute_endpoint_id = EXCLUDED.compute_endpoint_id\n              AND mutation.status = 'active'\n              AND mutation.lease_expires_at > now()\n        )\n        RETURNING claim_token\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "claim_token",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "796b0edf10da78c1ce769d1eba069cfeb6bf92e0859ea0c05da553756759da6d"
+}

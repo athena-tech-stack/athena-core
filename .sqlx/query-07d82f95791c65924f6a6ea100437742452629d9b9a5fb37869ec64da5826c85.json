@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT command_scope,\n               request_digest,\n               run_id\n        FROM core_control_idempotency_keys\n        WHERE command_kind = 'launch_run'\n          AND lab_id = $1\n          AND principal_user_id = $2\n          AND request_id = $3\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "command_scope",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "request_digest",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "07d82f95791c65924f6a6ea100437742452629d9b9a5fb37869ec64da5826c85"
+}

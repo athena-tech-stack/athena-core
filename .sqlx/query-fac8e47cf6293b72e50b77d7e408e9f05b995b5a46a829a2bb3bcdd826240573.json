@@ -1,0 +1,85 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT backend.id, backend.compute_endpoint_id, backend.backend, backend.status, backend.lane_limit, backend.last_heartbeat_at, backend.disconnected_at, backend.created_at, backend.runner_capabilities, backend.runner_capabilities_connection_generation, endpoint.connection_generation AS endpoint_connection_generation FROM compute_endpoint_backends backend JOIN compute_endpoints endpoint ON endpoint.id = backend.compute_endpoint_id WHERE backend.compute_endpoint_id = ANY($1) AND (backend.compute_endpoint_id = ANY($2) OR backend.id = ANY($3) OR backend.backend = ANY($4)) ORDER BY backend.created_at ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "backend",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "lane_limit",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "last_heartbeat_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "disconnected_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "runner_capabilities",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "runner_capabilities_connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "endpoint_connection_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray",
+        "UuidArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "fac8e47cf6293b72e50b77d7e408e9f05b995b5a46a829a2bb3bcdd826240573"
+}

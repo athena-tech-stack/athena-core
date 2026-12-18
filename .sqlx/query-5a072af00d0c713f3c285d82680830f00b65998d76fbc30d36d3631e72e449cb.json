@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inference_quota_pools SET is_active = false WHERE NOT (key = ANY($1))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5a072af00d0c713f3c285d82680830f00b65998d76fbc30d36d3631e72e449cb"
+}

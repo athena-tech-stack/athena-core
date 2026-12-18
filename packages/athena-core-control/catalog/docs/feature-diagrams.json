@@ -1,0 +1,169 @@
+{
+  "mcp-flow": {
+    "type": "split",
+    "title": "mcp execution modes",
+    "headerLabel": "Your Coding Agent  →  https://buildathena.dev/mcp",
+    "columns": [
+      {
+        "title": "Direct Tools",
+        "subtitle": "Runs immediately · no Athena model invoked",
+        "items": ["inspect discovery, runs & logs", "edit & exec on synced attachment", "plan, launch & query artifacts"],
+        "accent": "emerald"
+      },
+      {
+        "title": "Managed Agents",
+        "subtitle": "Event-driven · full Athena tools while you're away",
+        "items": ["edit repos, launch runs & inspect", "sleep & wake automatically on gates", "durable history & approvals"],
+        "accent": "purple"
+      }
+    ]
+  },
+  "multi-machine-topology": {
+    "type": "topology",
+    "title": "compute pools & nested backends",
+    "centerLabel": "athena lab",
+    "centerSubtitle": "control plane · pools & routing",
+    "groups": [
+      {
+        "title": "personal/default",
+        "subtitle": "interactive endpoint",
+        "command": "athena sync",
+        "repos": ["repository authoring"],
+        "compute": "process backend",
+        "computeDetail": "local processes",
+        "accent": "emerald"
+      },
+      {
+        "title": "lab/gpu",
+        "subtitle": "docker runner endpoint",
+        "command": "athena runner",
+        "repos": [],
+        "compute": "docker backend",
+        "computeDetail": "auto CPU/RAM/GPU discovery",
+        "accent": "purple"
+      },
+      {
+        "title": "lab/k8s",
+        "subtitle": "athena-runner Helm chart",
+        "command": "helm chart",
+        "repos": [],
+        "compute": "kubernetes backend",
+        "computeDetail": "accelerator profiles & secrets",
+        "accent": "blue"
+      }
+    ]
+  },
+  "multi-machine-dag": {
+    "type": "dag",
+    "title": "cross-machine execution",
+    "nodes": [
+      { "label": "DownloadData", "status": "completed", "secondaryLabel": "personal/default", "accent": "emerald" },
+      { "label": "TrainVAE", "status": "running", "secondaryLabel": "lab/gpu", "accent": "purple" },
+      { "label": "Evaluate", "status": "pending", "secondaryLabel": "lab/gpu", "accent": "blue" }
+    ],
+    "caption": "Managed outputs hydrate automatically across endpoints; cache keys are machine-agnostic."
+  },
+  "artifacts-lineage": {
+    "type": "dag",
+    "title": "artifact lineage",
+    "nodes": [
+      { "label": "dataset", "status": "completed", "secondaryLabel": "external URI", "accent": "blue" },
+      { "label": "preprocess", "status": "cached", "secondaryLabel": "cached output", "accent": "purple" },
+      { "label": "train", "status": "completed", "secondaryLabel": "checkpoint + samples", "accent": "emerald" },
+      { "label": "eval report", "status": "running", "secondaryLabel": "inspector view", "accent": "cyan" }
+    ]
+  },
+  "config-layers": {
+    "type": "cards",
+    "title": "three layers of configuration",
+    "cards": [
+      {
+        "title": "athena.yaml",
+        "lines": ["discovery scan & exclude paths", "inspector roots", "scanner image & timeouts"],
+        "accent": "emerald"
+      },
+      {
+        "title": "Hydra ConfigRef",
+        "lines": ["declared on @block", "composed at discovery time", "injected as ctx.config"],
+        "accent": "blue"
+      },
+      {
+        "title": "Run Profile",
+        "lines": ["launch-time configOverrides", "deep-merged per node or block", "frozen on the Run for retries"],
+        "accent": "purple"
+      }
+    ]
+  },
+  "run-profile-layers": {
+    "type": "dag",
+    "title": "how a run is compiled",
+    "nodes": [
+      { "label": "Workflow Code", "status": "completed", "secondaryLabel": "DAG + node IDs + resources", "accent": "emerald" },
+      { "label": "Run Profile", "status": "completed", "secondaryLabel": "config + execution + gates", "accent": "blue" },
+      { "label": "Compiled Run", "status": "running", "secondaryLabel": "frozen immutable snapshot", "accent": "purple" }
+    ],
+    "caption": "Resolution order: platform defaults → profile defaults → matching overrides in document order."
+  },
+  "caching-hit": {
+    "type": "dag",
+    "title": "cache reuse in action",
+    "nodes": [
+      { "label": "DownloadData", "status": "cached", "secondaryLabel": "cache hit", "accent": "purple" },
+      { "label": "Preprocess", "status": "cached", "secondaryLabel": "cache hit", "accent": "purple" },
+      { "label": "TrainVAE", "status": "running", "secondaryLabel": "config changed", "accent": "blue" },
+      { "label": "Evaluate", "status": "pending", "secondaryLabel": "downstream", "accent": "neutral" }
+    ],
+    "legend": [
+      { "label": "cached", "status": "cached" },
+      { "label": "running", "status": "running" },
+      { "label": "pending", "status": "pending" }
+    ]
+  },
+  "caching-seed": {
+    "type": "dag",
+    "title": "seeding from run #42",
+    "nodes": [
+      { "label": "DownloadData", "status": "seeded", "secondaryLabel": "seeded (#42)", "accent": "blue" },
+      { "label": "Preprocess", "status": "seeded", "secondaryLabel": "seeded (#42)", "accent": "blue" },
+      { "label": "TrainVAE", "status": "running", "secondaryLabel": "epochs=200", "accent": "emerald" },
+      { "label": "Evaluate", "status": "pending", "secondaryLabel": "re-executes", "accent": "neutral" }
+    ],
+    "legend": [
+      { "label": "seeded", "status": "seeded" },
+      { "label": "running", "status": "running" },
+      { "label": "pending", "status": "pending" }
+    ]
+  },
+  "gates-hold": {
+    "type": "dag",
+    "title": "holding a specific node",
+    "nodes": [
+      { "label": "DownloadData", "status": "completed", "accent": "emerald" },
+      { "label": "Preprocess", "status": "completed", "accent": "emerald" },
+      { "label": "TrainVAE", "status": "gated", "badge": "held", "accent": "amber" },
+      { "label": "Evaluate", "status": "pending", "accent": "neutral" }
+    ],
+    "caption": "Holding TrainVAE pauses only its branch; earlier nodes and independent branches continue."
+  },
+  "git-pinning": {
+    "type": "commits",
+    "title": "multi-repo commit pinning",
+    "snapshotLabel": "run #128 compiles against these exact published commits",
+    "tracks": [
+      { "repo": "training-repo", "branch": "main", "commits": 3, "pinnedSha": "a1b2c3d", "role": "root attachment", "accent": "emerald" },
+      { "repo": "eval-repo", "branch": "main", "commits": 2, "pinnedSha": "e4f5g6h", "role": "explicit selector", "accent": "blue" },
+      { "repo": "data-repo", "branch": "main", "commits": 1, "pinnedSha": "i7j8k9l", "role": "explicit selector", "accent": "purple" }
+    ]
+  },
+  "inspectors-flow": {
+    "type": "dag",
+    "title": "live inspector runtime",
+    "nodes": [
+      { "label": "Inspector iframe", "status": "running", "secondaryLabel": "isolated origin", "accent": "purple" },
+      { "label": "Bridge", "status": "completed", "secondaryLabel": "postMessage API", "accent": "blue" },
+      { "label": "Athena Server", "status": "completed", "secondaryLabel": "authorized proxy", "accent": "emerald" },
+      { "label": "Run Data", "status": "completed", "secondaryLabel": "metrics, events & artifacts", "accent": "cyan" }
+    ],
+    "caption": "Bundles run on an isolated origin without app cookies or DOM access; the daemon rebuilds and uploads changes live."
+  }
+}

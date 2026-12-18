@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT namespace AS \"namespace!\"\n               FROM notes\n               WHERE lab_id = $1\n               ORDER BY namespace ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "namespace!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "80677c33c130c8a9eb8859d1f3adcf74653f0904d2205de2616cf2cc9931162d"
+}

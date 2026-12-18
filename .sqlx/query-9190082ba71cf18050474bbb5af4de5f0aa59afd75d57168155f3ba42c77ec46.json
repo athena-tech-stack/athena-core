@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT assigned_sequence FROM run_event_delivery_state WHERE singleton = 1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "assigned_sequence",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9190082ba71cf18050474bbb5af4de5f0aa59afd75d57168155f3ba42c77ec46"
+}

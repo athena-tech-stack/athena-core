@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO workspaces (id, lab_id, name, repo_url) VALUES ($1, $2, 'image claim', 'https://example.test/image-claim.git')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6a19bab88c5c6eac4d00c698425ced42b69825b88f9b5a4737166e0edae2b10b"
+}

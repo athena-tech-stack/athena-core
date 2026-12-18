@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT context.id, context.workspace_id, context.repo_url FROM authoring_contexts context\n         JOIN session_attachments attachment ON attachment.selected_authoring_context_id = context.id\n         WHERE attachment.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "repo_url",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "8cf935dfd3389c5b1c739cfb813fcccc64c2c3dcf1a25f3fc06928b56fe97da2"
+}

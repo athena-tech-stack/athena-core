@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcript_runtime_claims\n         SET provider_activity = $4\n         WHERE transcript_id = $1 AND claim_token = $2 AND lifecycle_generation = $3\n           AND lease_expires_at > now() AND owner_process_id = $5 AND team_id = $6",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Text",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "df077e4f1381bce502bf7a28fe4af211d24dd38bcf8330dc5daaeee3e43b2903"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT size_bytes AS \"size_bytes!\", gc_claim_id\n        FROM managed_artifact_blobs\n        WHERE lab_id = $1 AND content_hash = $2\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "size_bytes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "gc_claim_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "b46237183a4365fb66880e41724b4b26b5f6049710b3f4e221522a6ad1e51b7a"
+}

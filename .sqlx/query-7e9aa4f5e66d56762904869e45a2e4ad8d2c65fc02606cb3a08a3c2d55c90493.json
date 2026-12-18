@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_transcript_items (id, session_id, transcript_id, seq, role, kind, payload, visible_to_ui, visible_to_model, created_at) SELECT gen_random_uuid(), $1, $2, unit.seq, 'user', 'user_message', jsonb_build_object( 'content', unit.seq::text || ':' || repeat('x', 7000) ), true, true, now() FROM generate_series(1, 35) AS unit(seq)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7e9aa4f5e66d56762904869e45a2e4ad8d2c65fc02606cb3a08a3c2d55c90493"
+}

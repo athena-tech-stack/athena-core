@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*)::bigint AS \"value!\" FROM compute_endpoints WHERE compute_pool_id = $1 AND status = 'connected' AND connection_owner_id IS NOT NULL AND connection_generation IS NOT NULL AND connection_lease_expires_at > now() AND revoked_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "5ebd49d941b80389064e7af0a868091191e7d49441f1db990a4ed85b11379509"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE runtime_calls\n            SET result_consumed_at = now(),\n                version = version + 1,\n                updated_at = now()\n            WHERE id = $1\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "acd3481f24d8092a331501e12645dbc7de58f972901d0b2b8173a692271bdc83"
+}

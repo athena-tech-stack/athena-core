@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT route.id FROM model_routes route JOIN inference_connections connection ON connection.id = route.inference_connection_id WHERE route.model_id = $1 AND route.bootstrap_key IS NOT NULL AND route.is_active AND connection.scope = 'installation' AND connection.is_active FOR UPDATE OF route",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "98f714409a2c79c94d20dc18fcdf5d5db4f3ea997008e05d5c03072b7a4e4dbf"
+}

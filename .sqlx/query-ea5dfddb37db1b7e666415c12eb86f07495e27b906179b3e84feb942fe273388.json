@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id AS attachment_id, a.session_id, a.workspace_id, s.lab_id, a.user_id, w.repo_url FROM session_attachments a JOIN athena_sessions s ON s.id = a.session_id JOIN effective_lab_members member ON member.lab_id = s.lab_id AND member.user_id = $3 JOIN workspaces w ON w.id = a.workspace_id WHERE a.id = $1 AND a.session_id = $2 AND a.user_id = $3 AND s.lab_id = w.lab_id AND s.archived_at IS NULL AND s.archive_operation_id IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "repo_url",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "ea5dfddb37db1b7e666415c12eb86f07495e27b906179b3e84feb942fe273388"
+}

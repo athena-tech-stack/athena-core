@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT size_bytes AS \"size_bytes!\", ref_count AS \"ref_count!\", gc_pending_at,\n               gc_claim_id, gc_claim_expires_at\n        FROM managed_artifact_blobs\n        WHERE lab_id = $1 AND content_hash = $2\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "size_bytes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "ref_count!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "gc_pending_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 3,
+        "name": "gc_claim_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "gc_claim_expires_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "d29892848b1fbaa208fbfc86df9d41b1586e6a6ef156450ed1f376db77d7d0ef"
+}

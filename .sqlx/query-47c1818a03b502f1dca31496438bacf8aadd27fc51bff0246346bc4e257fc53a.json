@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO runtime_calls (\n            id, parent_execution_attempt_id, run_id, call_key, request_hash, state,\n            source, exact_code_ref, expected_output_names\n        )\n        VALUES (\n            $1, $2, (SELECT run_id FROM execution_attempts WHERE id = $2), 'terminal:failure', $3, 'pending',\n            '{\"kind\":\"block\",\"block_key\":\"blocks/child.py:child\"}'::jsonb,\n            '{\"repo_url\":\"example.test/store-fixture\",\"commit_sha\":\"abc123\"}'::jsonb,\n            '[]'::jsonb\n        )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "47c1818a03b502f1dca31496438bacf8aadd27fc51bff0246346bc4e257fc53a"
+}

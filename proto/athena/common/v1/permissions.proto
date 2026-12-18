@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package athena.common.v1;
+
+// AgentApprovalMode is the caller-private tool approval policy.
+enum AgentApprovalMode {
+  AGENT_APPROVAL_MODE_UNSPECIFIED = 0;
+  AGENT_APPROVAL_MODE_ASK = 1;
+  // Preserve the pre-edits wire value: deployed clients already encode SKIP as 2.
+  AGENT_APPROVAL_MODE_SKIP = 2;
+  AGENT_APPROVAL_MODE_EDITS = 3;
+}
+
+// BuiltInLabRole is the closed set of built-in Lab Roles.
+enum BuiltInLabRole {
+  BUILT_IN_LAB_ROLE_UNSPECIFIED = 0;
+  BUILT_IN_LAB_ROLE_ADMIN = 1;
+  BUILT_IN_LAB_ROLE_EDITOR = 2;
+  BUILT_IN_LAB_ROLE_VIEWER = 3;
+}
+
+// AgentOwnerAuthority resolves live from the owning user's current Lab Role.
+message AgentOwnerAuthority {}
+
+// AgentAuthority selects the effective Lab Role used to authorize an Agent's
+// tool calls.
+message AgentAuthority {
+  oneof authority {
+    // Live-resolved from the owning user's current Lab Role.
+    AgentOwnerAuthority owner = 1;
+    // Pinned to one built-in Lab Role.
+    BuiltInLabRole built_in_role = 2;
+    // Pinned to one custom Lab Role UUID in the Session's Lab.
+    string custom_role_id = 3;
+  }
+}
+
+// Presence distinguishes an empty grant from an omitted setting.
+message MemoryNamespaces {
+  repeated string names = 1;
+}

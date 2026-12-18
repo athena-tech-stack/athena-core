@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT claim.id, claim.operation_kind FROM session_attachment_mutation_claims claim JOIN attachment_mutation_checkouts checkout ON checkout.claim_id = claim.id WHERE claim.authoring_context_id = $1 AND claim.status = 'active' AND checkout.materialization_binding_id = $2 AND claim.lease_expires_at > now() ORDER BY claim.created_at DESC, claim.id DESC LIMIT 1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "aaf8cd7902d190059b131febcfaf20a8ce18c21e0c265c8aca2b84093c344c03"
+}

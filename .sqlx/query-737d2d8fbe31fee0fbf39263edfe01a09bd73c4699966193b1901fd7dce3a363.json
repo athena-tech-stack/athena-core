@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, state, result_consumed_at\n        FROM runtime_calls\n        WHERE parent_execution_attempt_id = $1\n          AND (state IN ('pending', 'running') OR result_consumed_at IS NULL)\n        ORDER BY CASE WHEN state IN ('pending', 'running') THEN 0 ELSE 1 END, id\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "state",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "result_consumed_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "737d2d8fbe31fee0fbf39263edfe01a09bd73c4699966193b1901fd7dce3a363"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH RECURSIVE tree AS (\n            SELECT id, session_id FROM session_transcripts WHERE id = $1\n            UNION ALL\n            SELECT c.id, c.session_id FROM tree\n            JOIN session_transcripts c ON c.parent_agent_id = tree.id\n            WHERE c.ended_at IS NULL\n        )\n        SELECT id AS \"id!\", session_id AS \"session_id!\" FROM tree ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "cd7c5f9902bc3c393c2bd844eeeff5ebce1ac51405ca7cc9674138f7bd2455e0"
+}

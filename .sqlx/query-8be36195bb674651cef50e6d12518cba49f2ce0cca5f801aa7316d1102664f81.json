@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_transcripts (id, session_id, user_id, ordinal, model_route_id, approval_mode, starter_preview, status, pending_directive_count, created_at) SELECT $1, $2, $3, 1, route.id, 'ask', 'Wait for turn', 'idle', 0, now() FROM model_routes route WHERE route.id = $4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8be36195bb674651cef50e6d12518cba49f2ce0cca5f801aa7316d1102664f81"
+}

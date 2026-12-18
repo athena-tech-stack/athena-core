@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET last_heartbeat_at = now(), connection_lease_expires_at = now() + interval '15 minutes' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "22ca08cc82d403953daf5cbbb450d2cd0a40eea77ed4043e6d8798570393d27d"
+}

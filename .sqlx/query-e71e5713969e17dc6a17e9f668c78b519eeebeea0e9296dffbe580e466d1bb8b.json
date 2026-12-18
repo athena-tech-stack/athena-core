@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO workspaces (id, lab_id, name, repo_url) VALUES ($1, $2, 'other workspace', $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e71e5713969e17dc6a17e9f668c78b519eeebeea0e9296dffbe580e466d1bb8b"
+}

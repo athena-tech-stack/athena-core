@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = 'completed', turn_owner_directive_id = id, completed_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "35dfb4e44a7ad994945cad58ede976bf32cccded0f85c723babee03d0c8b8382"
+}

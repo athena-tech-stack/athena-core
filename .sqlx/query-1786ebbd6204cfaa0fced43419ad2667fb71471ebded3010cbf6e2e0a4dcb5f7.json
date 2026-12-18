@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT transcript.context_generation, stop.status, later.status FROM session_transcripts transcript JOIN session_directives stop ON stop.id = $2 JOIN session_directives later ON later.id = $3 WHERE transcript.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "1786ebbd6204cfaa0fced43419ad2667fb71471ebded3010cbf6e2e0a4dcb5f7"
+}

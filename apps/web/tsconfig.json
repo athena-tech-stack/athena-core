@@ -1,0 +1,52 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2020",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@athena/docs-catalog/*": ["../../packages/athena-core-control/catalog/docs/*"],
+      "@athena/frontend/*": ["../../packages/athena-frontend/*"],
+      "react": ["./node_modules/@types/react"],
+      "@product/surfaces/*": [
+        "./src/core/surfaces/*"
+      ],
+      "@/*": [
+        "./src/*"
+      ],
+      "@athena/contracts/*": [
+        "../../packages/athena-contracts/src/*"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../../packages/athena-contracts/src"
+  ],
+  "exclude": [
+    "src/**/__tests__/**",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
+}

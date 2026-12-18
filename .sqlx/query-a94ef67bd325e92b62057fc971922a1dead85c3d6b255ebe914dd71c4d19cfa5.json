@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS( SELECT 1 FROM session_directives WHERE transcript_id = $1 AND kind = 'interrupt' AND status IN ('pending', 'processing') ) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a94ef67bd325e92b62057fc971922a1dead85c3d6b255ebe914dd71c4d19cfa5"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations SET observed_is_dirty = $2, observation_confidence = 'exact' WHERE materialization_binding_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "82f028ab5b196799c7bf118f159c3a7d6e580d50fc106bdffcbf200ffb880c06"
+}

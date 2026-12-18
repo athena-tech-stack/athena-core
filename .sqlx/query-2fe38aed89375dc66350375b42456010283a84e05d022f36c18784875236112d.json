@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT payload->'execution' AS \"execution!\",\n            payload->'workflow_spec'->'spec'->'ir'->'outputs' AS \"outputs!\"\n            FROM compiled_execution_plans WHERE run_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "execution!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "outputs!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "2fe38aed89375dc66350375b42456010283a84e05d022f36c18784875236112d"
+}

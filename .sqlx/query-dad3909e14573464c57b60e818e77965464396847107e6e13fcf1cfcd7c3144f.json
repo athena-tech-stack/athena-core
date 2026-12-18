@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcript_runtime_claims SET lease_expires_at = now() - interval '1 second' WHERE transcript_id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dad3909e14573464c57b60e818e77965464396847107e6e13fcf1cfcd7c3144f"
+}

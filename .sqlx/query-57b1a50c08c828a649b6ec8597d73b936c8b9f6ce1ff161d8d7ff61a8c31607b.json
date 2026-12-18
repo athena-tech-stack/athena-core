@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM session_process_sessions WHERE session_id = $1 AND state IN ('starting', 'running', 'outcome_unknown')) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "57b1a50c08c828a649b6ec8597d73b936c8b9f6ce1ff161d8d7ff61a8c31607b"
+}

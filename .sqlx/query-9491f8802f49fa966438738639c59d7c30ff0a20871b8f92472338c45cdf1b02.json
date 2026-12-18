@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET claimed_connection_generation = $2 WHERE compute_endpoint_id = $1 AND execution_backend = 'kubernetes' AND status IN ('dispatched','running','killing')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9491f8802f49fa966438738639c59d7c30ff0a20871b8f92472338c45cdf1b02"
+}

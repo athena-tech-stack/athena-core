@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO model_routes (id, model_id, inference_connection_id, adapter, is_active, sort_order, quota_pool_key) VALUES ($1, $2, $3, 'anthropic_messages', true, 0, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a4e44c672fbe2c2ea9496852d5f34898df452f5c1de5ca53593d131c057c1644"
+}

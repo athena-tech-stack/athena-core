@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(\n           SELECT 1 FROM session_transcripts parent\n           JOIN session_transcripts child ON child.parent_agent_id = parent.id\n           WHERE parent.session_id = $1 AND child.session_id <> $1 AND child.ended_at IS NULL\n        ) AS \"dependent!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "dependent!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "af19757d8e925a2c52521dd4de3b1d0f4cee455b20f6d9754a1caeee9e46b38f"
+}

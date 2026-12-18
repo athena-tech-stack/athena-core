@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT gate.name, transcript.id, transcript.approval_mode FROM gates gate JOIN gate_firings firing ON firing.gate_id = gate.id JOIN session_directives directive ON directive.source_gate_firing_id = firing.id JOIN session_transcripts transcript ON transcript.id = directive.transcript_id WHERE gate.run_id = $1 ORDER BY gate.name, firing.trigger_run_sequence",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "approval_mode",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a74f108ba0b975cfe9b712a70b3f9114fbc7dd9bd146655ab174ced00aea5813"
+}

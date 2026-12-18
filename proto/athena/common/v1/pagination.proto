@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package athena.common.v1;
+
+// PageRequest carries an optional opaque server-issued continuation token.
+// Clients must not parse, construct, or mutate page_token.
+message PageRequest {
+  uint32 page_size = 1;
+  optional string page_token = 2;
+}
+
+// PageResponse carries the next opaque continuation token when more results
+// are available.
+message PageResponse {
+  optional string next_page_token = 1;
+}

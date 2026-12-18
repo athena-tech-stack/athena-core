@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT sibling.materialized_node FROM unnest($2::text[]) AS child(node_id)\n            CROSS JOIN LATERAL (\n                SELECT materialized_node FROM execution_attempts\n                WHERE run_id = $1 AND node_id = child.node_id ORDER BY attempt_number DESC LIMIT 1\n            ) sibling",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "materialized_node",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "63b79e8a3e7acae8f112ac018b13898dce583ee3ece2026ee6e8987324506bad"
+}

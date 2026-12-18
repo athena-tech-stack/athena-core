@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inference_admission_requests (id, pool_key, transcript_id, directive_id, claim_token, route_id, user_id, estimated_tokens, admitted_at) SELECT $1, quota.key, transcript.id, $3, $4, route.id, transcript.user_id, quota.tokens_per_minute, clock_timestamp() - interval '58 seconds' FROM session_transcripts transcript JOIN model_routes route ON route.id = transcript.model_route_id JOIN inference_quota_pools quota ON quota.key = route.quota_pool_key WHERE transcript.id = $2 RETURNING admitted_at + interval '60 seconds' AS \"expires_at!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "expires_at!",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "049c5772d85654b371336b67d110a2939558e3364784f703ed712254db90f658"
+}

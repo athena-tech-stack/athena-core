@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_pools (id, lab_id, scope, name, metadata) VALUES ($1, $2, 'lab', 'endpoint retry', '{}'::jsonb)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f0010074c898ee39f304a75b213f8a0dfff7b2b55d3739c1267fcc64e6037948"
+}

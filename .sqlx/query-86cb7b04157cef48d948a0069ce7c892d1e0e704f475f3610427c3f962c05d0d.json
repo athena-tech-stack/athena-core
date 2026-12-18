@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE managed_storage_deletions SET not_before = now() - interval '1 minute' WHERE lab_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "86cb7b04157cef48d948a0069ce7c892d1e0e704f475f3610427c3f962c05d0d"
+}

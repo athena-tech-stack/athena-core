@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET status = 'succeeded', completed_at = now() WHERE run_id = $1 AND status <> 'succeeded'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "73168b56857091b0bedb11e915efda31460800e3fc182ac52aede13a1e79136b"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations SET observation_confidence = 'uncertain', updated_at = clock_timestamp() WHERE materialization_binding_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e1edf799d730fadc8bccfba7673164c78fd4e3c7c26655c069645a1545b37827"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE code_bundle_uploads SET created_at = now() - interval '2 days', promotion_claim_expires_at = now() - interval '1 minute' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "59c162b96fd51f9f3f69083f98c375be887c80dc41bff913fefdb7c9d3c1db53"
+}

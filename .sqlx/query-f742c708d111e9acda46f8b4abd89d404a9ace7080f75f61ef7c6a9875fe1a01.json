@@ -1,0 +1,94 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            runs.id AS run_id,\n            runs.lab_id,\n            runs.workflow_key,\n            runs.launch_source,\n            COALESCE(\n                (\n                    SELECT MAX(events.id)::bigint\n                    FROM events\n                    WHERE events.run_id = runs.id\n                ),\n                0::bigint\n            ) AS \"resource_version!\",\n            runs.status,\n            runs.failure,\n            review.held_nodes AS \"held_nodes?\",\n            runs.pause_review_id,\n            review.pause_input_schema AS \"pause_input_schema?\",\n            runs.created_at,\n            runs.started_at,\n            runs.completed_at\n        FROM runs JOIN run_review_state review ON review.run_id = runs.id\n        WHERE runs.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "workflow_key",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "launch_source",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 4,
+        "name": "resource_version!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "failure",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 7,
+        "name": "held_nodes?",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "pause_review_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 9,
+        "name": "pause_input_schema?",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "started_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "completed_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "f742c708d111e9acda46f8b4abd89d404a9ace7080f75f61ef7c6a9875fe1a01"
+}

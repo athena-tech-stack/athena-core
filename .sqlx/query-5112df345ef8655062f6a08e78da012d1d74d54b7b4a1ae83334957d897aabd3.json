@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT authoring_context_id, target_compute_endpoint_id, selection_version, authoring_compute_pool_id, authoring_pool_version, connection_generation, strategy FROM session_attachment_placement_intents WHERE id = $1 AND operation_id = $2 AND attachment_id = $3 AND user_id = $4 AND status = 'dispatching' FOR UPDATE) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "5112df345ef8655062f6a08e78da012d1d74d54b7b4a1ae83334957d897aabd3"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = 'dropped', completed_at = now() WHERE transcript_id = ANY($1) AND status IN ('pending', 'processing')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eadc50c4712b6c0cc79ce8d6cf78d2c8c3fcfadefc55ced7d0b3b35afe9eed3a"
+}

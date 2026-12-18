@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_repository_mounts SET local_path = '/another-clone' WHERE compute_endpoint_id = $1 AND workspace_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2d6bd331d7fcb7c84fdc3c13dfb3e5ab2ee643e009839fc39fa39ef2c37ac9d9"
+}

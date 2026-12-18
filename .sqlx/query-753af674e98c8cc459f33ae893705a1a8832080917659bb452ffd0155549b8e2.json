@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET approval_mode = 'skip', memory_namespaces = ARRAY['a','b']::text[] WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "753af674e98c8cc459f33ae893705a1a8832080917659bb452ffd0155549b8e2"
+}

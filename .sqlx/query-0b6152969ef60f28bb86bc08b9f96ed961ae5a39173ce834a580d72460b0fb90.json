@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT DISTINCT compute_endpoint_id AS \"compute_endpoint_id!\", workspace_id AS \"workspace_id!\"\n        FROM execution_attempts\n        WHERE run_id = $1\n          AND status = 'killing'\n          AND compute_endpoint_id IS NOT NULL\n          AND workspace_id IS NOT NULL\n        ORDER BY compute_endpoint_id ASC, workspace_id ASC\n        LIMIT 128\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "compute_endpoint_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "workspace_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "0b6152969ef60f28bb86bc08b9f96ed961ae5a39173ce834a580d72460b0fb90"
+}

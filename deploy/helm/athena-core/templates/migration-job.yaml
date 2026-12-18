@@ -1,0 +1,71 @@
+{{- if .Values.migration.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "athena.fullname" . | trunc 42 | trimSuffix "-" }}-migrate-{{ trunc 8 .Values.sourceSha }}
+  labels:
+    {{- include "athena.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-10"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: {{ .Values.migration.backoffLimit }}
+  podFailurePolicy:
+    rules:
+      - action: Ignore
+        onPodConditions:
+          - type: DisruptionTarget
+  template:
+    metadata:
+      labels:
+        {{- include "athena.labels" . | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "athena.operationServiceAccountName" . }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if .Values.cloudSqlProxy.enabled }}
+      initContainers:
+        - name: cloud-sql-proxy
+          restartPolicy: Always
+          image: {{ .Values.cloudSqlProxy.image | quote }}
+          args:
+            - "--structured-logs"
+            - "--address=127.0.0.1"
+            - "--port=5432"
+            - "--health-check"
+            - "--http-address=0.0.0.0"
+            {{- if .Values.cloudSqlProxy.privateIp }}
+            - "--private-ip"
+            {{- end }}
+            - {{ required "cloudSqlProxy.instanceConnectionName is required" .Values.cloudSqlProxy.instanceConnectionName | quote }}
+          startupProbe:
+            httpGet:
+              path: /readiness
+              port: 9090
+            periodSeconds: 2
+            timeoutSeconds: 1
+            failureThreshold: 90
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            {{- toYaml .Values.resources.cloudSqlProxy | nindent 12 }}
+      {{- end }}
+      containers:
+        - name: migrate
+          image: {{ include "athena.image" . | quote }}
+          command: ["/app/bin/athena-control-api", "migrate"]
+          env:
+            {{- include "athena.runtimeEnv" . | nindent 12 }}
+          envFrom:
+            {{- include "athena.runtimeEnvFrom" . | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources.job | nindent 12 }}
+{{- end }}

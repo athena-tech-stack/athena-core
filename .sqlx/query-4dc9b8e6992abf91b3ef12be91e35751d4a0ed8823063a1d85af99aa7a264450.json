@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE model_routes SET is_active = false, updated_at = now() WHERE is_active AND bootstrap_key IS NOT NULL AND NOT (bootstrap_key = ANY($1))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4dc9b8e6992abf91b3ef12be91e35751d4a0ed8823063a1d85af99aa7a264450"
+}

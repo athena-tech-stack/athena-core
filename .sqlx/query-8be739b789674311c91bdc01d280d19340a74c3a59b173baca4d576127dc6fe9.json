@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT session.id FROM athena_sessions session JOIN effective_lab_members member ON member.lab_id = session.lab_id AND member.user_id = $3 WHERE session.id = $1 AND session.lab_id = $2 AND session.archived_at IS NULL AND session.archive_operation_id IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8be739b789674311c91bdc01d280d19340a74c3a59b173baca4d576127dc6fe9"
+}

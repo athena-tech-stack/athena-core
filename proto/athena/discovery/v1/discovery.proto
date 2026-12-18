@@ -1,0 +1,207 @@
+syntax = "proto3";
+
+package athena.discovery.v1;
+
+import "athena/execution/v1/attempt.proto";
+import "athena/value/v1/value.proto";
+import "athena/workflow/v1/workflow.proto";
+
+// One explicit repository-authored config reference. Repository-environment
+// scanners own Hydra semantics; the endpoint validates and merges only the
+// generated projection.
+message ConfigRef {
+  reserved 1;
+  reserved "loader";
+  string search_path = 2;
+  string config_name = 3;
+  repeated string overrides = 4;
+}
+
+// One resolved block config. The recursive user-authored config document
+// remains an intentional bounded JSON boundary inside a typed envelope.
+message BlockConfigEntry {
+  string block_key = 1;
+  athena.value.v1.EncodedValue config = 2;
+  reserved 3;
+  reserved "config_ref";
+  bool is_composed = 4;
+}
+
+// AuthoredResourceSpec preserves portable source-level resource declarations.
+// Runtime lowering owns conversion to scheduler units such as bytes/millicores.
+message AuthoredResourceSpec {
+  optional string cpu = 1;
+  optional string memory = 2;
+  uint32 gpu = 3;
+  optional string gpu_memory = 4;
+  optional string accelerator_class = 5;
+  optional string shared_memory = 6;
+  optional string ephemeral_storage = 7;
+}
+
+message BuildArgument {
+  string name = 1;
+  string value = 2;
+}
+
+enum ImageFingerprintMode {
+  IMAGE_FINGERPRINT_MODE_UNSPECIFIED = 0;
+  IMAGE_FINGERPRINT_MODE_CONTEXT_DIGEST = 1;
+  IMAGE_FINGERPRINT_MODE_COMMIT = 2;
+}
+
+// DockerfileImageSpec is the one evidenced buildable image declaration.
+message DockerfileImageSpec {
+  optional string dockerfile = 1;
+  optional string context = 2;
+  optional string target = 3;
+  optional string platform = 4;
+  repeated BuildArgument build_arguments = 5;
+  optional ImageFingerprintMode fingerprint_mode = 6;
+  optional string context_digest = 7;
+}
+
+message EnvironmentVariable {
+  string name = 1;
+  string value = 2;
+}
+
+// An explicit backend selection must be nonempty. Omission of this message
+// in BlockEnvironment lets Rust select the process backend.
+message ExecutionBackends {
+  repeated athena.execution.v1.ExecutionBackend values = 1;
+}
+
+// BlockEnvironment is authored execution intent. The server owns validation,
+// policy selection, and lowering to an attempt assignment.
+message BlockEnvironment {
+  optional string image = 1;
+  optional DockerfileImageSpec image_spec = 2;
+  repeated string executable = 3;
+  AuthoredResourceSpec resources = 4;
+  reserved 5;
+  ExecutionBackends backends = 7;
+  repeated EnvironmentVariable environment_variables = 6;
+}
+
+// BlockInput preserves both the source-language spelling used for display and
+// Athena's canonical boundary type used for validation.
+message BlockInput {
+  string name = 1;
+  string source_type = 2;
+  athena.workflow.v1.WorkflowValueType value_type = 3;
+  // Presence distinguishes an explicitly optional input from older/authored
+  // metadata that omitted the flag. Absence retains Athena's existing
+  // required-by-default block-input semantics.
+  optional bool required = 4;
+}
+
+// DiscoveredBlock is one canonical repository capability. block_key is the
+// only identity and has the existing <repo-relative-path>:<entrypoint> form.
+message DiscoveredBlock {
+  string block_key = 1;
+  string name = 2;
+  repeated BlockInput inputs = 3;
+  repeated string outputs = 4;
+  optional ConfigRef config_ref = 5;
+  repeated string secrets = 6;
+  BlockEnvironment environment = 7;
+  optional string description = 8;
+  string language = 9;
+}
+
+// DiscoveredWorkflow carries the same canonical WorkflowSpec used by runtime
+// adaptive expansion. workflow_key is the only discovery identity.
+message DiscoveredWorkflow {
+  string workflow_key = 1;
+  string name = 2;
+  athena.workflow.v1.WorkflowSpec spec = 3;
+  optional string description = 4;
+  string language = 5;
+}
+
+// BlockRegistry contains only Athena-owned semantics. Absolute workspace paths,
+// aggregate language labels, and duplicate scanner errors are endpoint-local or
+// already represented by typed snapshot fields and therefore do not belong here.
+message BlockRegistry {
+  uint32 registry_revision = 1;
+  repeated DiscoveredBlock blocks = 2;
+  repeated DiscoveredWorkflow workflows = 3;
+}
+
+enum InspectorBuildStatus {
+  INSPECTOR_BUILD_STATUS_UNSPECIFIED = 0;
+  INSPECTOR_BUILD_STATUS_BUILDING = 1;
+  INSPECTOR_BUILD_STATUS_SUCCEEDED = 2;
+  INSPECTOR_BUILD_STATUS_FAILED = 3;
+  INSPECTOR_BUILD_STATUS_SKIPPED = 4;
+}
+
+message InspectorDescriptor {
+  string name = 1;
+  optional string display_name = 2;
+  optional string description = 3;
+  reserved 4, 5, 7;
+  reserved "version", "tags", "url";
+  optional string path = 6;
+  optional string entry = 8;
+  optional bool multi_run = 9;
+  InspectorBuildStatus build_status = 10;
+  optional string build_error = 11;
+  optional string build_log = 12;
+  // Exact prepared serving bytes. During a failed rebuild this identifies the
+  // previous successful bundle; build_status and build_error describe current input.
+  optional string bundle_revision = 13;
+}
+
+// Independent from Git and Python discovery freshness. Sequence is monotonic
+// within one endpoint generation; absent catalogs mean no observation was made.
+message InspectorCatalogObservation {
+  uint64 sequence = 1;
+  repeated InspectorDescriptor inspectors = 2;
+  optional string error = 3;
+}
+
+enum DiscoveryIssueStage {
+  DISCOVERY_ISSUE_STAGE_UNSPECIFIED = 0;
+  DISCOVERY_ISSUE_STAGE_SCANNER = 1;
+  DISCOVERY_ISSUE_STAGE_CONFIG = 2;
+  DISCOVERY_ISSUE_STAGE_ATHENA_YAML = 3;
+}
+
+enum DiscoveryIssueSeverity {
+  DISCOVERY_ISSUE_SEVERITY_UNSPECIFIED = 0;
+  DISCOVERY_ISSUE_SEVERITY_WARNING = 1;
+  DISCOVERY_ISSUE_SEVERITY_ERROR = 2;
+}
+
+// Structured discovery diagnostics remain data. Scanner import/config
+// problems do not get flattened into transport failures or log-only text.
+message DiscoveryIssue {
+  DiscoveryIssueStage stage = 1;
+  DiscoveryIssueSeverity severity = 2;
+  string message = 3;
+  optional string error_code = 4;
+  optional string hint = 5;
+  bool recoverable = 6;
+  optional string language = 7;
+  optional string interpreter = 8;
+  optional string file = 9;
+  optional string function = 10;
+  repeated string functions = 11;
+  optional string traceback = 12;
+  optional string block_key = 13;
+}
+
+// Complete endpoint-owned discovery state. Git status, clean-head stability,
+// and snapshot persistability are deliberately projected by the authoritative
+// server around this result rather than copied from the endpoint.
+message DiscoverySnapshot {
+  reserved 1;
+  reserved "registry";
+  repeated BlockConfigEntry block_configs = 2;
+  repeated InspectorDescriptor inspectors = 3;
+  repeated DiscoveryIssue issues = 4;
+  map<string, string> sdk_versions = 5;
+  BlockRegistry block_registry = 6;
+}

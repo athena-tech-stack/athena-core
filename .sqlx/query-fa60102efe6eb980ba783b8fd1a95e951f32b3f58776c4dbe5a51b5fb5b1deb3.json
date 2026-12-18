@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (INSERT INTO image_builds (id, lab_id, repo_url, commit_sha, is_dirty, image_spec_hash, fingerprint_mode, image_fingerprint, platform, image_spec, image_uri, status, created_by, mutation_claim_id, mutation_claim_token, started_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'running',$12,$13,$14,now()) RETURNING id, lab_id, repo_url, commit_sha, is_dirty, image_spec_hash, fingerprint_mode, image_fingerprint, platform, image_spec, image_uri, status, created_by, image_digest, mutation_claim_id, mutation_claim_token, log_summary, error_message, created_at, started_at, completed_at) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Bool",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Jsonb",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "fa60102efe6eb980ba783b8fd1a95e951f32b3f58776c4dbe5a51b5fb5b1deb3"
+}

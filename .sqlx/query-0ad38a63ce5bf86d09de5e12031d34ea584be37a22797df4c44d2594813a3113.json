@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO lab_run_number_allocators (lab_id, next_run_number)\n        VALUES ($1, 2)\n        ON CONFLICT (lab_id)\n        DO UPDATE SET next_run_number = lab_run_number_allocators.next_run_number + 1\n        RETURNING next_run_number - 1 AS \"next_run_number!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "next_run_number!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0ad38a63ce5bf86d09de5e12031d34ea584be37a22797df4c44d2594813a3113"
+}

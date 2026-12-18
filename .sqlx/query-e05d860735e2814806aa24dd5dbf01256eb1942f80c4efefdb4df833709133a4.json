@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_events (id, transcript_id, seq, kind, payload, directive_id)\n             SELECT $1, $2, COALESCE(MAX(seq), 0) + 1, 'agent_completion', $3, $4\n             FROM session_events WHERE transcript_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Jsonb",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e05d860735e2814806aa24dd5dbf01256eb1942f80c4efefdb4df833709133a4"
+}

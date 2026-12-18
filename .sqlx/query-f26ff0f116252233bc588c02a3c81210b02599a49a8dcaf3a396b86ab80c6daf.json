@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM models WHERE id = $1 AND scope = 'installation' AND bootstrap_key IS NOT NULL AND is_manifest_present FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f26ff0f116252233bc588c02a3c81210b02599a49a8dcaf3a396b86ab80c6daf"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM compiled_execution_plans WHERE run_id = (SELECT run_id FROM execution_attempts WHERE id = $1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "20513eee2111baa4fc3da011d47e13f814a7abb26f461cb65ba60c4b432b746a"
+}

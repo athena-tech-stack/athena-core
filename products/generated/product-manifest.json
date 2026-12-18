@@ -1,0 +1,33 @@
+{
+  "product": "core",
+  "license": "Apache-2.0",
+  "overlays": [],
+  "rust_package_roots": [
+    "packages/athena-control-api",
+    "packages/athena-core-control",
+    "packages/athena-core-control-service",
+    "packages/athena-daemon-runtime-service",
+    "packages/athena-data-plane",
+    "packages/athena-json-contracts",
+    "packages/athena-proto",
+    "packages/athena-runtime-plane",
+    "packages/athena-runtime-plane-service"
+  ],
+  "server": {
+    "control_api_crate": "athena-control-api",
+    "migration_layers": [
+      "core"
+    ]
+  },
+  "web": {
+    "entry": "core",
+    "routes": [
+      "apps/web/src/App.tsx"
+    ],
+    "surfaces": []
+  },
+  "release": {
+    "version": "0.10.1",
+    "source_sha": "649c5f4067a740d0d32daf4d67ce670955a29cd6"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH inserted AS (INSERT INTO inspector_bundles (lab_id, revision, storage_key, size_bytes, manifest, status, upload_id, upload_expires_at, accounted) VALUES ($1, $2, $3, 1, $4, 'ready', $5, now(), true) ON CONFLICT DO NOTHING RETURNING lab_id) UPDATE team_storage_usage SET managed_blob_bytes = managed_blob_bytes + 1 WHERE team_id IN (SELECT team_id FROM labs JOIN inserted ON inserted.lab_id = labs.id)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Jsonb",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7bb540a491fe32e7abd6debaddd20e0a9d03f93ac86f8ab259c1dbeec093f81b"
+}

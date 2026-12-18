@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inference_connections SET is_active = false, updated_at = now() WHERE id = ( SELECT route.inference_connection_id FROM inference_catalog_settings settings JOIN model_routes route ON route.id = settings.default_model_route_id WHERE settings.singleton )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "856ba12b614e9e8ff032624df4fbd76ac8f1b010cd4f740ab250693df34e8950"
+}

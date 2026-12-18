@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_attempts\n        SET status = $2,\n            kill_error = $3,\n            error_message = $4\n        WHERE id = $1 AND status = 'killing'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a1312570f15f1125200f37a1e7812e70f94a98b0df64ad6ec1b9a8921ccec028"
+}

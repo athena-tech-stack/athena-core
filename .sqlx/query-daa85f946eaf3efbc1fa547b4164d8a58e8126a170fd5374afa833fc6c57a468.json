@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO execution_attempts (\n            id, execution_plan_id, run_id, node_id, attempt_number, status, resolution,\n            execution_backend, queue_timeout_s, priority, system_retry_count, system_retry_limit,\n            runner_reconnect_grace_s, placement_failures\n        )\n        SELECT $2, execution_plan_id, run_id, node_id, attempt_number + 1, 'succeeded', resolution,\n            execution_backend, queue_timeout_s, priority, system_retry_count, system_retry_limit,\n            runner_reconnect_grace_s, placement_failures\n        FROM execution_attempts WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "daa85f946eaf3efbc1fa547b4164d8a58e8126a170fd5374afa833fc6c57a468"
+}

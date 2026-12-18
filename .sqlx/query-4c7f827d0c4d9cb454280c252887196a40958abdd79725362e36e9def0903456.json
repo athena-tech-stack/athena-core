@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT child.session_id, parent.id AS parent_id, receipt.id AS receipt_id\n           FROM session_transcripts child\n           JOIN session_transcripts parent ON parent.id = child.parent_agent_id\n           JOIN session_directives receipt ON receipt.transcript_id = child.id\n               AND receipt.submission_agent_id = parent.id\n           LEFT JOIN session_directives cause ON cause.id = receipt.turn_owner_directive_id\n           WHERE child.id = $1 AND parent.ended_at IS NULL\n             AND receipt.kind = 'user_message'\n             AND (COALESCE(receipt.turn_owner_directive_id, receipt.id) = $2\n                  OR ($2 IS NULL AND COALESCE(cause.status, receipt.status) IN ('pending','processing')))\n           ORDER BY receipt.created_at, receipt.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "parent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "receipt_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "4c7f827d0c4d9cb454280c252887196a40958abdd79725362e36e9def0903456"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT (\n                (SELECT count(*) FROM team_members tm WHERE tm.custom_role_id = $1)\n                + (SELECT count(*) FROM api_credentials ac WHERE ac.team_custom_role_id = $1 AND ac.revoked_at IS NULL)\n            ) AS \"count!\"\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b26e0f1bd08f20c3626aa45b53a85880df7da5f096d1844412fc920ca00b34dc"
+}

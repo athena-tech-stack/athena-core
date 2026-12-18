@@ -1,0 +1,127 @@
+bin = [
+    { name = "athena", path = "src/main.rs" },
+]
+
+[package]
+name = "athena-daemon-runtime-service"
+description = "Single Rust Athena endpoint runtime and foreground CLI."
+
+[package.edition]
+workspace = true
+
+[package.license]
+workspace = true
+
+[package.version]
+workspace = true
+
+[dependencies]
+tempfile = "3"
+
+[dependencies.athena-core-control]
+workspace = true
+
+[dependencies.athena-proto]
+workspace = true
+
+[dependencies.base64]
+workspace = true
+
+[dependencies.clap]
+workspace = true
+
+[dependencies.csv]
+workspace = true
+
+[dependencies.dialoguer]
+workspace = true
+
+[dependencies.fs2]
+workspace = true
+
+[dependencies.flate2]
+workspace = true
+
+[dependencies.futures-util]
+workspace = true
+
+[dependencies.libc]
+workspace = true
+
+[dependencies.nix]
+workspace = true
+
+[dependencies.prost]
+workspace = true
+
+[dependencies.reqwest]
+workspace = true
+
+[dependencies.regex]
+workspace = true
+
+[dependencies.rusqlite]
+workspace = true
+
+[dependencies.rustls]
+version = "0.23"
+default-features = false
+features = [
+    "ring",
+    "std",
+]
+
+[dependencies.serde]
+workspace = true
+
+[dependencies.serde_json]
+workspace = true
+
+[dependencies.serde_yaml]
+workspace = true
+
+[dependencies.semver]
+workspace = true
+
+[dependencies.sha2]
+workspace = true
+
+[dependencies.tar]
+workspace = true
+
+[dependencies.thiserror]
+workspace = true
+
+[dependencies.tokio]
+workspace = true
+
+[dependencies.tokio-stream]
+workspace = true
+
+[dependencies.tokio-util]
+workspace = true
+
+[dependencies.tonic]
+workspace = true
+features = [
+    "tls-webpki-roots",
+    "tls-native-roots",
+]
+
+[dependencies.tracing]
+workspace = true
+
+[dependencies.tracing-subscriber]
+workspace = true
+
+[dependencies.url]
+workspace = true
+
+[dependencies.uuid]
+workspace = true
+
+[dev-dependencies.tokio]
+workspace = true
+features = [
+    "test-util",
+]

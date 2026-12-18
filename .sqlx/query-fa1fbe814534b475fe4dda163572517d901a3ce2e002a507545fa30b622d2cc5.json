@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO execution_map_items\n                    (parent_attempt_id, item_index, child_node_ids, outputs)\n                SELECT $1, item_index, child_node_ids, outputs\n                FROM jsonb_to_recordset($2::jsonb)\n                    AS items(item_index bigint, child_node_ids text[], outputs jsonb)\n                ORDER BY item_index\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fa1fbe814534b475fe4dda163572517d901a3ce2e002a507545fa30b622d2cc5"
+}

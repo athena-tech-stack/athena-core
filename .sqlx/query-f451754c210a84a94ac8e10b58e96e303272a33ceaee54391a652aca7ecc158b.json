@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT predicate FROM gates WHERE run_id = $1 AND name = 'canonical'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "predicate",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f451754c210a84a94ac8e10b58e96e303272a33ceaee54391a652aca7ecc158b"
+}

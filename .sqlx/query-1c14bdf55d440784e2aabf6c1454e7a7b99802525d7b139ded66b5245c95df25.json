@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id\n        FROM execution_attempts\n        WHERE run_id = $1 AND id > $2\n          AND (status IN ('pending', 'context_pending')\n               OR (status = 'running' AND (\n                   materialized_node #>> '{kind,role}' = 'expander'\n                   OR pending_expansion IS NOT NULL OR expansion_state IS NOT NULL)))\n        ORDER BY id\n        LIMIT $3\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "1c14bdf55d440784e2aabf6c1454e7a7b99802525d7b139ded66b5245c95df25"
+}

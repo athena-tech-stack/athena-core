@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT backend AS \"backend!\",\n                   runner_capabilities,\n                   runner_capabilities_connection_generation\n            FROM compute_endpoint_backends\n            WHERE id = $1\n              AND compute_endpoint_id = $2\n              AND status = 'connected'\n            FOR UPDATE\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "backend!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "runner_capabilities",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 2,
+        "name": "runner_capabilities_connection_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "acd344fd04c23fd22c13ecf2a18f65376372045d24be68b91578547a175cda68"
+}

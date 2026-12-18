@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO labs (id, creator_id, team_id, name, slug, default_branch) SELECT $1, id, personal_team_id, 'Note pages', $2, 'main' FROM users WHERE id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "60fa6867bd8c4e4e6bd439a02cdb506a462c5d4bd55245862b0d82eda285e05c"
+}

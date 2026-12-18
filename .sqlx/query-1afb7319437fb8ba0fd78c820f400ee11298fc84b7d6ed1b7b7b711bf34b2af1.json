@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET claimed_connection_generation = 2, dispatch_token = 'replacement-worker-token' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1afb7319437fb8ba0fd78c820f400ee11298fc84b7d6ed1b7b7b711bf34b2af1"
+}

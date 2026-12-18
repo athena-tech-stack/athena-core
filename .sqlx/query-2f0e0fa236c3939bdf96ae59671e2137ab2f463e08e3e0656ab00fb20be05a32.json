@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT resource_class AS \"resource_class!\", backends AS \"backends!\" FROM placement_queue_dimensions($1::jsonb, $2::jsonb)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "resource_class!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "backends!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "2f0e0fa236c3939bdf96ae59671e2137ab2f463e08e3e0656ab00fb20be05a32"
+}

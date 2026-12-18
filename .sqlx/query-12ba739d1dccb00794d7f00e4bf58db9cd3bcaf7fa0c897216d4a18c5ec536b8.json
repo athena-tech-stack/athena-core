@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT $1 < now() - ($3::bigint * interval '1 second') AND ($2::timestamptz IS NULL OR $2 <= now()) AS \"stale!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "stale!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Timestamptz",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "12ba739d1dccb00794d7f00e4bf58db9cd3bcaf7fa0c897216d4a18c5ec536b8"
+}

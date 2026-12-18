@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT catalog.payload, catalog.connection_generation, catalog.updated_at,\n           EXISTS (\n               SELECT 1 FROM context_materialization_bindings binding\n               JOIN compute_endpoints endpoint ON endpoint.id = binding.compute_endpoint_id\n               WHERE binding.id = catalog.materialization_binding_id\n                 AND binding.authoring_context_id = catalog.authoring_context_id\n                 AND binding.compute_endpoint_id = catalog.compute_endpoint_id\n                 AND binding.binding_state = 'active' AND binding.released_at IS NULL\n                 AND endpoint.connection_generation = catalog.connection_generation\n                 AND endpoint.status = 'connected' AND endpoint.revoked_at IS NULL\n                 AND endpoint.connection_lease_expires_at > now()\n           ) AS \"is_current!\"\n           FROM live_inspector_catalogs catalog\n           WHERE materialization_binding_id = $1 AND authoring_context_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 3,
+        "name": "is_current!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "4d44e5cc8411068f567f71e6bab320c36d0473a01f4bed8556e364bf509031e1"
+}

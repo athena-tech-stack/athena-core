@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turn_calls SET state = 'failed', completed_at = COALESCE(completed_at, now()), result_block = $2 WHERE id = $1 AND state = 'running'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8bbf7fec42101ca457d9a90223e1ed1d160a84a34fc28962f68c3f1f44879adf"
+}

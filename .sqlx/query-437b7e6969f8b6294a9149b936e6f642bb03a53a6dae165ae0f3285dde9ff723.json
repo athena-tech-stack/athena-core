@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO labs (id, creator_id, team_id, name, slug, default_branch) SELECT $1, creator_id, team_id, 'Foreign placement', $2, default_branch FROM labs WHERE id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "437b7e6969f8b6294a9149b936e6f642bb03a53a6dae165ae0f3285dde9ff723"
+}

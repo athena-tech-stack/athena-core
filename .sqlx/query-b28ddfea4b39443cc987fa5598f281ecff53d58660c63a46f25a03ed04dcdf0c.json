@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT start_index, item_count, page_output_id FROM execution_output_list_pages\n           WHERE list_output_id = $1 AND start_index <= $2\n           ORDER BY start_index DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "start_index",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "item_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "page_output_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "b28ddfea4b39443cc987fa5598f281ecff53d58660c63a46f25a03ed04dcdf0c"
+}

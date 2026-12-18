@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT route.id, route.quota_pool_key FROM session_transcripts transcript JOIN model_routes route ON route.id = transcript.model_route_id WHERE transcript.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "quota_pool_key",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "4889a5d48b782edb581aa4eb1008cb586cc666e95adb98b8bef13b1b241fd6ba"
+}

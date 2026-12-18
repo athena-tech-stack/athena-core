@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT input_tokens, cache_read_tokens, cache_write_tokens, reasoning_output_tokens, total_cost_microusd, total_turns FROM athena_sessions WHERE id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7a9125602679e778ced96a052f88f4b29dffbe515ce7ada1c97d602169efda26"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_placement_intents SET status = 'expired', lease_expires_at = NULL, completed_at = COALESCE(completed_at, now()), updated_at = now() WHERE attachment_id = $1 AND user_id = $2 AND status = 'dispatching' AND lease_expires_at <= now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3c88863fdbf445c1b6a27695e0e7011eaa36b19a88565bb18c3216083a91a6e8"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compiled_execution_plans (id, run_id, workflow_key, payload) VALUES ($1, $2, 'workflows/train.py:train', $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1a355b9c81d755011ba4d2dbcf0935b4327abe0070f7df39e3861874a388fdb1"
+}

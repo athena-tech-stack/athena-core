@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turns SET usage_metered_at = COALESCE(usage_metered_at, now()), budget_status = 'not_required' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c3cfe13920cc701e374002eb53220b7cf8d52f0c0290fc853ae833c21a6dfb5a"
+}

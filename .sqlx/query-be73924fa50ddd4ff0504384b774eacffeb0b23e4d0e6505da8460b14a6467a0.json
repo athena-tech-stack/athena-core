@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_outputs SET deleted_at = now(), deleted_reason = 'race_test' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "be73924fa50ddd4ff0504384b774eacffeb0b23e4d0e6505da8460b14a6467a0"
+}

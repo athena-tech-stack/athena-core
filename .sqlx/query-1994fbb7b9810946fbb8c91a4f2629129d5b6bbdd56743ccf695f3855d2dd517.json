@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turn_calls call SET state = 'abandoned', completed_at = COALESCE(call.completed_at, now()) FROM session_turns turn WHERE call.turn_id = turn.id AND turn.transcript_id = ANY($1) AND call.state IN ('planned', 'ready', 'running', 'waiting_approval')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1994fbb7b9810946fbb8c91a4f2629129d5b6bbdd56743ccf695f3855d2dd517"
+}

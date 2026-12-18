@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM session_transcript_runtime_claims WHERE transcript_id = $1 AND team_id = $2 AND lease_expires_at <= now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c3c2f13ad946ab6047c432bf297d439559f9a5dbee38719b43b6ee5f2a2f4ff8"
+}

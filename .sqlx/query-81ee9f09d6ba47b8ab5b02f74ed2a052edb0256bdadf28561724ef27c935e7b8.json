@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH targets AS MATERIALIZED (\n            SELECT item.id, item.transcript_id\n            FROM session_transcript_items item\n            JOIN session_turn_calls call ON call.id = item.turn_call_id\n            JOIN session_turns turn ON turn.id = call.turn_id\n            WHERE turn.transcript_id = ANY($1)\n              AND item.visible_to_ui\n              AND call.state = 'abandoned'\n              AND call.result_block IS NULL\n              AND item.kind = 'tool_call'\n        ),\n        bumped AS (\n            UPDATE session_transcripts transcript\n            SET ui_visibility_generation = transcript.ui_visibility_generation + 1\n            WHERE EXISTS (\n                SELECT 1\n                FROM targets target\n                WHERE target.transcript_id = transcript.id\n            )\n            RETURNING transcript.id, transcript.ui_visibility_generation\n        )\n        UPDATE session_transcript_items item\n        SET visible_to_ui = false,\n            visible_to_model = false,\n            ui_visibility_ended_generation = bumped.ui_visibility_generation\n        FROM targets target\n        JOIN bumped ON bumped.id = target.transcript_id\n        WHERE item.id = target.id\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "81ee9f09d6ba47b8ab5b02f74ed2a052edb0256bdadf28561724ef27c935e7b8"
+}

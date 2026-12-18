@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT model.label FROM model_routes route JOIN models model ON model.id = route.model_id WHERE route.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "label",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fa7e7496a444108ad6a8fd2e0effc6df02306c31b26f450d35e7cfc0580f9350"
+}

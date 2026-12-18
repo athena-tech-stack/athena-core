@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO execution_outputs (\n            id, owner_kind, execution_attempt_id, lab_id, run_id, node_id, output_name,\n            resolution_origin, output_generation_id, value, tags, output_metadata,\n            created_at, deleted_at, is_list_page\n        )\n        SELECT md5(a.id::text || '/' || n)::uuid, 'attempt', a.id, $2, a.run_id, a.node_id,\n            CASE WHEN n = 100 THEN '   ' ELSE 'out_' || n END,\n            'executed', a.id, $3, '[]', jsonb_build_object('detail', repeat('x', 4096)),\n            '2026-01-01'::timestamptz + LEAST(a.attempt_number, 2) * interval '1 second',\n            CASE WHEN n = 8 OR (n = 7 AND a.attempt_number = 3) THEN now() END,\n            n = 9 AND a.attempt_number = 3\n        FROM execution_attempts a CROSS JOIN generate_series(1, 100) n WHERE a.run_id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f0521863cdf67b617240ef7bc625522aa223681a6c1f3c211264ec8cb56cff7f"
+}

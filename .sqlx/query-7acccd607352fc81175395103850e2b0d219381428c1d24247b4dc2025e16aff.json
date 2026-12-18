@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, lab_id, name, source_kind, external_uri, tags, metadata) VALUES ($1, $2, 'Unreferenced artifact', 'external', 'https://example.test/data', '{}', '{}')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7acccd607352fc81175395103850e2b0d219381428c1d24247b4dc2025e16aff"
+}

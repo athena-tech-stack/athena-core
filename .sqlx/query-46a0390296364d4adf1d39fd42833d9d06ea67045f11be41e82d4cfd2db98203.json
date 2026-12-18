@@ -1,0 +1,69 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT session.id, session.title, session.created_by_user_id, actor.authoring_compute_pool_id, COALESCE(actor.authoring_pool_version, 0) AS \"authoring_pool_version!\", session.archived_at, session.created_at, session.last_activity FROM athena_sessions session LEFT JOIN session_user_states actor ON actor.session_id = session.id AND actor.user_id = $2 WHERE session.lab_id = $1 AND session.archived_at IS NULL AND session.archive_operation_id IS NULL AND (($5::uuid IS NULL AND session.visible) OR (session.controller_run_id = $5 AND session.controller_node_id = $6)) ORDER BY session.last_activity DESC, session.created_at DESC, session.id DESC LIMIT $3 OFFSET $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "created_by_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "authoring_compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "authoring_pool_version!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "archived_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "last_activity",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      null,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "46a0390296364d4adf1d39fd42833d9d06ea67045f11be41e82d4cfd2db98203"
+}

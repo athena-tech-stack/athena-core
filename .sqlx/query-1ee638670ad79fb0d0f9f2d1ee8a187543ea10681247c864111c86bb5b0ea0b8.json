@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT ref_count, gc_pending_at FROM managed_artifact_blobs WHERE lab_id = $1 AND content_hash = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ref_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "gc_pending_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "1ee638670ad79fb0d0f9f2d1ee8a187543ea10681247c864111c86bb5b0ea0b8"
+}

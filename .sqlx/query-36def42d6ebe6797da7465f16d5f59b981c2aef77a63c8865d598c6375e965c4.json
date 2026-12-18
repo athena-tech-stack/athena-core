@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE kubernetes_dispatches SET launch_assignment = $2 WHERE dispatch_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "36def42d6ebe6797da7465f16d5f59b981c2aef77a63c8865d598c6375e965c4"
+}

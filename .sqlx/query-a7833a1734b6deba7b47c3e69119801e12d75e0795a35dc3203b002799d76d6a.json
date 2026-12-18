@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT connection_generation, connection_owner_id FROM compute_endpoints WHERE id = $1 AND status = 'connected' AND revoked_at IS NULL AND connection_lease_expires_at > now() FOR SHARE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "connection_owner_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "a7833a1734b6deba7b47c3e69119801e12d75e0795a35dc3203b002799d76d6a"
+}

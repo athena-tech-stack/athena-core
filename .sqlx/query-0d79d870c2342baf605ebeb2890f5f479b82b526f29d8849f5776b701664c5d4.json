@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT runs.status, (SELECT count(*) FROM compiled_execution_plans plan WHERE plan.run_id = runs.id), EXISTS(SELECT 1 FROM published_snapshots snapshot WHERE snapshot.lab_id = runs.lab_id AND snapshot.repo_id = $2 AND snapshot.commit_sha = $3), (SELECT commit_sha FROM published_branch_heads head WHERE head.lab_id = runs.lab_id AND head.repo_id = $2 AND head.branch_name = 'main') FROM runs WHERE runs.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0d79d870c2342baf605ebeb2890f5f479b82b526f29d8849f5776b701664c5d4"
+}

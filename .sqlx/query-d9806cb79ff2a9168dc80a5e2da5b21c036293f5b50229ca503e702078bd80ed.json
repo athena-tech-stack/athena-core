@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COUNT(*)::bigint AS \"total!\",\n               COUNT(*) FILTER (WHERE EXISTS (\n                   SELECT 1\n                   FROM unnest(item.child_node_ids) AS child(node_id)\n                   CROSS JOIN LATERAL (\n                       SELECT status, resolution, materialized_node\n                       FROM execution_attempts\n                       WHERE run_id = $2 AND node_id = child.node_id\n                       ORDER BY attempt_number DESC\n                       LIMIT 1\n                   ) child_attempt\n                   WHERE (child_attempt.status IN ('failed', 'killed')\n                          OR (child_attempt.status = 'skipped' AND child_attempt.resolution = 'dep_failed'))\n                     AND NOT COALESCE((child_attempt.materialized_node->>'allow_failure')::boolean, false)\n               ))::bigint AS \"failed!\"\n        FROM execution_map_items item\n        WHERE item.parent_attempt_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "failed!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "d9806cb79ff2a9168dc80a5e2da5b21c036293f5b50229ca503e702078bd80ed"
+}

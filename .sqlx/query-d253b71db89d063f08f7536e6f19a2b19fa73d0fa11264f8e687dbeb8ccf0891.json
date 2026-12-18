@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations SET observed_is_dirty = true, updated_at = now() WHERE materialization_binding_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d253b71db89d063f08f7536e6f19a2b19fa73d0fa11264f8e687dbeb8ccf0891"
+}

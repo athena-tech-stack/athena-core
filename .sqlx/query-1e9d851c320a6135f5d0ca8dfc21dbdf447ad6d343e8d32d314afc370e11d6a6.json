@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT request_model_key, request_started_at, system_prefix_sha256, tool_schema_sha256, tool_count, usage_reported, cache_read_tokens_reported, cache_write_tokens_reported, provider_request_id, provider_response_id, response_model_key FROM session_turn_diagnostics WHERE turn_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_model_key",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "request_started_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "system_prefix_sha256",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "tool_schema_sha256",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "tool_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "usage_reported",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 6,
+        "name": "cache_read_tokens_reported",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 7,
+        "name": "cache_write_tokens_reported",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "provider_request_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "provider_response_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "response_model_key",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "1e9d851c320a6135f5d0ca8dfc21dbdf447ad6d343e8d32d314afc370e11d6a6"
+}

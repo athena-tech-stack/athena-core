@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT attempt.id AS \"id!\", dependency.node_id AS \"node_id!\",\n               attempt.status AS \"status!\", attempt.resolution AS \"resolution!\",\n               COALESCE((attempt.materialized_node->>'allow_failure')::boolean, false) AS \"allow_failure!\"\n        FROM unnest($2::text[]) AS dependency(node_id)\n        CROSS JOIN LATERAL (\n            SELECT id, status, resolution, materialized_node FROM execution_attempts\n            WHERE run_id = $1 AND node_id = dependency.node_id\n            ORDER BY attempt_number DESC LIMIT 1\n        ) attempt\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "node_id!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "resolution!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "allow_failure!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "131412ab6f844a2874143ed7422a733b36662623cf2cbe6c96997c9469d8ea69"
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE athena_sessions SET input_tokens = input_tokens + $2, output_tokens = output_tokens + $3, total_turns = total_turns + 1, total_cost_microusd = total_cost_microusd + $4, cache_read_tokens = cache_read_tokens + $5, cache_write_tokens = cache_write_tokens + $6, reasoning_output_tokens = reasoning_output_tokens + $7 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8790dc0458d95f63cc40a9e99c33827f8aee4736201501e2deaff345e5320fff"
+}

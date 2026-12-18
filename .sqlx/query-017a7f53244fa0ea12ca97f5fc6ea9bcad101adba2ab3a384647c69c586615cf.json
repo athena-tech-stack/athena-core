@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        (\n            SELECT id AS \"id!\", node_id AS \"node_id!\", status AS \"status!\",\n                   resolution AS \"resolution!\", error_message\n            FROM execution_attempts\n            WHERE parent_attempt_id = $1\n              AND (status IN ('failed', 'killed')\n                   OR (status = 'skipped' AND resolution = 'dep_failed'))\n              AND NOT COALESCE((materialized_node->>'allow_failure')::boolean, false)\n            ORDER BY node_id, attempt_number\n            LIMIT 1\n        )\n        UNION ALL\n        (\n            SELECT id AS \"id!\", node_id AS \"node_id!\", status AS \"status!\",\n                   resolution AS \"resolution!\", error_message\n            FROM execution_attempts\n            WHERE parent_attempt_id = $1\n              AND status <> 'succeeded'\n              AND NOT (\n                  COALESCE((materialized_node->>'allow_failure')::boolean, false)\n                  AND status IN ('failed', 'killed', 'skipped')\n              )\n            ORDER BY node_id, attempt_number\n            LIMIT 1\n        )\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "node_id!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "resolution!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "error_message",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "017a7f53244fa0ea12ca97f5fc6ea9bcad101adba2ab3a384647c69c586615cf"
+}

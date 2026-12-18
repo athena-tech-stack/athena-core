@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE attachment_mutation_checkouts checkout SET connection_generation = $4 FROM session_attachment_mutation_claims claim WHERE checkout.claim_id = claim.id AND claim.status = 'active' AND claim.lease_expires_at > now() AND checkout.compute_endpoint_id = $2 AND checkout.connection_generation = $3 AND (EXISTS (SELECT 1 FROM session_attachment_initialization_intents intent WHERE intent.id = claim.id AND intent.command_id = $1 AND intent.target_compute_endpoint_id = $2 AND intent.connection_generation = $3 AND intent.status = 'dispatching') OR EXISTS (SELECT 1 FROM session_attachment_placement_intents intent WHERE intent.attachment_id = claim.attachment_id AND intent.user_id = claim.user_id AND intent.authoring_context_id = claim.authoring_context_id AND claim.operation_kind = 'attachment_placement' AND intent.operation_id = $1 AND intent.ensure_request_id = $5 AND intent.target_compute_endpoint_id = $2 AND intent.connection_generation = $3 AND intent.status = 'dispatching'))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1fa1ab1d3992fdadcf10102ad3e3708d79cfca4939b8fbede2da954994bd69d6"
+}

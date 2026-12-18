@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_bindings SET binding_state = 'released',\n         released_at = now(), retirement_cleanup_completed_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eeba53f588e9a0257ca34264496114dc8739b6d8dc15b51fc51559ae86817487"
+}

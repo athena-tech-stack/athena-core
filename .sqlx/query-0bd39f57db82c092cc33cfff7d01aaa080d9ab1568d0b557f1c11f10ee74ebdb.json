@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT user_row.selected_team_id FROM users AS user_row JOIN team_members AS member ON member.user_id = user_row.id AND member.team_id = user_row.selected_team_id WHERE user_row.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "selected_team_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0bd39f57db82c092cc33cfff7d01aaa080d9ab1568d0b557f1c11f10ee74ebdb"
+}

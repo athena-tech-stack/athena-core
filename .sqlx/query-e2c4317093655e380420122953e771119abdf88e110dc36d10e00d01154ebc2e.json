@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE login_sessions SET status = 'approved', user_id = $2, access_token = NULL, refresh_token = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e2c4317093655e380420122953e771119abdf88e110dc36d10e00d01154ebc2e"
+}

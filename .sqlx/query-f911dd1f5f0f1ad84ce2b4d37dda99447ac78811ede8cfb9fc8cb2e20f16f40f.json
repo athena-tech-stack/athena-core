@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"count!\" FROM events WHERE run_id = $1 AND event_type = 'run_status' AND payload ->> 'status' = 'succeeded'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f911dd1f5f0f1ad84ce2b4d37dda99447ac78811ede8cfb9fc8cb2e20f16f40f"
+}

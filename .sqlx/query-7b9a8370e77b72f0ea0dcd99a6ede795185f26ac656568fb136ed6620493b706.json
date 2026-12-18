@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO overlay_inspectors (id, created_by, package_name, source_id, source_kind, workspace_id, attachment_id, inputs) VALUES ($1, $2, 'comparison', 'reference-source', 'attachment', $3, $4, '{}')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7b9a8370e77b72f0ea0dcd99a6ede795185f26ac656568fb136ed6620493b706"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inference_admission_requests SET admitted_at = clock_timestamp() WHERE id = $1 RETURNING admitted_at AS \"admitted_at!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "admitted_at!",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "e4f052684260da7dbc8c2418a828748ad9d4caa2cffe5155f513c18de108ea97"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT directive.id, directive.kind, directive.payload FROM session_directives directive LEFT JOIN session_events source ON source.transcript_id = directive.transcript_id AND source.id::text = directive.payload #>> '{_routing,cause_event_ids,0}' WHERE directive.transcript_id = $1 AND directive.kind IN ('user_message', 'system_event') AND directive.status = 'pending' ORDER BY source.seq ASC NULLS LAST, directive.created_at ASC, directive.id ASC FOR UPDATE OF directive) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ae817a85714e87ba540b63abfbea09e6c78e818611186e5c0d2f893970338ed1"
+}

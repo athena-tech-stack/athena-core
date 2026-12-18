@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO managed_storage_deletions\n            (id, team_id, lab_id, store_role, object_key, accounted_bytes,\n             not_before, created_at)\n        SELECT object.id, object.team_id, object.lab_id, object.store_role::varchar,\n               object.object_key, object.accounted_bytes, $7, now()\n        FROM UNNEST(\n            $1::uuid[], $2::uuid[], $3::uuid[], $4::text[], $5::text[], $6::bigint[]\n        ) AS object(id, team_id, lab_id, store_role, object_key, accounted_bytes)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray",
+        "UuidArray",
+        "TextArray",
+        "TextArray",
+        "Int8Array",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "243deed987447b786aae2a01a95e9642a0168473efc3d10e15815c088d109787"
+}

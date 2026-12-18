@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT mount.local_path, mount.canonical_remote_name, binding.id AS \"materialization_binding_id?\", binding.authoring_context_id AS \"authoring_context_id?\", binding.materialized_path AS \"materialized_path?\", context.branch_name AS \"branch_name?\", context.repo_id AS \"context_repo_id?\", context.display_name AS \"context_display_name?\", observation.observed_head_sha AS \"observed_head_sha?\", observation.observed_is_dirty AS \"observed_is_dirty?\" FROM compute_endpoint_repository_mounts mount JOIN compute_endpoints endpoint ON endpoint.id = mount.compute_endpoint_id LEFT JOIN context_materialization_bindings binding ON binding.compute_endpoint_id = mount.compute_endpoint_id AND binding.workspace_id = mount.workspace_id AND binding.binding_kind = 'repository_root' AND binding.binding_state = 'active' AND binding.released_at IS NULL LEFT JOIN authoring_contexts context ON context.id = binding.authoring_context_id AND context.workspace_id = binding.workspace_id LEFT JOIN context_materialization_observations observation ON observation.materialization_binding_id = binding.id AND observation.authoring_context_id = binding.authoring_context_id WHERE mount.compute_endpoint_id = $1 AND mount.workspace_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "local_path",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "canonical_remote_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "materialization_binding_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "authoring_context_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "materialized_path?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "branch_name?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "context_repo_id?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "context_display_name?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "observed_head_sha?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "observed_is_dirty?",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "8d29639f75fa4e648db0cb57123cab5dbfc25065f17dd3a7e5fe9087d7fbdc67"
+}

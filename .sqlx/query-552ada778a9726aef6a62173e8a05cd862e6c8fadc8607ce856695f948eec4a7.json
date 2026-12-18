@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE artifact_uploads\n                SET status = 'abandoning', promotion_claim_id = $2,\n                    promotion_claim_expires_at = $3\n                WHERE id = $1 AND status = $4\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "552ada778a9726aef6a62173e8a05cd862e6c8fadc8607ce856695f948eec4a7"
+}

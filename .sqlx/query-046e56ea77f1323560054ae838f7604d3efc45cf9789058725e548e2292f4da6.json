@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS( SELECT 1 FROM inference_catalog_settings settings WHERE settings.singleton AND settings.reconciled_at IS NOT NULL AND (settings.default_model_route_id IS NULL OR EXISTS ( SELECT 1 FROM model_routes route WHERE route.id = settings.default_model_route_id )) ) AS \"exists!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "046e56ea77f1323560054ae838f7604d3efc45cf9789058725e548e2292f4da6"
+}

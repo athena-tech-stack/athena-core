@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_turn_diagnostics (turn_id, request_model_key, request_started_at, system_prefix_sha256, tool_schema_sha256, tool_count, usage_reported, cache_read_tokens_reported, cache_write_tokens_reported, provider_request_id, provider_response_id, response_model_key) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Timestamptz",
+        "Text",
+        "Text",
+        "Int4",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Varchar",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1c7bf5a19149d3894d9e06a1f92c00db7f73e830af7e53e3bd46681612bad065"
+}

@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH\n        team_labs AS (\n            SELECT lab.id, lab.name\n            FROM labs lab\n            WHERE lab.team_id = $1\n        ),\n        run_usage AS (\n            SELECT run.lab_id, COUNT(run.id)::bigint AS count\n            FROM team_labs lab\n            JOIN runs run ON run.lab_id = lab.id\n            GROUP BY run.lab_id\n        ),\n        event_usage AS (\n            SELECT run.lab_id, COUNT(event.id)::bigint AS count\n            FROM team_labs lab\n            JOIN runs run ON run.lab_id = lab.id\n            JOIN events event ON event.run_id = run.id\n            GROUP BY run.lab_id\n        ),\n        artifact_usage AS (\n            SELECT artifact.lab_id, COUNT(artifact.id)::bigint AS count\n            FROM team_labs lab\n            JOIN artifacts artifact ON artifact.lab_id = lab.id\n            GROUP BY artifact.lab_id\n        ),\n        output_usage AS (\n            SELECT output.lab_id, COUNT(output.id)::bigint AS count\n            FROM team_labs lab\n            JOIN execution_outputs output ON output.lab_id = lab.id\n            WHERE NOT output.is_list_page AND output.deleted_at IS NULL\n            GROUP BY output.lab_id\n        ),\n        managed_artifact_usage AS (\n            SELECT blob.lab_id, COALESCE(SUM(blob.size_bytes), 0)::bigint AS bytes\n            FROM team_labs lab\n            JOIN managed_artifact_blobs blob ON blob.lab_id = lab.id\n            GROUP BY blob.lab_id\n        ),\n        distinct_bundles AS (\n            SELECT bundle.lab_id, bundle.content_hash,\n                   MAX(bundle.size_bytes)::bigint AS size_bytes\n            FROM team_labs lab\n            JOIN code_bundles bundle ON bundle.lab_id = lab.id\n            GROUP BY bundle.lab_id, bundle.content_hash\n        ),\n        bundle_usage AS (\n            SELECT bundle.lab_id, COALESCE(SUM(bundle.size_bytes), 0)::bigint AS bytes\n            FROM distinct_bundles bundle\n            GROUP BY bundle.lab_id\n        )\n        SELECT lab.id AS \"lab_id!\",\n               lab.name AS \"lab_name!\",\n               (COALESCE(managed_artifact_usage.bytes, 0)\n                + COALESCE(bundle_usage.bytes, 0))::bigint AS \"billable_storage_bytes!\",\n               COALESCE(managed_artifact_usage.bytes, 0)::bigint AS \"managed_artifact_bytes!\",\n               COALESCE(bundle_usage.bytes, 0)::bigint AS \"code_bundle_bytes!\",\n               COALESCE(run_usage.count, 0)::bigint AS \"run_count!\",\n               COALESCE(event_usage.count, 0)::bigint AS \"event_count!\",\n               COALESCE(artifact_usage.count, 0)::bigint AS \"artifact_count!\",\n               COALESCE(output_usage.count, 0)::bigint AS \"execution_output_count!\"\n        FROM team_labs lab\n        LEFT JOIN run_usage ON run_usage.lab_id = lab.id\n        LEFT JOIN event_usage ON event_usage.lab_id = lab.id\n        LEFT JOIN artifact_usage ON artifact_usage.lab_id = lab.id\n        LEFT JOIN output_usage ON output_usage.lab_id = lab.id\n        LEFT JOIN managed_artifact_usage ON managed_artifact_usage.lab_id = lab.id\n        LEFT JOIN bundle_usage ON bundle_usage.lab_id = lab.id\n        ORDER BY lab.name ASC, lab.id ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_name!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "billable_storage_bytes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "managed_artifact_bytes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "code_bundle_bytes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "run_count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "event_count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "artifact_count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "execution_output_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "3430deb64353e76de8f6b194074cfbc87ec71b5d7d70ada60117741affd23802"
+}

@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcript_runtime_claims claim SET lease_expires_at = now() + make_interval(secs => $6), updated_at = now() FROM session_transcripts transcript JOIN athena_sessions session ON session.id = transcript.session_id WHERE claim.transcript_id = $1 AND claim.team_id = $2 AND claim.lifecycle_generation = $3 AND claim.claim_token = $4 AND claim.owner_process_id = $5 AND claim.lease_expires_at > now() AND transcript.id = claim.transcript_id AND transcript.lifecycle_generation = claim.lifecycle_generation AND transcript.lifecycle_generation = session.lifecycle_generation AND transcript.ended_at IS NULL AND session.archived_at IS NULL AND session.archive_operation_id IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Uuid",
+        "Uuid",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bff80ea938ccdeceda82b00ad8c012ada03f769cbb888a9863c6f47ca07ecb72"
+}

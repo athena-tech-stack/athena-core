@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT upload.status AS \"status!\", input.value_ref AS \"value_ref!\" FROM runtime_call_input_uploads input JOIN artifact_uploads upload ON upload.id = input.upload_id WHERE input.parent_execution_attempt_id = $1 AND input.call_key = 'oracle:reused-input' AND input.input_name = 'candidate/data'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "value_ref!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "792f379dd425cffd54746d7580a2e7f614fcc3a03b022df4f04ff5a05e8f39bb"
+}

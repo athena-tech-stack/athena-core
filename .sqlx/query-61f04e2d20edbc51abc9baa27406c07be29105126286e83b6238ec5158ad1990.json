@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_outbound_commands SET expires_at = $2, payload_proto = $3\n                 WHERE id = $1 AND accepted_at IS NULL AND result_proto IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "61f04e2d20edbc51abc9baa27406c07be29105126286e83b6238ec5158ad1990"
+}

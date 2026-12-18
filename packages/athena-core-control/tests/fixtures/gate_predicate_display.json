@@ -1,0 +1,44 @@
+{
+  "predicate": {
+    "type": "compound",
+    "operator": "or",
+    "predicates": [
+      {
+        "type": "attempt_status",
+        "status": "succeeded",
+        "node": "prep"
+      },
+      {
+        "type": "not",
+        "when": {
+          "type": "metric_threshold",
+          "metric": "loss",
+          "op": ">",
+          "value": 1.0,
+          "node": ".*"
+        }
+      }
+    ]
+  },
+  "summary": "nodes matching prep attempt succeeded OR NOT loss > 1.0",
+  "display": {
+    "label": "OR",
+    "children": [
+      {
+        "label": "prep",
+        "detail": "succeeded",
+        "children": []
+      },
+      {
+        "label": "NOT",
+        "children": [
+          {
+            "label": ".*",
+            "detail": "loss > 1.0",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

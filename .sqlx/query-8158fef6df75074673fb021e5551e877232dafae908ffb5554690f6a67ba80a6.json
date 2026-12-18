@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT transcript.session_id\n        FROM session_transcripts transcript\n        JOIN athena_sessions session\n          ON session.id = transcript.session_id\n         AND session.lab_id = $3\n         AND session.archived_at IS NULL\n         AND session.archive_operation_id IS NULL\n        WHERE transcript.id = $1\n          AND transcript.user_id = $2\n          AND transcript.ended_at IS NULL\n          AND transcript.lifecycle_generation = session.lifecycle_generation\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "session_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8158fef6df75074673fb021e5551e877232dafae908ffb5554690f6a67ba80a6"
+}

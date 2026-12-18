@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE mcp_oauth_grants SET revoked_at = now() WHERE client_id = $1 AND id IN (SELECT grant_id FROM mcp_oauth_tokens WHERE token_hash = $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "10fd967911ed11b457e840e9cbfff11b65ab738ed9e2ca28af57dc9a3630ec6a"
+}

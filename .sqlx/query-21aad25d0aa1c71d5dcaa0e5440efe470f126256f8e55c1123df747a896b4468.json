@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT eo.id AS \"id!\", eo.lab_id AS \"lab_id!\", eo.run_id AS \"run_id!\", labs.team_id AS \"team_id!\", reference.path AS \"path?\", reference.content_hash FROM execution_outputs eo JOIN labs ON labs.id = eo.lab_id LEFT JOIN execution_output_references reference ON reference.execution_output_id = eo.id WHERE eo.id = ANY($1) AND eo.deleted_at IS NULL ORDER BY eo.id, reference.path FOR UPDATE OF eo",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "team_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "path?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "content_hash",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "21aad25d0aa1c71d5dcaa0e5440efe470f126256f8e55c1123df747a896b4468"
+}

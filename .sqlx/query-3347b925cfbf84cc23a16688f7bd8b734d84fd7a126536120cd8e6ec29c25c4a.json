@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE athena_sessions SET archive_operation_id = $2, lifecycle_generation = $3, last_activity = now() WHERE id = $1 AND archived_at IS NULL AND archive_operation_id IS NULL AND lifecycle_generation = $4 RETURNING lifecycle_generation",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lifecycle_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3347b925cfbf84cc23a16688f7bd8b734d84fd7a126536120cd8e6ec29c25c4a"
+}

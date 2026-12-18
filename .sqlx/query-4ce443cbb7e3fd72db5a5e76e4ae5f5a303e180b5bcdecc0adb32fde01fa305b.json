@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_policy_state SET retry_after = NOW() + INTERVAL '800 milliseconds' WHERE run_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4ce443cbb7e3fd72db5a5e76e4ae5f5a303e180b5bcdecc0adb32fde01fa305b"
+}

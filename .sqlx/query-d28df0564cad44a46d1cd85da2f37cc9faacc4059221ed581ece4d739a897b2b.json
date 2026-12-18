@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM compute_endpoints WHERE id = $1 AND kind = 'daemon' AND status = 'connected' AND connection_lease_expires_at > now() AND revoked_at IS NULL) AS \"connected!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "connected!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d28df0564cad44a46d1cd85da2f37cc9faacc4059221ed581ece4d739a897b2b"
+}

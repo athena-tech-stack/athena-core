@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM live_discovery_payloads WHERE updated_at < now() - interval '24 hours'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "2c3682f0b2001f50a779fe8bbd56f94b536bdfeb292f37ea40d9b50635321401"
+}

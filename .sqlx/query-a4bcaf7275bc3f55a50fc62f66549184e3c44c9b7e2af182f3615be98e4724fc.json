@@ -1,0 +1,90 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT identity.id, compute_pool.lab_id, identity.compute_pool_id, identity.created_by_user_id, identity.owner_user_id, identity.name, identity.status, identity.daemon_enabled, identity.allowed_backends, identity.metadata, identity.created_at, identity.revoked_at FROM compute_identities identity JOIN compute_pools compute_pool ON compute_pool.id = identity.compute_pool_id WHERE compute_pool.lab_id = $1 AND (compute_pool.scope = 'lab' OR (compute_pool.scope = 'personal' AND compute_pool.owner_user_id = $2)) AND compute_pool.retired_at IS NULL AND ($3 = FALSE OR identity.status = 'active') AND identity.owner_user_id = $2 ORDER BY identity.created_at ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "created_by_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "owner_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "daemon_enabled",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "allowed_backends",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "metadata",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "revoked_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "a4bcaf7275bc3f55a50fc62f66549184e3c44c9b7e2af182f3615be98e4724fc"
+}

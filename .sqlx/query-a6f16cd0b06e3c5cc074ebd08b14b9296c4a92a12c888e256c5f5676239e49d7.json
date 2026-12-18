@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH RECURSIVE ancestry AS (\n            SELECT id,\n                   parent_run_id,\n                   0::bigint AS depth,\n                   ARRAY[id]::uuid[] AS path\n            FROM runs\n            WHERE id = $1\n\n            UNION ALL\n\n            SELECT parent.id,\n                   parent.parent_run_id,\n                   ancestry.depth + 1,\n                   ancestry.path || parent.id\n            FROM ancestry\n            JOIN runs parent ON parent.id = ancestry.parent_run_id\n            WHERE ancestry.depth < $2::bigint\n              AND NOT parent.id = ANY(ancestry.path)\n        )\n        SELECT COALESCE(MAX(depth), 0)::bigint AS \"depth!\",\n               COALESCE(BOOL_OR(parent_run_id = ANY(path)), false) AS \"cycle!\",\n               COALESCE(\n                   BOOL_OR(\n                       parent_run_id IS NOT NULL\n                       AND NOT EXISTS (\n                           SELECT 1\n                           FROM runs parent\n                           WHERE parent.id = ancestry.parent_run_id\n                       )\n                   ),\n                   false\n               ) AS \"broken!\",\n               COALESCE(\n                   BOOL_OR(depth >= $2::bigint AND parent_run_id IS NOT NULL),\n                   false\n               ) AS \"truncated!\"\n        FROM ancestry\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "depth!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "cycle!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "broken!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "truncated!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "a6f16cd0b06e3c5cc074ebd08b14b9296c4a92a12c888e256c5f5676239e49d7"
+}

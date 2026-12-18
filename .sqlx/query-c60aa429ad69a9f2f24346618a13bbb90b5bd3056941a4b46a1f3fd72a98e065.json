@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT DISTINCT compute_endpoint_backend_id AS \"compute_endpoint_backend_id!\"\n        FROM execution_attempts\n        WHERE compute_endpoint_backend_id = ANY($1)\n          AND status = ANY($2)\n          AND dispatch_id IS NOT NULL\n          AND compute_endpoint_backend_id IS NOT NULL\n        ORDER BY compute_endpoint_backend_id ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "compute_endpoint_backend_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "c60aa429ad69a9f2f24346618a13bbb90b5bd3056941a4b46a1f3fd72a98e065"
+}

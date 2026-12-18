@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COUNT(*) AS \"count!\"\n        FROM execution_attempts\n        WHERE status IN ('dispatched', 'running', 'killing')\n          AND dispatch_id IS NOT NULL\n          AND ($1::uuid IS NULL OR compute_endpoint_id = $1)\n          AND ($2::bigint IS NULL OR claimed_connection_generation = $2)\n          AND ($3::uuid IS NULL OR compute_endpoint_backend_id = $3)\n          AND ($4::uuid IS NULL OR compute_pool_id = $4)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "65526e6e62c9e75f795e1e9f50dc8f437a5a36a4d3d80dda64054e60335787f5"
+}

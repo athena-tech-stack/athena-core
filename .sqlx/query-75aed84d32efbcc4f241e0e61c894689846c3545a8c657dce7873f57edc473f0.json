@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding.authoring_context_id, binding.workspace_id, binding.materialized_path,\n                binding.binding_kind, context.branch_name, context.retirement_operation_id AS \"operation_id!\"\n         FROM context_materialization_bindings binding\n         JOIN authoring_contexts context ON context.id = binding.authoring_context_id\n         WHERE binding.id = $1 AND binding.retirement_command_id = $2\n           AND binding.retirement_cleanup_completed_at IS NULL AND context.retired_at IS NOT NULL\n         FOR UPDATE OF binding",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "materialized_path",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "binding_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "branch_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "operation_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "75aed84d32efbcc4f241e0e61c894689846c3545a8c657dce7873f57edc473f0"
+}

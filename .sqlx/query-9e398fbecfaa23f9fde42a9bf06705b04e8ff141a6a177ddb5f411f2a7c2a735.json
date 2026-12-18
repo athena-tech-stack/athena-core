@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET runtime_call_id = $2, parent_attempt_id = $3, parent_node_id = 'caller' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9e398fbecfaa23f9fde42a9bf06705b04e8ff141a6a177ddb5f411f2a7c2a735"
+}

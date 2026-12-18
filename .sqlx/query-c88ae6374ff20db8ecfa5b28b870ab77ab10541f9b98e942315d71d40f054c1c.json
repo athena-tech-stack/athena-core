@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE api_credentials SET revoked_at = now() WHERE id = $1 AND lab_id = $2 AND kind IN ('lab_api_key', 'lab_mcp') AND revoked_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c88ae6374ff20db8ecfa5b28b870ab77ab10541f9b98e942315d71d40f054c1c"
+}

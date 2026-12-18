@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT\n                run_id,\n                node_id,\n                status,\n                dispatch_id,\n                dispatch_token,\n                compute_endpoint_id,\n                claimed_connection_generation\n            FROM execution_attempts\n            WHERE id = $1\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "dispatch_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "dispatch_token",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "claimed_connection_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "30af41af4769e614e10bc0c08bb1db18286ee515cad4d619e88f04d2f9ff135a"
+}

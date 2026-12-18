@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT parent.id FROM session_transcripts child\n         JOIN session_transcripts parent ON parent.id = child.parent_agent_id\n         WHERE child.id = $1 FOR UPDATE OF parent",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "7362d8f52dc08c5825b665f437680e2df7248dacb469c95e1600a757759c51bb"
+}

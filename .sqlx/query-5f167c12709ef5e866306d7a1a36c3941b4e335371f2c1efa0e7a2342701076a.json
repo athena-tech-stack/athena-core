@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT blob_key AS \"blob_key!\", staging_key\n        FROM artifact_uploads\n        WHERE lab_id = $1\n        ORDER BY id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "blob_key!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "staging_key",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "5f167c12709ef5e866306d7a1a36c3941b4e335371f2c1efa0e7a2342701076a"
+}

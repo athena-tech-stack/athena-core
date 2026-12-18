@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id AS binding_id, compute_endpoint_id, materialized_path FROM context_materialization_bindings WHERE id = $1 AND authoring_context_id = $2 AND workspace_id = $3 AND compute_endpoint_id <> $4 AND binding_kind = 'managed_worktree' AND binding_state = 'active' AND released_at IS NULL FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "materialized_path",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "9b506de2b4471cf6a765846e1f0384e6817ffb4c85ab698eb61b08c217b0d4d9"
+}

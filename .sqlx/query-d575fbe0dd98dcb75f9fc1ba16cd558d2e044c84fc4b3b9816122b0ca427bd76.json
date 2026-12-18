@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT node_id FROM execution_attempts\n        WHERE runtime_call_id = $1\n          AND status NOT IN ('succeeded', 'failed', 'killed', 'skipped')\n          AND status <> 'killing'\n        ORDER BY node_id, attempt_number\n        LIMIT 128\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "node_id",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d575fbe0dd98dcb75f9fc1ba16cd558d2e044c84fc4b3b9816122b0ca427bd76"
+}

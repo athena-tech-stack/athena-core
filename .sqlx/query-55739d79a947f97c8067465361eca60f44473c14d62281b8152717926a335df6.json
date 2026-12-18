@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(context.repo_url, workspace.repo_url, context.repo_id) AS \"repo_url!\" FROM authoring_contexts context JOIN workspaces workspace ON workspace.id = context.workspace_id AND workspace.lab_id = context.lab_id WHERE context.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "repo_url!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "55739d79a947f97c8067465361eca60f44473c14d62281b8152717926a335df6"
+}

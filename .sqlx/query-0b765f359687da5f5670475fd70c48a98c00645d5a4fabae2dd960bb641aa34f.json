@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH inserted AS (\n            INSERT INTO execution_outputs (id, owner_kind, lab_id, run_id, node_id, output_name,\n                resolution_origin, output_generation_id, value, tags, output_metadata)\n            VALUES ($1, 'run', $2, $3, '__workflow__', $4, 'executed', $1, $5, '[]', '{}')\n            RETURNING id)\n         INSERT INTO execution_output_references (execution_output_id, path, content_hash)\n         SELECT id, '', $6 FROM inserted",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Jsonb",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0b765f359687da5f5670475fd70c48a98c00645d5a4fabae2dd960bb641aa34f"
+}

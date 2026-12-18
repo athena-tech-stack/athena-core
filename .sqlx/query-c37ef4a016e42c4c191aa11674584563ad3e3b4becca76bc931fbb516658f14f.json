@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT DISTINCT lab_id, content_hash\n        FROM code_bundles\n        WHERE created_at < $1\n          AND (gc_claim_expires_at IS NULL OR gc_claim_expires_at <= now())\n          AND ($2::uuid IS NULL OR (lab_id, content_hash) > ($2, $3))\n        ORDER BY lab_id, content_hash LIMIT $4\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "content_hash",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Uuid",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "c37ef4a016e42c4c191aa11674584563ad3e3b4becca76bc931fbb516658f14f"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE artifacts SET source_kind = 'external_file', external_uri = 'file:///data/result' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2e8511f22904d8916f908500c1acb307c8b080c312442ef5fd4cdeb672c0aa0a"
+}

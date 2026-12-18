@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package athena.common.v1;
+
+// FailureKind classifies an externally visible failure without coupling its
+// stable machine code to one transport's status vocabulary.
+enum FailureKind {
+  FAILURE_KIND_UNSPECIFIED = 0;
+  FAILURE_KIND_INVALID_ARGUMENT = 1;
+  FAILURE_KIND_UNAUTHENTICATED = 2;
+  FAILURE_KIND_PERMISSION_DENIED = 3;
+  FAILURE_KIND_NOT_FOUND = 4;
+  FAILURE_KIND_CONFLICT = 5;
+  FAILURE_KIND_FAILED_PRECONDITION = 6;
+  FAILURE_KIND_RESOURCE_EXHAUSTED = 7;
+  FAILURE_KIND_UNAVAILABLE = 8;
+  FAILURE_KIND_INTERNAL = 9;
+}
+
+// FailureCertainty distinguishes a known failed mutation from one whose
+// external side-effect may have occurred. It is producer-owned evidence, not
+// consumer retry policy.
+enum FailureCertainty {
+  FAILURE_CERTAINTY_UNSPECIFIED = 0;
+  FAILURE_CERTAINTY_KNOWN = 1;
+  FAILURE_CERTAINTY_UNKNOWN = 2;
+}
+
+// Failure is the one small contract carried across Athena's external and
+// durable boundaries. Domain-specific diagnostics remain adjacent typed
+// fields on their owning protocol messages.
+message Failure {
+  string code = 1;
+  string message = 2;
+  bool retryable = 3;
+  FailureKind kind = 4;
+  FailureCertainty certainty = 5;
+}
+
+// CursorFailureReason classifies failures of an opaque, authenticated cursor.
+enum CursorFailureReason {
+  CURSOR_FAILURE_REASON_UNSPECIFIED = 0;
+  CURSOR_FAILURE_REASON_INVALID = 1;
+  CURSOR_FAILURE_REASON_SCOPE_MISMATCH = 2;
+  CURSOR_FAILURE_REASON_STATE_MISMATCH = 3;
+  CURSOR_FAILURE_REASON_OUTSIDE_RETENTION = 4;
+}
+
+// CursorFailure is attached beside the canonical Failure only when a cursor
+// cannot be honored. Field validation likewise uses google.rpc.BadRequest.
+message CursorFailure {
+  CursorFailureReason reason = 1;
+}

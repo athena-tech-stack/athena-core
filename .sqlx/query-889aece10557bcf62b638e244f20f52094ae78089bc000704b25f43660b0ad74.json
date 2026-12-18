@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_transcript_items (id, session_id, transcript_id, seq, role, kind, payload, visible_to_ui, visible_to_model, source_event_id, created_at) VALUES ($1, $2, $3, $4, 'user', $5, $6, false, true, $7, now()) ON CONFLICT (transcript_id, source_event_id) WHERE visible_to_model AND source_event_id IS NOT NULL DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Varchar",
+        "Jsonb",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "889aece10557bcf62b638e244f20f52094ae78089bc000704b25f43660b0ad74"
+}

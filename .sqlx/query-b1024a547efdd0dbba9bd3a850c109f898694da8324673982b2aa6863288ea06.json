@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT output.id, output.name, output.format, output.source_kind, output.run_id, output.node_id, output.created_at\n        FROM execution_attempts consumer\n        JOIN artifacts output ON output.producer_attempt_id = consumer.id\n        WHERE consumer.input_artifact_ids ? $1::uuid::text AND output.lab_id = $2 AND output.id <> $1\n        ORDER BY output.created_at, output.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "format",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "source_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "b1024a547efdd0dbba9bd3a850c109f898694da8324673982b2aa6863288ea06"
+}

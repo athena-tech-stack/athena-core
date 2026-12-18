@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachments SET selected_authoring_context_id = $3, preferred_compute_endpoint_id = NULL, version = 2 WHERE id = $1 AND user_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2cc265ed4204e8fe016df7df76cdde79e83b56564dc4bc3d36246cf731ecfc11"
+}

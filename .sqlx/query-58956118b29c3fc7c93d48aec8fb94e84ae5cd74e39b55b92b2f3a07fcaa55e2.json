@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT runs.status, compiled_execution_plans.payload AS compiled_plan\n        FROM runs\n        JOIN compiled_execution_plans ON compiled_execution_plans.run_id = runs.id\n        WHERE runs.id = $1\n        FOR UPDATE OF runs\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "compiled_plan",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "58956118b29c3fc7c93d48aec8fb94e84ae5cd74e39b55b92b2f3a07fcaa55e2"
+}

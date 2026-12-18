@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS(\n            SELECT 1 FROM execution_attempts\n            WHERE code_bundle_ref IS NOT NULL\n              AND code_bundle_ref->>'bundle_id' = ANY($1)\n        ) AS \"exists!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bb147f23da199775fd03386f929488a05227fbb2ee477eb215d80e6e659b21ae"
+}

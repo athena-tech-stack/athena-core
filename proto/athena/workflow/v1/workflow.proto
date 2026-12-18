@@ -1,0 +1,213 @@
+syntax = "proto3";
+
+package athena.workflow.v1;
+
+import "athena/value/v1/value.proto";
+
+// WorkflowValueType is the root type enforced at a workflow boundary.
+enum WorkflowValueType {
+  WORKFLOW_VALUE_TYPE_UNSPECIFIED = 0;
+  WORKFLOW_VALUE_TYPE_ANY = 1;
+  WORKFLOW_VALUE_TYPE_CONTROL_VALUE = 2;
+  WORKFLOW_VALUE_TYPE_ARTIFACT_REF = 3;
+  WORKFLOW_VALUE_TYPE_BLOB_REF = 4;
+}
+
+// WorkflowExpressionOperator is a closed set of comparison operators.
+enum WorkflowExpressionOperator {
+  WORKFLOW_EXPRESSION_OPERATOR_UNSPECIFIED = 0;
+  WORKFLOW_EXPRESSION_OPERATOR_EQUAL = 1;
+  WORKFLOW_EXPRESSION_OPERATOR_NOT_EQUAL = 2;
+  WORKFLOW_EXPRESSION_OPERATOR_LESS_THAN = 3;
+  WORKFLOW_EXPRESSION_OPERATOR_LESS_THAN_OR_EQUAL = 4;
+  WORKFLOW_EXPRESSION_OPERATOR_GREATER_THAN = 5;
+  WORKFLOW_EXPRESSION_OPERATOR_GREATER_THAN_OR_EQUAL = 6;
+}
+
+// BlockRef identifies a reusable block across repository revisions.
+message BlockRef {
+  string repo_url = 1;
+  string block_key = 2;
+}
+
+// NodeTarget selects runtime nodes by a full-ID pattern or reusable block.
+message NodeTarget {
+  oneof target {
+    string node = 1;
+    BlockRef block = 2;
+  }
+}
+
+// CodeRef is an exact immutable repository selection.
+message CodeRef {
+  string repo_url = 1;
+  string commit_sha = 2;
+}
+
+// CodeSelector is authored code-selection intent resolved by the server before
+// execution.
+message CodeSelector {
+  string repo_url = 1;
+  oneof selection {
+    string branch_name = 2;
+    string commit_sha = 3;
+  }
+}
+
+// CallSource selects either one discovered block or one static workflow.
+message CallSource {
+  oneof source {
+    string block_key = 1;
+    string workflow_key = 2;
+  }
+}
+
+// InputReference reads one declared workflow input.
+message InputReference {
+  string name = 1;
+}
+
+// OutputReference reads one named output from an in-scope workflow node.
+// Dependency validation, rather than source order alone, rejects cycles.
+message OutputReference {
+  string node_id = 1;
+  string output_name = 2;
+}
+
+// ExecutionOutputReference preserves lineage when an adaptive block freezes an
+// already-materialized child output into a later expansion. The server
+// authorizes and resolves the exact immutable occurrence; Value itself remains
+// free of execution identity.
+message ExecutionOutputReference {
+  string execution_output_id = 1;
+}
+
+// OperationExpression applies one closed comparison operator.
+message OperationExpression {
+  WorkflowExpressionOperator operator = 1;
+  repeated ValueExpression arguments = 2;
+}
+
+// ExpressionList is an ordered expression collection.
+message ExpressionList {
+  repeated ValueExpression items = 1;
+}
+
+// NamedValueExpression is one ordered expression field. The canonical scanner,
+// wire, native, storage, browser, and adaptive projections retain authored
+// order even though field names own lookup meaning. The final private executor
+// JSON map is name-addressed and may canonicalize keys lexicographically.
+message NamedValueExpression {
+  string name = 1;
+  ValueExpression value = 2;
+}
+
+// ExpressionObject is an ordered expression object. Canonical semantic
+// projections must not sort or translate these fields through a JSON marker
+// object; the final executor-only map is not a second Workflow IR.
+message ExpressionObject {
+  repeated NamedValueExpression fields = 1;
+}
+
+// ValueExpression is the one canonical recursive workflow value grammar.
+message ValueExpression {
+  oneof expression {
+    athena.value.v1.Value literal = 1;
+    InputReference input = 2;
+    OutputReference output = 3;
+    OperationExpression operation = 4;
+    ExpressionList list = 5;
+    ExpressionObject object = 6;
+    ExecutionOutputReference execution_output = 7;
+  }
+}
+
+// CallNode invokes a discovered block or static workflow.
+message CallNode {
+  CallSource source = 1;
+  optional CodeSelector code_selector = 2;
+  bool allow_failure = 3;
+}
+
+// BranchNode chooses between nested workflow IRs.
+message BranchNode {
+  ValueExpression condition = 1;
+  WorkflowIr then_ir = 2;
+  optional WorkflowIr else_ir = 3;
+}
+
+// MapLimits optionally bounds the authored collection cardinality.
+message MapLimits {
+  optional uint64 max_items = 1;
+}
+
+// MapNode evaluates one nested body for each collection item.
+message MapNode {
+  string item_argument = 1;
+  ValueExpression collection = 2;
+  WorkflowIr body_ir = 3;
+  MapLimits limits = 4;
+  optional double min_success_ratio = 5;
+}
+
+// LoopBindings is an ordered set of loop-carried state expressions.
+message LoopBindings {
+  repeated NamedValueExpression bindings = 1;
+}
+
+// LoopLimits optionally bounds the authored iteration count.
+message LoopLimits {
+  optional uint64 max_iterations = 1;
+}
+
+// LoopNode evaluates a nested workflow with explicit carried state.
+message LoopNode {
+  LoopBindings initial_state = 1;
+  WorkflowIr body_ir = 2;
+  LoopBindings next_state = 3;
+  ValueExpression continue_condition = 4;
+  LoopLimits limits = 5;
+}
+
+// WorkflowNode is one ordered node in a WorkflowIr.
+message WorkflowNode {
+  string id = 1;
+  string label = 2;
+  oneof kind {
+    CallNode call = 3;
+    BranchNode branch = 4;
+    MapNode map = 5;
+    LoopNode loop = 6;
+  }
+  repeated NamedValueExpression inputs = 7;
+}
+
+// WorkflowIr is the recursive logical workflow graph.
+message WorkflowIr {
+  repeated WorkflowNode nodes = 1;
+  repeated NamedValueExpression outputs = 2;
+}
+
+// WorkflowInput declares one root input.
+message WorkflowInput {
+  string name = 1;
+  WorkflowValueType value_type = 2;
+  // Absence means required. Optional presence is necessary because the
+  // pre-Proto domain default is true while Proto scalar defaults are false.
+  optional bool required = 3;
+  optional athena.value.v1.Value default_value = 4;
+  optional string description = 5;
+  optional athena.value.v1.EncodedValue validation_schema = 6;
+}
+
+// WorkflowInterface preserves declared input and output order.
+message WorkflowInterface {
+  repeated WorkflowInput inputs = 1;
+  repeated string outputs = 2;
+}
+
+// WorkflowSpec is the complete language-neutral discovered workflow.
+message WorkflowSpec {
+  WorkflowInterface interface = 1;
+  WorkflowIr ir = 2;
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT turn.usage_metered_at IS NOT NULL, session.input_tokens, session.output_tokens, session.total_turns, session.archived_at IS NOT NULL FROM session_turns turn JOIN athena_sessions session ON session.id = turn.session_id WHERE turn.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d45201710dee13421edf7dda065e5b6ccb7e3ada84cb512945f07fffe1261b93"
+}

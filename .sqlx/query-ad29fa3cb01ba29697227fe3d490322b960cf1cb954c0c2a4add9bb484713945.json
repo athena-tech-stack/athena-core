@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO team_members (id, team_id, user_id, role, created_at) VALUES (gen_random_uuid(), $1, $2, 'admin', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ad29fa3cb01ba29697227fe3d490322b960cf1cb954c0c2a4add9bb484713945"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO runtime_calls (\n            id,\n            parent_execution_attempt_id, run_id,\n            call_key,\n            request_hash,\n            state,\n            source,\n            exact_code_ref,\n            expected_output_names,\n            child_root_node_id,\n            created_at,\n            updated_at\n        )\n        SELECT seeded.id,\n               $3, (SELECT run_id FROM execution_attempts WHERE id = $3),\n               seeded.call_key,\n               $4,\n               'running',\n               '{\"kind\":\"block\",\"block_key\":\"blocks/waiting.py:waiting\"}'::jsonb,\n               '{\"repo_url\":\"example.test/store-fixture\",\"commit_sha\":\"abc123\"}'::jsonb,\n               '[]'::jsonb,\n               'runtime/waiting/root',\n               now() - interval '1 day',\n               now() - interval '1 day'\n        FROM UNNEST($1::uuid[], $2::text[]) AS seeded(id, call_key)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "TextArray",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bdc6e2c99af395dcf267bd520df0f3e3a0c7acb7751aa5bc8f63d64936b3c470"
+}

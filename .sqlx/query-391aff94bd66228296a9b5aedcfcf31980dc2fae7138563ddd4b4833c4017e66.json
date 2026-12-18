@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\" FROM events WHERE run_id = $1 AND event_type = 'gate' AND payload->>'change' = 'created' AND payload ->> 'gate_name' = 'must roll back'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "391aff94bd66228296a9b5aedcfcf31980dc2fae7138563ddd4b4833c4017e66"
+}

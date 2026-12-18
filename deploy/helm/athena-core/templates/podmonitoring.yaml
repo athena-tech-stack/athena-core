@@ -1,0 +1,27 @@
+{{- if .Values.monitoring.managedPrometheus.enabled }}
+apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata:
+  name: {{ include "athena.fullname" . }}
+  labels:
+    {{- include "athena.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "athena.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      monitoring.athena.dev/scrape: "true"
+  filterRunning: true
+  limits:
+    samples: 10000
+  endpoints:
+    - port: http
+      scheme: http
+      path: /metrics
+      interval: {{ .Values.monitoring.managedPrometheus.interval | quote }}
+      timeout: 10s
+      metricRelabeling:
+        - action: keep
+          sourceLabels: [__name__]
+          regex: "(athena_control_api_build_info|athena_db_pool_connections(_idle|_in_use|_max)?|http_requests_total|athena_http_requests_inprogress|http_request_duration_seconds(_bucket|_count|_sum)?|athena_transcript_drivers_active|athena_transcript_claims_admitted_total|athena_transcript_team_capacity_waits_total|athena_realtime_capacity_rejections_total|athena_tool_executions_active|athena_tool_executions_waiting|athena_endpoint_sessions_active)"
+{{- end }}

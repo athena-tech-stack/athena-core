@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT output.output_name, reference.path AS reference_path, reference.artifact_id AS \"artifact_id!\"\n           FROM (SELECT id FROM execution_attempts WHERE run_id = $1 AND node_id = $2 ORDER BY attempt_number DESC LIMIT 1) latest\n           JOIN execution_outputs output ON output.execution_attempt_id = latest.id\n           JOIN execution_output_references reference ON reference.execution_output_id = output.id\n           WHERE output.deleted_at IS NULL AND NOT output.is_list_page AND reference.artifact_id IS NOT NULL\n           ORDER BY output.created_at DESC, output.id DESC, reference.path ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "output_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "reference_path",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "artifact_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "0f86d986320926a87aac8c010006023e873872382d3f9d7ad158428971cb9b4a"
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO team_invites (id, team_id, email, role, token, status, invited_by, created_at, expires_at) VALUES ($1, $2, $3, 'member', $4, 'pending', $5, now(), now() + interval '7 days')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d8f4318c04cf505882474ecec38cecdae258f23398863c3a331ae43db6d8f98c"
+}

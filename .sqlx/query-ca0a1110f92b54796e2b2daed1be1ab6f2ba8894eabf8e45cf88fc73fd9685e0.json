@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET connection_generation = 2, connection_owner_id = $2, connection_lease_expires_at = now() + interval '5 minutes' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ca0a1110f92b54796e2b2daed1be1ab6f2ba8894eabf8e45cf88fc73fd9685e0"
+}

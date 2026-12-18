@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_credentials\n                     SET revoked_at = COALESCE(revoked_at, now()), replaced_by_id = NULL\n                     WHERE compute_endpoint_id = $1\n                       AND (revoked_at IS NULL OR replaced_by_id IS NOT NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bebbc7fca5e0b5f0e5e7682873c9052429743e204fb28cd92bd39f16cd7bbe3c"
+}

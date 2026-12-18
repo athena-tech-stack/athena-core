@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO runtime_calls (id, parent_execution_attempt_id, run_id, call_key, request_hash, state, source, exact_code_ref, expected_output_names) VALUES ($1, $2, $3, 'bulk-map', $4, 'running', '{}', '{}', '[]')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "64146efd46b12914669d9f92c1fe6c8c103cdbd78f13b02d05de34f72352d2cd"
+}

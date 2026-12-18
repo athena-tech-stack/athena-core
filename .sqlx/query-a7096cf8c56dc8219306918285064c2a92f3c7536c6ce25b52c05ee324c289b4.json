@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifact_uploads (id, lab_id, expected_content_hash, expected_size_bytes, blob_key, staging_key, status, owner_kind, created_by) VALUES ($1, $2, $3, 13, $4, $5, 'pending', 'user', $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a7096cf8c56dc8219306918285064c2a92f3c7536c6ce25b52c05ee324c289b4"
+}

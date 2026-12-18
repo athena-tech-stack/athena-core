@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package athena.session.v1;
+
+// Repo is one repository already known in the active lab. Its canonical_ref
+// is server-normalized repository identity, never a daemon path or binding.
+message Repo {
+  string canonical_ref = 1;
+  string name = 2;
+}
+
+// Select an existing branch; branch creation is a separate repository operation.
+message RequestedRepoSelection {
+  string canonical_ref = 1;
+  string branch_name = 2;
+  reserved 3;
+  reserved "new_branch";
+}
+
+// Published and Git origin are independent observations, never merged.
+enum RepoBranchSource {
+  REPO_BRANCH_SOURCE_UNSPECIFIED = 0;
+  REPO_BRANCH_SOURCE_PUBLISHED = 1;
+  REPO_BRANCH_SOURCE_ORIGIN = 2;
+}
+
+message RepoBranch {
+  string name = 1;
+  string commit_sha = 2;
+}
+
+message RepoBranches {
+  RepoBranchSource source = 1;
+  repeated RepoBranch branches = 2;
+}
+
+// Accepted branch retirement with a snapshot of asynchronous checkout cleanup.
+// Repository roots are retained. Managed-checkout deletion waits for offline
+// endpoints to reconnect. Remote Git branch deletion is separate.
+message RepoBranchRetirement {
+  string operation_id = 1;
+  RepoBranchRetirementCleanup cleanup = 2;
+}
+
+message RepoBranchRetirementCleanup {
+  int64 pending = 1;
+  int64 completed = 2;
+  // A subset of completed cleanup: these bindings released ownership without
+  // removing the repository root.
+  int64 retained_repository_roots = 3;
+}

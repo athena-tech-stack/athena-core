@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT run.id, run.launch_source FROM runs run WHERE run.lab_id = $1 AND run.id = ANY($2) ORDER BY array_position($2, run.id) LIMIT 1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "74ddef72589d081a25b7d145bbc9339bd02eb553d6ef983ade069c9443af653e"
+}

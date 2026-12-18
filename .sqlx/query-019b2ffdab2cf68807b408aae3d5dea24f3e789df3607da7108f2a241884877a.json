@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO managed_storage_deletions (id, team_id, lab_id, store_role, object_key, accounted_bytes, not_before) VALUES ($1, $2, $3, $4, $5, $6, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "019b2ffdab2cf68807b408aae3d5dea24f3e789df3607da7108f2a241884877a"
+}

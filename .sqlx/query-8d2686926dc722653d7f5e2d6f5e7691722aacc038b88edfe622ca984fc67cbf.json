@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO code_bundle_uploads (id, lab_id, repo_url, commit_sha, expected_content_hash, expected_size_bytes, storage_key, status, created_by, promotion_claim_id, promotion_claim_expires_at) VALUES ($1, $2, 'https://example.test/abandoning.git', 'commit-abandoning', $3, 40, $4, 'abandoning', $5, $6, $7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8d2686926dc722653d7f5e2d6f5e7691722aacc038b88edfe622ca984fc67cbf"
+}

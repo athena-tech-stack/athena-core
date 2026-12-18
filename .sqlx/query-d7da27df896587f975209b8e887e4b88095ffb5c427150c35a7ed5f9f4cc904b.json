@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO context_materialization_bindings (id, authoring_context_id, compute_endpoint_id, workspace_id, binding_kind, binding_state, materialized_path, bound_at, released_at) VALUES ($1, $2, $3, $4, 'repository_root', 'released', '/repos/released-root-race', now(), now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d7da27df896587f975209b8e887e4b88095ffb5c427150c35a7ed5f9f4cc904b"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO runtime_calls (id, parent_execution_attempt_id, run_id, call_key, request_hash,\n            state, source, exact_code_ref, expected_output_names, result_consumed_at)\n        SELECT gen_random_uuid(), $1, (SELECT run_id FROM execution_attempts WHERE id = $1), 'completed/' || n, repeat('a', 64), 'succeeded',\n            '{\"kind\":\"block\",\"block_key\":\"blocks/store_fixture.py:store_fixture\"}'::jsonb,\n            '{\"repo_url\":\"example.test/store-fixture\",\"commit_sha\":\"abc123\"}'::jsonb,\n            '[]'::jsonb, now()\n        FROM generate_series(1, $2::int) AS calls(n)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "760fd6d87ddb06352e2c594157101395353f8c030a7a3e395b2a20ca64b89ea5"
+}

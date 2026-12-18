@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE athena_sessions SET archived_at = CASE WHEN $2 = 2 THEN now() ELSE NULL END, archive_operation_id = CASE WHEN $2 = 3 THEN $3::uuid ELSE NULL END, lifecycle_generation = CASE WHEN $2 = 3 THEN 2 ELSE 1 END WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "24a8349c30523bf1c7c89a14e1529a3ade2ece422382caf495763d3243081e54"
+}

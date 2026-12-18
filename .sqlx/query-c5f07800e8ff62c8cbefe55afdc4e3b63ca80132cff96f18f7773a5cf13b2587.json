@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT ((SELECT COUNT(*) FROM team_members WHERE team_id = $1) + (SELECT COUNT(*) FROM team_invites WHERE team_id = $1 AND status = 'pending' AND expires_at > now())) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c5f07800e8ff62c8cbefe55afdc4e3b63ca80132cff96f18f7773a5cf13b2587"
+}

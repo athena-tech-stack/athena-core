@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT id, lab_id, scope, owner_user_id, name, metadata, created_at, retired_at FROM compute_pools WHERE id = $1 AND ( (scope = 'lab' AND lab_id = $2) OR (scope = 'personal' AND lab_id = $2 AND owner_user_id = $3) ) FOR UPDATE) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "966b0462433aa2f17b7e0d14cde978a8391b94f61a31298acd05f6031ef99c4e"
+}

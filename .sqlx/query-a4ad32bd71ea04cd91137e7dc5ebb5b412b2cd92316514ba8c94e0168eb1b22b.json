@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding_state, released_at FROM context_materialization_bindings WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "binding_state",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "released_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "a4ad32bd71ea04cd91137e7dc5ebb5b412b2cd92316514ba8c94e0168eb1b22b"
+}

@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT\n                r.id,\n                r.team_id,\n                r.name,\n                r.description,\n                r.actions,\n                r.created_at,\n                r.updated_at,\n                (\n                    (SELECT count(*) FROM team_members tm WHERE tm.custom_role_id = r.id)\n                    + (SELECT count(*) FROM api_credentials ac WHERE ac.team_custom_role_id = r.id AND ac.revoked_at IS NULL)\n                ) AS \"usage_count!\"\n            FROM team_roles r\n            WHERE r.team_id = $1\n            ORDER BY r.name ASC\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "team_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "actions",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "usage_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "5b3989e1c0813feffc5d4b0f899195e2adb7a1e4727c82c919e51fe91df9c86a"
+}

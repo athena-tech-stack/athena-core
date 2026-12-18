@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT usage.managed_blob_bytes FROM team_storage_usage usage JOIN labs lab ON lab.team_id = usage.team_id WHERE lab.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "managed_blob_bytes",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "70aca831494bf3b838ac92fd243b6e6e1a6dc049545df757508728131cb9de76"
+}

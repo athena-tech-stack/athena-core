@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT policy.last_error, head.policy_pending, (SELECT COUNT(*) FROM events WHERE run_id = $1 AND event_type = 'gate' AND payload->>'change' = 'error') AS \"error_count!\" FROM run_policy_state policy JOIN run_event_heads head ON head.run_id = policy.run_id WHERE policy.run_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "last_error",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "policy_pending",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "error_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "1e735ceafd280b784c5aaefdd9c9c954b0d649ce5580c5cb9113e1905a634210"
+}

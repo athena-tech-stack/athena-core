@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT source_execution_output_id, artifact_id FROM run_input_lineage WHERE run_id = $1 AND input_path = '/candidate'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_execution_output_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "artifact_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "ebdb758879de5e6fbc6b22a319e0ad6a56e5b59e3ae7933203db493891643c99"
+}

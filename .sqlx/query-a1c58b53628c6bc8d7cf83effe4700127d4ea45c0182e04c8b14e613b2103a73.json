@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT result\n        FROM core_control_idempotency_keys\n        WHERE request_id = $1\n          AND command_kind = $2\n          AND command_scope = $3\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "result",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a1c58b53628c6bc8d7cf83effe4700127d4ea45c0182e04c8b14e613b2103a73"
+}

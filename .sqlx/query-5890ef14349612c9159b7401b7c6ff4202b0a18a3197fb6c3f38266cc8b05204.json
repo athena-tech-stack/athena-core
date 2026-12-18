@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inference_admission_requests SET admitted_at = clock_timestamp() - interval '61 seconds' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5890ef14349612c9159b7401b7c6ff4202b0a18a3197fb6c3f38266cc8b05204"
+}

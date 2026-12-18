@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_turn_calls (id, turn_id, tool_index, tool_name, tool_input, routing_facts, invocation_meta, permission_decision, approval_phase_index, state) SELECT $1, turn_id, $2, tool_name, tool_input, routing_facts, invocation_meta, permission_decision, $3, state FROM session_turn_calls WHERE id = $4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ee1b77b09f30914f784be3c1b7aa8d44b137704bda13fdf2719f87628edcf68e"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO artifacts (\n            id, lab_id, name, source_kind, run_id, mime_type,\n            tags, metadata, created_at\n        )\n        SELECT $1, lab_id, 'art-tied', source_kind, run_id, mime_type,\n               tags, metadata, created_at\n        FROM artifacts\n        WHERE id = $2\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6a759af5a61bf0a9a1030534ad45dfdf924654a9105ae0ab9dfe8689ba72286a"
+}

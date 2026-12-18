@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.model_route_id AS transcript_route_id, usage.model_route_id AS usage_route_id FROM session_transcripts transcript JOIN usage_ledger usage ON usage.id = $2 WHERE transcript.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "transcript_route_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "usage_route_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "a820c514adeff600b4dc71dd11f0df24f7039dcf9af6e7616fd86f49847b5c91"
+}

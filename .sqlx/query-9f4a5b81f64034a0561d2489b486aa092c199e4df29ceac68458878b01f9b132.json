@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = 'processed', started_at = COALESCE(started_at, now()), completed_at = now(), turn_owner_directive_id = $3 WHERE id = $1 AND transcript_id = $2 AND status = 'pending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9f4a5b81f64034a0561d2489b486aa092c199e4df29ceac68458878b01f9b132"
+}

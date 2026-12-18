@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT payload_proto, accepted_at, expires_at FROM compute_endpoint_outbound_commands WHERE id=$1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payload_proto",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 1,
+        "name": "accepted_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "expires_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "a8d56d53b93b350f82f44b1407e2c7979c47d6979c95f36e0807153e6c1494a1"
+}

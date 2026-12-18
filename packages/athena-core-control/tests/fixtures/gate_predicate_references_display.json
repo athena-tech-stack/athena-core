@@ -1,0 +1,44 @@
+{
+  "gates": [
+    { "id": "1046206b-8e50-4844-8c2a-ed9582d223b2", "name": "01 · attempt → hold" }
+  ],
+  "predicate": {
+    "type": "compound",
+    "operator": "and",
+    "predicates": [
+      { "type": "gate_ref", "gate_id": "1046206b-8e50-4844-8c2a-ed9582d223b2" },
+      {
+        "type": "metric_threshold",
+        "block": {
+          "repo_url": "github.com/athena-tech-stack/TL-FWPI.jl",
+          "block_key": "athenalabs/blocks/workflow.py:inversion"
+        },
+        "metric": "loss",
+        "op": "<",
+        "value": 0.1
+      }
+    ]
+  },
+  "display": {
+    "label": "AND",
+    "children": [
+      {
+        "label": "1046206b-8e50-4844-8c2a-ed9582d223b2",
+        "detail": "gate_ref",
+        "reference": { "gate_id": "1046206b-8e50-4844-8c2a-ed9582d223b2" },
+        "children": []
+      },
+      {
+        "label": "github.com/athena-tech-stack/TL-FWPI.jl:athenalabs/blocks/workflow.py:inversion",
+        "detail": "loss < 0.1",
+        "reference": {
+          "block": {
+            "repo_url": "github.com/athena-tech-stack/TL-FWPI.jl",
+            "block_key": "athenalabs/blocks/workflow.py:inversion"
+          }
+        },
+        "children": []
+      }
+    ]
+  }
+}

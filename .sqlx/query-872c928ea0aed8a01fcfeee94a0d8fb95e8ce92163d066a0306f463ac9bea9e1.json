@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT EXISTS(SELECT 1 FROM labs WHERE id = $1), EXISTS(SELECT 1 FROM managed_artifact_blobs WHERE lab_id = $1), (SELECT managed_blob_bytes FROM team_storage_usage WHERE team_id = $2), (SELECT COUNT(*)::bigint FROM managed_storage_deletions WHERE lab_id = $1)) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "872c928ea0aed8a01fcfeee94a0d8fb95e8ce92163d066a0306f463ac9bea9e1"
+}

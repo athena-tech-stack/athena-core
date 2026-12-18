@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO execution_attempts (\n            id, execution_plan_id, run_id, node_id, attempt_number, status, resolution,\n            execution_backend, queue_timeout_s, priority, system_retry_count, system_retry_limit,\n            runner_reconnect_grace_s, placement_failures\n        )\n        SELECT md5(a.id::text || g)::uuid, a.execution_plan_id, a.run_id, a.node_id, g,\n            'succeeded', a.resolution, a.execution_backend, a.queue_timeout_s, a.priority,\n            0, a.system_retry_limit, a.runner_reconnect_grace_s, '{}'\n        FROM execution_attempts a CROSS JOIN generate_series(2, 3) g WHERE a.id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ba09f585b90422e83eaac2f76aeeb4b6e6008ff894bc19bf00e3add093853db5"
+}

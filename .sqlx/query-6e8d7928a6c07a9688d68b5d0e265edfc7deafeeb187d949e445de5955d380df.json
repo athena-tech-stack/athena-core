@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO gate_firing_decisions (gate_firing_id, target_run_id, node_ids, input, decided_at)\n         VALUES ($1, $2, $3, $4, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "TextArray",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6e8d7928a6c07a9688d68b5d0e265edfc7deafeeb187d949e445de5955d380df"
+}

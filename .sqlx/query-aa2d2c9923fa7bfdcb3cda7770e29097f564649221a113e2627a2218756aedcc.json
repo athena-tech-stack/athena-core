@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, lab_id, name, content_hash, source_kind, tags, metadata) VALUES (gen_random_uuid(), $1, 'a', $2, 'managed', '{}'::varchar[], '{}'::jsonb)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "aa2d2c9923fa7bfdcb3cda7770e29097f564649221a113e2627a2218756aedcc"
+}

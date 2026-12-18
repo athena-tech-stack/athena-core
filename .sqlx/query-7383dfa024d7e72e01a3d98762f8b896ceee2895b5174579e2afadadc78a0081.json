@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT build.id, build.status FROM image_builds build LEFT JOIN compute_endpoint_outbound_commands command ON command.id=build.id WHERE (build.status IN ('running','unknown') AND command.result_proto IS NOT NULL) OR (build.status='running' AND build.started_at < $1 AND NOT EXISTS (SELECT 1 FROM session_attachment_mutation_claims claim WHERE claim.id=build.mutation_claim_id AND claim.status='active' AND claim.lease_expires_at>now()) AND (command.id IS NULL OR command.expires_at<=now())) ORDER BY build.created_at, build.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "status",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "7383dfa024d7e72e01a3d98762f8b896ceee2895b5174579e2afadadc78a0081"
+}

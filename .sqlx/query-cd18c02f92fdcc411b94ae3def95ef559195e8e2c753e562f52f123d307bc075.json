@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT preparation_failure_json FROM session_attachments WHERE id = $1 AND user_id = $2 AND preparation_failure_version = $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "preparation_failure_json",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "cd18c02f92fdcc411b94ae3def95ef559195e8e2c753e562f52f123d307bc075"
+}

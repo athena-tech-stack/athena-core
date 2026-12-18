@@ -1,0 +1,207 @@
+syntax = "proto3";
+
+package athena.session.v1;
+
+import "athena/session/v1/agent.proto";
+import "athena/session/v1/message.proto";
+import "athena/session/v1/session.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+// Observed activity is distinct from Agent lifecycle and turn outcomes.
+enum SessionActivityStatus {
+  SESSION_ACTIVITY_STATUS_UNSPECIFIED = 0;
+  SESSION_ACTIVITY_STATUS_IDLE = 1;
+  SESSION_ACTIVITY_STATUS_PROCESSING = 2;
+  SESSION_ACTIVITY_STATUS_ERROR = 3;
+  SESSION_ACTIVITY_STATUS_ARCHIVED = 4;
+  // The Agent is waiting for a human answer or approval.
+  SESSION_ACTIVITY_STATUS_WAITING = 5;
+}
+
+enum PendingRequestState {
+  PENDING_REQUEST_STATE_UNSPECIFIED = 0;
+  PENDING_REQUEST_STATE_PENDING = 1;
+  PENDING_REQUEST_STATE_RESPONSE_QUEUED = 2;
+  PENDING_REQUEST_STATE_RESOLVED = 3;
+  PENDING_REQUEST_STATE_CANCELLED = 4;
+}
+
+enum DirectiveDeliveryMode {
+  DIRECTIVE_DELIVERY_MODE_UNSPECIFIED = 0;
+  DIRECTIVE_DELIVERY_MODE_MANUAL = 1;
+  DIRECTIVE_DELIVERY_MODE_AUTO = 2;
+}
+
+message ActivePendingRequest {
+  PendingRequestState state = 1;
+  oneof request {
+    AgentApprovalRequest approval = 2;
+    AgentQuestionRequest question = 3;
+  }
+}
+
+message ActiveToolCall {
+  string turn_call_id = 1;
+  uint32 tool_index = 2;
+  optional string tool_use_id = 3;
+  string tool_name = 4;
+  string state = 5;
+}
+
+message ActiveRuntime {
+  string turn_id = 1;
+  uint32 turn_index = 2;
+  string turn_phase = 3;
+  ActivePendingRequest pending_request = 4;
+  repeated ActiveToolCall tool_calls = 5;
+}
+
+// Summary reads and live state events share these same projections. Session
+// settings and runtime observations are always scoped to the admitted caller.
+message SessionSummary {
+  Session session = 1;
+  optional string created_by_user_id = 2;
+  SessionActivityStatus status = 3;
+  uint32 pending_directive_count = 4;
+  optional string open_agent_id = 5;
+  ActiveRuntime active_runtime = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp last_activity = 8;
+  // Caller-scoped capability (LabAction::UseSessions). Omitted on shared broadcast frames.
+  optional bool can_use_session = 9;
+}
+
+// Human-owner projection only. Decisions use the original Agent and request.
+message DelegatedRequest {
+  string agent_id = 1;
+  string agent_name = 2;
+  string session_id = 3;
+  string session_title = 4;
+  ActivePendingRequest pending = 5;
+  optional string repo_id = 6;
+  optional string branch_name = 7;
+  optional string worktree_path = 8;
+  uint32 agent_ordinal = 9;
+  optional string agent_starter_preview = 10;
+}
+
+message AgentSummary {
+  Agent agent = 1;
+  uint32 ordinal = 2;
+  string display_name = 3;
+  optional string starter_preview = 4;
+  SessionActivityStatus status = 5;
+  uint32 pending_directive_count = 6;
+  ActiveRuntime active_runtime = 7;
+  // Caller-scoped capability (owner && LabAction::UseSessions). Omitted on shared broadcast frames.
+  optional bool can_interact = 8;
+  repeated DelegatedRequest delegated_requests = 9;
+  // Direct open subagents of this Agent. Owner-only; omitted on shared broadcast frames.
+  repeated AgentRelative children = 10;
+}
+
+message QueueDirectivePreview {
+  string directive_id = 1;
+  string kind = 2;
+  DirectiveDeliveryMode delivery_mode = 3;
+  optional string source_event_id = 4;
+  optional string source_run_id = 5;
+  optional string coalescing_key = 6;
+  google.protobuf.Timestamp created_at = 7;
+  string preview_text = 8;
+  repeated MessageAttachment attachments = 9;
+}
+
+message QueueGroupSummary {
+  DirectiveDeliveryMode delivery_mode = 1;
+  string kind = 2;
+  optional string source_run_id = 3;
+  optional string coalescing_key = 4;
+  uint32 count = 5;
+  uint32 directive_count = 6;
+  string latest_summary = 7;
+  google.protobuf.Timestamp oldest_created_at = 8;
+  google.protobuf.Timestamp newest_created_at = 9;
+  repeated QueueDirectivePreview directives = 10;
+}
+
+message SessionQueueSummary {
+  reserved 1;
+  reserved "wake_enabled";
+
+  uint32 pending_count = 2;
+  uint32 manual_pending_count = 3;
+  uint32 auto_pending_count = 4;
+  repeated QueueGroupSummary groups = 5;
+}
+
+message SessionClearResponse {
+  string open_agent_id = 1;
+  uint64 archived_entry_count = 2;
+  uint64 cleared_pending_directive_count = 3;
+}
+
+message SessionMutationStateResponse {
+  string status = 1;
+  SessionSummary session = 2;
+  AgentSummary agent = 3;
+}
+
+message SessionStateEvent {
+  SessionSummary session = 1;
+  AgentSummary agent = 2;
+}
+
+message SessionStreamControl {
+  string agent_id = 1;
+}
+
+message AssistantTextDelta {
+  string directive_id = 1;
+  string stream_id = 2;
+  string delta = 3;
+}
+
+message AssistantTextCommit {
+  string directive_id = 1;
+  string stream_id = 2;
+  AgentItem entry = 3;
+}
+
+message AssistantTextReset {
+  string directive_id = 1;
+}
+
+// Live presentation and committed entries share the durable AgentItem contract.
+message SessionStreamPayload {
+  oneof payload {
+    SessionStreamControl connected = 1;
+    SessionStreamControl resync_required = 2;
+    SessionStreamControl deleted = 3;
+    SessionStateEvent session = 4;
+    AgentItem entry = 5;
+    QueueDirectivePreview directive = 6;
+    AssistantTextDelta assistant_text_delta = 7;
+    AssistantTextReset assistant_text_reset = 8;
+    AssistantTextCommit assistant_text_commit = 9;
+    google.protobuf.Empty compaction_notice = 10;
+    SessionClearResponse cleared = 11;
+  }
+}
+
+// Human callers watch one authorized Agent. Absence of resume_token starts at
+// the current durable head; tokens are signed and bound to the Agent and caller.
+// Invalid or expired positions produce resync_required, followed by stream close.
+message WatchAgentRequest {
+  string agent_id = 1;
+  optional string resume_token = 2;
+}
+
+// Each event and its resume token are delivered atomically. Replay precedes the
+// connected event. An omitted event is a heartbeat and does not advance a cursor.
+// ListAgentItems remains the owner of durable transcript bootstrap and recovery.
+message WatchAgentResponse {
+  SessionStreamPayload event = 1;
+  string resume_token = 2;
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM interactive_connection_leases WHERE lease_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f9c3047f4dcf4cd2b8dd195a9a0bc4b9bda610a90721cdbd3c5bc1e6bd3b6367"
+}

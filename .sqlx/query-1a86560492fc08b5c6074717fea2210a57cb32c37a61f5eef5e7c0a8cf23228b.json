@@ -1,0 +1,110 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            action.gate_firing_id,\n            action.action_index,\n            action.result,\n            firing.gate_id,\n            gate.run_id,\n            gate.name AS gate_name,\n            gate.input_schema,\n            run.lab_id,\n            event.id AS event_id,\n            event.run_sequence AS event_run_sequence,\n            event.execution_attempt_id,\n            event.event_type,\n            event.event_name,\n            event.node_id,\n            event.payload AS event_payload,\n            event.created_at AS event_created_at\n        FROM gate_firing_actions action\n        JOIN gate_firings firing ON firing.id = action.gate_firing_id\n        JOIN gates gate ON gate.id = firing.gate_id\n        JOIN runs run ON run.id = gate.run_id\n        JOIN events event\n          ON event.id = firing.trigger_event_id\n         AND event.run_sequence = firing.trigger_run_sequence\n        WHERE action.action = 'webhook'\n          AND action.status = 'pending'\n          AND (action.webhook_lease_until IS NULL OR action.webhook_lease_until <= NOW())\n        ORDER BY action.webhook_lease_until NULLS FIRST, action.gate_firing_id, action.action_index\n        FOR UPDATE OF action SKIP LOCKED\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "gate_firing_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "action_index",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "result",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 3,
+        "name": "gate_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "gate_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "input_schema",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 7,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "event_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "event_run_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 11,
+        "name": "event_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 12,
+        "name": "event_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 13,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "event_payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 15,
+        "name": "event_created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "1a86560492fc08b5c6074717fea2210a57cb32c37a61f5eef5e7c0a8cf23228b"
+}

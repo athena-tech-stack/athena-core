@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT authoring_context_id FROM context_materialization_bindings WHERE compute_endpoint_id = $1 AND workspace_id = $2 AND binding_kind = 'repository_root' AND binding_state = 'active' AND released_at IS NULL ORDER BY authoring_context_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "authoring_context_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "1210adec8b146064172b15695faee3e309398298ebd9d82b82c007a9e4d0380c"
+}

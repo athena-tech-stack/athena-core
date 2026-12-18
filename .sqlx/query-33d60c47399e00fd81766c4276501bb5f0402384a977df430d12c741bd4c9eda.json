@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT pool.id FROM compute_pools pool JOIN effective_lab_members member ON member.lab_id = pool.lab_id AND member.user_id = $2 WHERE pool.id = $1 AND pool.lab_id = $3 AND pool.retired_at IS NULL AND (pool.scope = 'lab' OR (pool.scope = 'personal' AND pool.owner_user_id = $2)) FOR SHARE OF pool",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "33d60c47399e00fd81766c4276501bb5f0402384a977df430d12c741bd4c9eda"
+}

@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_attachment_placement_intents (id, operation_id, attachment_id, user_id, authoring_context_id, target_compute_endpoint_id, target_materialization_binding_id, workspace_id, selection_version, authoring_compute_pool_id, authoring_pool_version, connection_generation, ensure_request_id, strategy, status, lease_expires_at, created_at, updated_at, adoption_source_binding_id, adoption_worktree_path) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'dispatching', now() + ($15::bigint * interval '1 second'), now(), now(), $16, $17)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Uuid",
+        "Int4",
+        "Int8",
+        "Varchar",
+        "Varchar",
+        "Int8",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "831a03d2a0504f670ca5d996dea9a3bd9f3f1c1e530d65e22aecc08479e644e3"
+}

@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT cluster, namespace, job_name, job_uid, cleanup_completed_at FROM kubernetes_dispatches WHERE dispatch_id = $1 AND compute_endpoint_id = $2 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "cluster",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "namespace",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "job_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "job_uid",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "cleanup_completed_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "27fa76aa526236aaa0fbda90d4dd9be930dca6966059b55fe994c2b8175d0b63"
+}

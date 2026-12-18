@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "athena-runner.fullname" . }}
+  labels:
+    {{- include "athena-runner.labels" . | nindent 4 }}
+data:
+  runner.yaml: |
+    version: 1
+    server_url: {{ required "serverUrl is required" .Values.serverUrl | quote }}
+    installation_id: {{ required "installationId must be a stable UUID" .Values.installationId | quote }}
+    name: {{ default .Release.Name .Values.name | quote }}
+    namespace: {{ .Release.Namespace | quote }}
+    worker_limit: {{ .Values.workerLimit | toJson }}
+    accelerator_profiles:
+      {{- .Values.acceleratorProfiles | toYaml | nindent 6 }}
+    workers:
+      {{- .Values.workers | toYaml | nindent 6 }}

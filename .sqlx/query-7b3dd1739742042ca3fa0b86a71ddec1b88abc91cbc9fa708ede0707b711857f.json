@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turns SET phase = 'complete', completed_at = COALESCE(completed_at, now()), provider_state_after = CASE WHEN $2 THEN NULL ELSE provider_state_after END WHERE transcript_id = ANY($1) AND phase IN ('model_running', 'scheduling', 'waiting_approval', 'waiting_session_question')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7b3dd1739742042ca3fa0b86a71ddec1b88abc91cbc9fa708ede0707b711857f"
+}

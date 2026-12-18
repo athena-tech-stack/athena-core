@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT observation.observed_head_sha,\n               COALESCE(observation.observed_is_dirty, false) AS \"observed_is_dirty!\",\n               binding.id AS materialization_binding_id,\n               binding.binding_kind,\n               binding.compute_endpoint_id AS host_compute_endpoint_id,\n               CASE WHEN endpoint.kind = 'daemon'\n                          AND endpoint.status = 'connected'\n                          AND endpoint.connection_lease_expires_at > now()\n                          AND endpoint.revoked_at IS NULL\n                          AND endpoint.connection_owner_id IS NOT NULL\n                    THEN endpoint.connection_generation END\n                    AS live_endpoint_connection_generation,\n               CASE WHEN endpoint.kind = 'daemon'\n                          AND endpoint.status = 'connected'\n                          AND endpoint.connection_lease_expires_at > now()\n                          AND endpoint.revoked_at IS NULL\n                          AND observation.connection_generation\n                              = endpoint.connection_generation\n                          AND observation.last_seen_at IS NOT NULL\n                    THEN endpoint.connection_generation END AS connection_generation,\n               ($7::uuid IS NULL OR compute_pool.id = $7) AS \"policy_eligible!\",\n               binding.materialized_path,\n               CASE WHEN binding.binding_kind = 'repository_root'\n                    THEN mount.local_path END AS workspace_sync_root\n        FROM context_materialization_bindings binding\n        JOIN compute_endpoints endpoint ON endpoint.id = binding.compute_endpoint_id\n        JOIN compute_pools compute_pool\n          ON compute_pool.id = endpoint.compute_pool_id\n         AND compute_pool.lab_id = $4\n         AND (compute_pool.scope = 'lab' OR\n              (compute_pool.scope = 'personal'\n               AND compute_pool.owner_user_id = $5))\n        LEFT JOIN context_materialization_observations observation\n          ON observation.materialization_binding_id = binding.id\n         AND observation.authoring_context_id = binding.authoring_context_id\n        LEFT JOIN compute_endpoint_repository_mounts mount\n          ON mount.workspace_id = binding.workspace_id\n         AND mount.compute_endpoint_id = binding.compute_endpoint_id\n        WHERE binding.authoring_context_id = $1 AND binding.workspace_id = $2\n          AND endpoint.kind = 'daemon'\n          AND binding.binding_state = 'active' AND binding.released_at IS NULL\n          AND ($3::uuid IS NULL OR binding.id = $3)\n        ORDER BY (binding.compute_endpoint_id = $6) DESC NULLS LAST,\n                 (endpoint.kind = 'daemon'\n                  AND endpoint.status = 'connected'\n                  AND endpoint.connection_lease_expires_at > now()\n                  AND endpoint.revoked_at IS NULL) DESC,\n                 binding.bound_at ASC,\n                 binding.id ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "observed_head_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "observed_is_dirty!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "materialization_binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "binding_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "host_compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "live_endpoint_connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "policy_eligible!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "materialized_path",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "workspace_sync_root",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      null,
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      false,
+      null
+    ]
+  },
+  "hash": "2f133636d6df3dca0930702271dc0a6140f39926c1b886b2934fe2c224884e9d"
+}

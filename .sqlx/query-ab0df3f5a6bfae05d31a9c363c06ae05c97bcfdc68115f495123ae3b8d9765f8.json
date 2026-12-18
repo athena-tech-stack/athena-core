@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE artifact_uploads\n        SET execution_output_id = $2\n        WHERE id = $1 AND status = 'finalized' AND artifact_id IS NULL\n          AND (execution_output_id IS NULL OR execution_output_id = $2)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ab0df3f5a6bfae05d31a9c363c06ae05c97bcfdc68115f495123ae3b8d9765f8"
+}

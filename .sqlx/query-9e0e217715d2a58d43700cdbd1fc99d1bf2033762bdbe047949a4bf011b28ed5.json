@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE managed_artifact_blobs\n            SET ref_count = $3::int4, gc_pending_at = NULL,\n                gc_claim_id = NULL, gc_claim_expires_at = NULL, updated_at = now()\n            WHERE lab_id = $1 AND content_hash = $2 AND gc_claim_id = $4\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9e0e217715d2a58d43700cdbd1fc99d1bf2033762bdbe047949a4bf011b28ed5"
+}

@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT artifact.id, artifact.content_hash, artifact.source_kind\n        FROM artifacts artifact\n        WHERE artifact.lab_id = $1 AND artifact.run_id IS NOT NULL\n          AND ($2::uuid[] IS NULL OR artifact.id = ANY($2))\n          AND NOT EXISTS (SELECT 1 FROM runs WHERE id = artifact.run_id)\n          AND NOT EXISTS (\n              SELECT 1 FROM run_artifact_scope scope JOIN runs ON runs.id = scope.run_id\n              WHERE scope.artifact_id = artifact.id)\n          AND NOT EXISTS (\n              SELECT 1 FROM execution_output_references reference\n              JOIN execution_outputs output ON output.id = reference.execution_output_id\n              WHERE reference.artifact_id = artifact.id AND output.deleted_at IS NULL)\n        ORDER BY artifact.id LIMIT 128 FOR UPDATE OF artifact",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "content_hash",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "source_kind",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "a4816f499bb9c4651487cf1dea5202770f82a4859e2337b20cd7f5f4c2002dad"
+}

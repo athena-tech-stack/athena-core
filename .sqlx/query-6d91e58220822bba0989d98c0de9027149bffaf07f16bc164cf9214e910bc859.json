@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT runtime_call_id AS \"runtime_call_id!\",\n               output_name AS \"output_name!\",\n               execution_output_id AS \"execution_output_id!\"\n        FROM runtime_call_outputs\n        WHERE runtime_call_id = ANY($1)\n        ORDER BY runtime_call_id, output_name\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "runtime_call_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "output_name!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "execution_output_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "6d91e58220822bba0989d98c0de9027149bffaf07f16bc164cf9214e910bc859"
+}

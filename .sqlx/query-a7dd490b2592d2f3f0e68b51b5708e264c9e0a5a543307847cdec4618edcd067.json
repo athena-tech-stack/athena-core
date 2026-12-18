@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT count(*) FILTER (WHERE status = 'failed') AS \"failed!\", count(*) FILTER (WHERE status = 'active') AS \"active!\" FROM session_attachment_mutation_claims WHERE attachment_id = $1 AND operation_kind = 'attachment_initialization') SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a7dd490b2592d2f3f0e68b51b5708e264c9e0a5a543307847cdec4618edcd067"
+}

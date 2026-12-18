@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_endpoint_backends (id, compute_endpoint_id, backend, status, last_heartbeat_at) VALUES ($1, $2, 'process', 'connected', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7d5286c484054811c045dc16311f501a87fde694d50a374fa1fbf9b6a1a14878"
+}

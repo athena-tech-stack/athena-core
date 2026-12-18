@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT session.id, transcript.id FROM session_transcripts transcript JOIN athena_sessions session ON session.id = transcript.session_id WHERE transcript.controller_run_id = $1 AND transcript.ended_at IS NULL AND session.archived_at IS NULL AND session.archive_operation_id IS NULL AND transcript.lifecycle_generation = session.lifecycle_generation ORDER BY session.id ASC, transcript.id ASC) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7179a724d2873c733d8671618fb3dc777a013234184ef07ac18514dae2cb4ae8"
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_endpoints (id, endpoint_instance_id, compute_pool_id, compute_identity_id, kind, machine_id, launch_id, name, status, telemetry_json, connection_owner_id, connection_generation, connection_lease_expires_at) VALUES ($1, $1, $2, $3, 'daemon', $4, $5, 'daemon', 'connected', '{}'::jsonb, $6, 7, $7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5d8c87506ecef6067732eef2a9ffdf7c381ffcaadc9fd7136c37596125ffcb8c"
+}

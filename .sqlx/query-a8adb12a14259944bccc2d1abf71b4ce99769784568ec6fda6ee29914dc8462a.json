@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT transcript_id AS \"transcript_id?\", target_resolved FROM gate_wake_targets WHERE gate_id = $1 AND action_index = 0) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a8adb12a14259944bccc2d1abf71b4ce99769784568ec6fda6ee29914dc8462a"
+}

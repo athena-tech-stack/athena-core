@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT bootstrap_key AS \"bootstrap_key!\" FROM inference_connections WHERE scope = 'installation' AND is_active ORDER BY bootstrap_key",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "bootstrap_key!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "82cacd61abf26a0d33df087001a311b46ad8856108cd5b52a9652a9cfcecfde8"
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (SELECT count(*) FROM models WHERE is_active) + (SELECT count(*) FROM inference_connections WHERE is_active) + (SELECT count(*) FROM model_routes WHERE is_active) AS \"count!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3f71ad7029ee3d3f4d401c25176f4dce1e2a0fa2f74c134bfa3fa1e4cec34ef0"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO published_branch_heads (id, lab_id, repo_id, branch_name, commit_sha)\n         VALUES ($1, $2, $3, 'main', $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ab1d411e674dcfc3e771b30717667b127f003ba396e29a3d9a5ad96ecd1939b2"
+}

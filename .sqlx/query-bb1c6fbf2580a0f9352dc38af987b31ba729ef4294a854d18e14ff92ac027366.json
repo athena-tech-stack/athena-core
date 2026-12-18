@@ -1,0 +1,107 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.id, transcript.session_id, transcript.parent_agent_id,\n                a.status AS \"status!\", a.activity AS \"activity?\", a.active_tools AS \"active_tools!\",\n                transcript.model_route_id, transcript.thinking,\n                transcript.authority_kind, transcript.authority_role, transcript.authority_custom_role_id,\n                transcript.memory_namespaces, transcript.created_at, transcript.ended_at\n         FROM session_transcripts transcript\n         JOIN agent_activity a ON a.id = transcript.id\n         JOIN athena_sessions session ON session.id = transcript.session_id\n         WHERE transcript.session_id = $1\n           AND (\n             ($7::uuid IS NOT NULL AND (transcript.id = $7 OR transcript.parent_agent_id = $7))\n             OR ($7 IS NULL AND (transcript.user_id = $2 OR ($6 AND EXISTS (\n                WITH RECURSIVE path AS (\n                  SELECT transcript.parent_agent_id, transcript.controller_run_id, 0 AS depth\n                  UNION ALL\n                  SELECT p.parent_agent_id, p.controller_run_id, path.depth + 1\n                  FROM path JOIN session_transcripts p ON p.id = path.parent_agent_id WHERE path.depth < $8\n                ) SELECT 1 FROM path WHERE parent_agent_id IS NULL AND controller_run_id IS NOT NULL\n             ))))\n           )\n           AND transcript.ended_at IS NULL AND (transcript.visible OR $6 OR $7::uuid IS NOT NULL)\n           AND transcript.lifecycle_generation = session.lifecycle_generation\n           AND session.archived_at IS NULL AND session.archive_operation_id IS NULL\n           AND ($3::timestamptz IS NULL\n                OR (transcript.created_at, transcript.id) < ($3, $4))\n         ORDER BY transcript.created_at DESC, transcript.id DESC LIMIT $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_agent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "status!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "activity?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "active_tools!",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 6,
+        "name": "model_route_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "thinking",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "authority_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "authority_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "authority_custom_role_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 11,
+        "name": "memory_namespaces",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 12,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 13,
+        "name": "ended_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz",
+        "Uuid",
+        "Int8",
+        "Bool",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "bb1c6fbf2580a0f9352dc38af987b31ba729ef4294a854d18e14ff92ac027366"
+}

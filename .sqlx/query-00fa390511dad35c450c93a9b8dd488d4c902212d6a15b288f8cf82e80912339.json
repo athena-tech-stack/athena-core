@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations observation SET observed_head_sha = $4, observed_is_dirty = false, last_seen_at = now(), updated_at = now() FROM context_materialization_bindings binding WHERE observation.materialization_binding_id = $1 AND observation.authoring_context_id = $2 AND binding.id = observation.materialization_binding_id AND binding.authoring_context_id = observation.authoring_context_id AND binding.workspace_id = $3 AND binding.binding_state = 'active' AND binding.released_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "00fa390511dad35c450c93a9b8dd488d4c902212d6a15b288f8cf82e80912339"
+}

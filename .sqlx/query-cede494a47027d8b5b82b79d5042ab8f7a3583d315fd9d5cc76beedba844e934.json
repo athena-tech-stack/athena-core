@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT endpoint.id, endpoint.compute_pool_id, endpoint.compute_identity_id, endpoint.enrolled_by_user_id, compute_pool.lab_id, lab.team_id, endpoint.kind, endpoint.machine_id, endpoint.name, endpoint.status, endpoint.worker_limit, endpoint.telemetry_json, endpoint.connected_at, endpoint.reservation_expires_at, endpoint.last_heartbeat_at, endpoint.disconnected_at, endpoint.revoked_at, endpoint.connection_owner_id, endpoint.connection_generation, endpoint.connection_lease_expires_at, endpoint.created_at FROM compute_endpoints endpoint JOIN compute_pools compute_pool ON compute_pool.id = endpoint.compute_pool_id JOIN labs lab ON lab.id = compute_pool.lab_id WHERE endpoint.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "cede494a47027d8b5b82b79d5042ab8f7a3583d315fd9d5cc76beedba844e934"
+}

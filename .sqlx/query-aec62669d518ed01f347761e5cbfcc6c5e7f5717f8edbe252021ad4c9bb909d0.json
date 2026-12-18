@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_user_states (id, session_id, user_id, created_at, updated_at, last_activity) VALUES ($1, $2, $3, now(), now(), now()) ON CONFLICT (session_id, user_id) DO UPDATE SET updated_at = now(), last_activity = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "aec62669d518ed01f347761e5cbfcc6c5e7f5717f8edbe252021ad4c9bb909d0"
+}

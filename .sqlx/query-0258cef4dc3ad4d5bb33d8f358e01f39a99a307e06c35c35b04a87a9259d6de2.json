@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET display_name = 'JJ' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0258cef4dc3ad4d5bb33d8f358e01f39a99a307e06c35c35b04a87a9259d6de2"
+}

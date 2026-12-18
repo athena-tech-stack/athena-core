@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT requests_per_minute, tokens_per_minute, scheduler FROM inference_quota_pools WHERE key = 'stable-quota'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "requests_per_minute",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "tokens_per_minute",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "scheduler",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "0478bc570cb769fd2d95e666c890c2904804e4a93033bb4372358b49e6e01a0f"
+}

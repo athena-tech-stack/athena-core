@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, turn_index, phase FROM session_turns WHERE transcript_id = $1 ORDER BY turn_index DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "turn_index",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "phase",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "937e9c891e333df7a829c59c24cc019b9615de4215aa357f2499c90765f5134c"
+}

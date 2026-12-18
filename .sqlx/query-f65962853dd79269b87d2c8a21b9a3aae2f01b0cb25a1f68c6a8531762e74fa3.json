@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE lab_members SET role = 'viewer' WHERE lab_id = $1 AND user_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f65962853dd79269b87d2c8a21b9a3aae2f01b0cb25a1f68c6a8531762e74fa3"
+}

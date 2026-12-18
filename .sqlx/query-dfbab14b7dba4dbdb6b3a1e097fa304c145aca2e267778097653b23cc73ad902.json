@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH output AS (\n            INSERT INTO execution_outputs (\n                id, owner_kind, lab_id, run_id, node_id, output_name, resolution_origin,\n                output_generation_id, value, tags, output_metadata, deleted_at\n            ) VALUES ($1, 'run', $2, $3, '__workflow__', $4, $5, $6, $7, '[]', '{}',\n                      CASE WHEN $8 THEN now() END)\n            RETURNING id\n        )\n        INSERT INTO execution_output_references (execution_output_id, path, artifact_id)\n        SELECT id, '/first', $9::uuid FROM output\n        UNION ALL SELECT id, '/second', $9::uuid FROM output\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Jsonb",
+        "Bool",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dfbab14b7dba4dbdb6b3a1e097fa304c145aca2e267778097653b23cc73ad902"
+}

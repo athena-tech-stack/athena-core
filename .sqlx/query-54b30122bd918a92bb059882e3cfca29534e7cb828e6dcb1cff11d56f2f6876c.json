@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE kubernetes_dispatches SET job_uid = $2, cleanup_completed_at = CASE WHEN job_uid IS DISTINCT FROM $2 THEN NULL ELSE cleanup_completed_at END WHERE dispatch_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "54b30122bd918a92bb059882e3cfca29534e7cb828e6dcb1cff11d56f2f6876c"
+}

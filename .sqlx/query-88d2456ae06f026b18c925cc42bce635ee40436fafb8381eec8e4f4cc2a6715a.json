@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            DELETE FROM core_control_idempotency_keys\n            WHERE request_id = $1\n              AND command_kind = 'launch_run'\n              AND command_scope = $2\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "88d2456ae06f026b18c925cc42bce635ee40436fafb8381eec8e4f4cc2a6715a"
+}

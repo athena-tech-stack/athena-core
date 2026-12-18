@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE core_control_idempotency_keys\n            SET run_id = NULL, result = $4\n            WHERE request_id = $1\n              AND command_kind = 'launch_run'\n              AND command_scope = $2\n              AND run_id = $3\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "83e0a6b6355dd62c62aef97007d2e27f7e7692f5af11100556a1fd3a38ec75f7"
+}

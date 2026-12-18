@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.id FROM session_transcripts transcript JOIN athena_sessions session ON session.id = transcript.session_id WHERE transcript.id = $1 AND transcript.session_id = $2 AND transcript.user_id = $3 AND transcript.ended_at IS NULL AND transcript.lifecycle_generation = session.lifecycle_generation FOR UPDATE OF transcript",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "57724180527a64ade91ebf237f6bbf8b86f23c29a666643aba2f78cc5a2c2471"
+}

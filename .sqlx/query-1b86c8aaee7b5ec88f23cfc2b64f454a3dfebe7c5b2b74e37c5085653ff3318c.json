@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding.id FROM context_materialization_bindings binding WHERE binding.id = $1 AND binding.authoring_context_id = $2 AND binding.compute_endpoint_id = $3 AND binding.workspace_id = $4 AND binding.binding_kind = $5 AND binding.materialized_path = $6 AND binding.binding_state = 'active' AND binding.released_at IS NULL FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "1b86c8aaee7b5ec88f23cfc2b64f454a3dfebe7c5b2b74e37c5085653ff3318c"
+}

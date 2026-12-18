@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id AS \"id!\"\n        FROM code_bundle_uploads\n        WHERE lab_id = $1 AND expected_content_hash = $2 AND id <> $3\n          AND status IN ('pending', 'promoting', 'abandoning')\n        ORDER BY id\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "eeea12ef7404bacb1196c8f822a0d6b12865a1ede91e7c0591a2659b6499aac8"
+}

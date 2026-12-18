@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package athena.value.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// BlobRef is an opaque identity for immutable stored bytes. It deliberately
+// excludes object-store keys, filesystem paths, and signed URLs.
+message BlobRef {
+  string blob_id = 1;
+  string content_digest = 2;
+  uint64 size_bytes = 3;
+  optional string media_type = 4;
+  optional string codec = 5;
+}
+
+// ArtifactRef identifies a durable user-visible resource. Artifact identity is
+// distinct from both its optional blob-backed content and the execution output
+// occurrence that may have produced it.
+message ArtifactRef {
+  string artifact_id = 1;
+  reserved 2;
+  reserved "schema_type";
+  optional string name = 3;
+  optional string external_uri = 4;
+  optional BlobRef content = 5;
+}
+
+// TransferHeader is one header required when exercising a transfer
+// capability.
+message TransferHeader {
+  string name = 1;
+  string value = 2;
+}
+
+// TransferCapability is a short-lived authorization to move bulk bytes. It is
+// acquired separately and is never embedded in durable BlobRef, ArtifactRef,
+// Value, or ExecutionOutput messages.
+message TransferCapability {
+  string url = 1;
+  repeated TransferHeader headers = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}

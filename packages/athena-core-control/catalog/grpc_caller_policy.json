@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "callers": [
+    {
+      "id": "human",
+      "label": "Human"
+    },
+    {
+      "id": "mcp_repl",
+      "label": "MCP (`athena_python`)"
+    },
+    {
+      "id": "api_credential",
+      "label": "API Key"
+    },
+    {
+      "id": "block_action",
+      "label": "Block (`ctx.athena`)"
+    },
+    {
+      "id": "managed_agent",
+      "label": "Managed Agent (`athena_python`)"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "run_service",
+      "label": "Runs, Workflows, Metrics, Artifacts, Gates & Notes",
+      "sdk_managers": "`runs` (including gates), `metrics`, `artifacts`, `notes`",
+      "grpc_service": "athena.run.v1.RunService",
+      "policy": {
+        "human": "allow",
+        "mcp_repl": "allow",
+        "api_credential": "allow",
+        "block_action": "allow",
+        "managed_agent": "allow"
+      }
+    },
+    {
+      "id": "run_event_service",
+      "label": "Run Events & Live Streams",
+      "sdk_managers": "`runs` (events)",
+      "grpc_service": "athena.run.v1.RunEventService",
+      "policy": {
+        "human": "allow",
+        "mcp_repl": "allow",
+        "api_credential": "allow",
+        "block_action": "allow",
+        "managed_agent": "allow"
+      }
+    },
+    {
+      "id": "run_profile_service",
+      "label": "Run Profiles",
+      "sdk_managers": "`run_profiles`",
+      "grpc_service": "athena.run.v1.RunProfileService",
+      "policy": {
+        "human": "allow",
+        "mcp_repl": "allow",
+        "api_credential": "allow",
+        "block_action": "allow",
+        "managed_agent": "allow"
+      }
+    },
+    {
+      "id": "repo_service",
+      "label": "Repositories & Branches",
+      "sdk_managers": "`repos`",
+      "grpc_service": "athena.session.v1.RepoService",
+      "policy": {
+        "human": "allow",
+        "mcp_repl": "allow",
+        "api_credential": "allow",
+        "block_action": "allow",
+        "managed_agent": "allow"
+      }
+    },
+    {
+      "id": "session_service",
+      "label": "Sessions & Attachments",
+      "sdk_managers": "`sessions`",
+      "grpc_service": "athena.session.v1.SessionService",
+      "policy": {
+        "human": "allow",
+        "mcp_repl": "allow",
+        "api_credential": "allow",
+        "block_action": "allow",
+        "managed_agent": "allow"
+      }
+    },
+    {
+      "id": "agent_service",
+      "label": "Agents, Turns & Approvals",
+      "sdk_managers": "`agents`, `session.agents`",
+      "grpc_service": "athena.session.v1.AgentService",
+      "policy": {
+        "human": "allow",
+        "mcp_repl": "allow",
+        "api_credential": "allow",
+        "block_action": "allow",
+        "managed_agent": "allow"
+      }
+    },
+    {
+      "id": "inference_service",
+      "label": "Model Provider Connections",
+      "sdk_managers": "`inference`",
+      "grpc_service": "athena.session.v1.InferenceService",
+      "policy": {
+        "human": "allow",
+        "mcp_repl": "deny",
+        "api_credential": "allow",
+        "block_action": "allow",
+        "managed_agent": "deny"
+      },
+      "deny_reason": "Managed Agents and MCP Python kernels cannot register or disable model provider connections."
+    }
+  ]
+}

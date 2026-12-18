@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO gate_firings (\n            id,\n            gate_id,\n            trigger_event_id,\n            trigger_run_sequence,\n            budget_before,\n            budget_after\n        )\n        VALUES ($1, $2, $3, $4, $5, $6)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a0e71d041e7a2d082c1c2e07d6563d6f7f20e1d6fc272fac90424b9a12c5c8e8"
+}

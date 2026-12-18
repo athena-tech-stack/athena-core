@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO model_routes (id, model_id, inference_connection_id, bootstrap_key, adapter, is_active, sort_order, created_at, updated_at) VALUES ($1, $2, $3, $4, 'openai_chat_completions', true, 10000, now(), now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "92be26c623c7da1048491a57a6420ac9f774ffee0d8534c78ef3c90d7969c776"
+}

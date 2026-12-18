@@ -1,0 +1,58 @@
+{{- $hosted := eq .Values.edition "hosted" -}}
+{{- if or $hosted .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "athena.fullname" . }}
+  labels:
+    {{- include "athena.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "athena.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes:
+    - Egress
+    {{- if .Values.networkPolicy.enabled }}
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8000
+    {{- end }}
+  egress:
+    {{- if $hosted }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8,
+                     169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24,
+                     192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24,
+                     203.0.113.0/24, 224.0.0.0/4, 240.0.0.0/4]
+        - ipBlock:
+            cidr: "2000::/3"
+            except: ["2001::/23", "2001:db8::/32", "2002::/16", "3fff::/20"]
+    - to:
+        - ipBlock: {cidr: 169.254.20.10/32}
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    # Workload Identity for the edge and the Cloud SQL Auth Proxy.
+    - to:
+        - ipBlock: {cidr: 169.254.169.254/32}
+      ports:
+        - {protocol: TCP, port: 80}
+        - {protocol: TCP, port: 8080}
+    - to:
+        - ipBlock:
+            cidr: {{ printf "%s/32" (required "cloudSqlProxy.privateAddress is required for Hosted egress" .Values.cloudSqlProxy.privateAddress) | quote }}
+      ports:
+        - {protocol: TCP, port: 3307}
+    {{- else }}
+    - {}
+    {{- end }}
+{{- end }}

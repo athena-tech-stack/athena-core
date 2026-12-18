@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package athena.session.v1;
+
+import "athena/execution/v1/attempt.proto";
+import "athena/run/v1/run.proto";
+
+// Message attachments select identities or authored text. Rust admits access
+// and captures display metadata once, in the message transaction.
+message MessagePastedContentInput {
+  string content = 1;
+}
+
+message MessageNodeInput {
+  string attachment_id = 1;
+  string workflow_key = 2;
+  string node_id = 3;
+}
+
+message MessageRunInput {
+  string run_id = 1;
+}
+
+message MessageRunNodeInput {
+  string run_id = 1;
+  string node_id = 2;
+}
+
+message MessageArtifactInput {
+  string artifact_id = 1;
+}
+
+message MessageWorkflowInput {
+  string attachment_id = 1;
+  string workflow_key = 2;
+}
+
+message MessageAttachmentInput {
+  oneof attachment {
+    MessagePastedContentInput pasted_content = 1;
+    MessageNodeInput node = 2;
+    MessageRunInput run = 3;
+    MessageRunNodeInput run_node = 4;
+    MessageArtifactInput artifact = 5;
+    MessageWorkflowInput workflow = 6;
+  }
+}
+
+message MessagePastedContentAttachment {
+  string content = 1;
+  string preview = 2;
+  uint32 line_count = 3;
+  uint32 char_count = 4;
+}
+
+message MessageNodeAttachment {
+  string attachment_id = 1;
+  string workflow_key = 2;
+  string node_id = 3;
+  string label = 4;
+  optional string block_key = 5;
+  optional athena.execution.v1.AttemptStatus status = 6;
+}
+
+message MessageRunNodeAttachment {
+  string run_id = 1;
+  string node_id = 2;
+  optional string label = 3;
+  optional string block_key = 4;
+  optional athena.execution.v1.AttemptStatus status = 5;
+}
+
+message MessageRunAttachment {
+  string run_id = 1;
+  optional string run_name = 2;
+  int64 run_number = 3;
+  athena.run.v1.RunStatus status = 4;
+  optional uint32 node_count = 5;
+  optional string error_message = 6;
+  optional string failed_node = 7;
+}
+
+message MessageArtifactAttachment {
+  string artifact_id = 1;
+  string artifact_name = 2;
+  optional string content_hash = 3;
+  optional uint64 size_bytes = 4;
+  optional string node_id = 5;
+  optional string run_id = 6;
+}
+
+message MessageWorkflowAttachment {
+  string attachment_id = 1;
+  string workflow_key = 2;
+  string workflow_name = 3;
+  uint32 node_count = 4;
+}
+
+// Immutable, authorized attachment presentation. It never grants resource access.
+message MessageAttachment {
+  oneof attachment {
+    MessagePastedContentAttachment pasted_content = 1;
+    MessageNodeAttachment node = 2;
+    MessageRunAttachment run = 3;
+    MessageRunNodeAttachment run_node = 4;
+    MessageArtifactAttachment artifact = 5;
+    MessageWorkflowAttachment workflow = 6;
+  }
+}

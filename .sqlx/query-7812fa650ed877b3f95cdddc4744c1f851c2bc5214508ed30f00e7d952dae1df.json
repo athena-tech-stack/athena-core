@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT execution_attempts.run_id AS \"run_id!\",\n               execution_attempts.node_id AS \"node_id!\",\n               execution_attempts.attempt_number AS \"attempt_number!\",\n               execution_attempts.status AS \"status!\",\n               runs.lab_id AS \"lab_id!\",\n               execution_attempts.node_environment AS \"node_environment\"\n        FROM execution_attempts\n        JOIN runs ON runs.id = execution_attempts.run_id\n        WHERE execution_attempts.id = $1\n        FOR UPDATE OF execution_attempts, runs\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "node_id!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "attempt_number!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "lab_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "node_environment",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "7812fa650ed877b3f95cdddc4744c1f851c2bc5214508ed30f00e7d952dae1df"
+}

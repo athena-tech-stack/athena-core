@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT endpoint.compute_pool_id, endpoint.id AS compute_endpoint_id, backend.backend, endpoint.connection_generation, endpoint.status AS endpoint_status, backend.status AS backend_status, endpoint.worker_limit, backend.lane_limit FROM compute_endpoint_backends backend JOIN compute_endpoints endpoint ON endpoint.id = backend.compute_endpoint_id WHERE backend.id = $1 FOR SHARE OF endpoint, backend",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "backend",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "endpoint_status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "backend_status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "worker_limit",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "lane_limit",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "166885ef1bbba883b5aef2272f8f12206f4887a1d0f41b76d55c870cd54a1d58"
+}

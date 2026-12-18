@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET kubernetes_config = jsonb_set(kubernetes_config, '{workers,env,0,value}', '\"updated\"'::jsonb) WHERE id=$1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4f2bbb0290eb696bc808b967795a1c23e9366e4ae81f66d0b2b7e91a511317e3"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT plan.id\n        FROM runs\n        JOIN compiled_execution_plans plan ON plan.run_id = runs.id\n        WHERE runs.id = $1\n        FOR UPDATE OF runs, plan\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9f985d8f9c6ba1e9ff35a95046b2c64c713b69c2d6607f090b80d4c5836fd804"
+}

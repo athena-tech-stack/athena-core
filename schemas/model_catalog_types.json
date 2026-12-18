@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ModelCatalogTypes",
+  "$defs": {
+    "RouteModel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "model_key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "model_key",
+        "name",
+        "label",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "RouteConnection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "UnavailableReason": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "short_label": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "required_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "short_label",
+        "detail",
+        "required_action"
+      ],
+      "additionalProperties": false
+    },
+    "Route": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "model": {
+          "$ref": "#/$defs/RouteModel"
+        },
+        "connection": {
+          "$ref": "#/$defs/RouteConnection"
+        },
+        "display_label": {
+          "type": "string"
+        },
+        "selectable": {
+          "type": "boolean"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UnavailableReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "thinking_options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RouteThinkingChoice"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "connection",
+        "display_label",
+        "selectable",
+        "unavailable_reason",
+        "thinking_options"
+      ],
+      "additionalProperties": false
+    },
+    "Model": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "model_key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context_window_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "auto_compact_input_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Route"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "model_key",
+        "name",
+        "label",
+        "description",
+        "context_window_tokens",
+        "auto_compact_input_tokens",
+        "scope",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "ConnectionRoute": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "model": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "model_key": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "model_key",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "adapter": {
+          "type": "string"
+        },
+        "thinking_options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RouteThinkingChoice"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "adapter",
+        "thinking_options"
+      ],
+      "additionalProperties": false
+    },
+    "Connection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "endpoint_url": {
+          "type": "string"
+        },
+        "auth_mode": {
+          "type": "string"
+        },
+        "auth_header_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "credential_configured": {
+          "type": "boolean"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "last_used_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "read_only": {
+          "type": "boolean"
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConnectionRoute"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "scope",
+        "auth_mode",
+        "auth_header_name",
+        "credential_configured",
+        "is_active",
+        "last_used_at",
+        "read_only",
+        "routes"
+      ],
+      "additionalProperties": false
+    },
+    "ModelOutput": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Model"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "models": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Model"
+              }
+            }
+          },
+          "required": [
+            "models"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "disabled": {
+              "const": true
+            }
+          },
+          "required": [
+            "model_id",
+            "disabled"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ConnectionOutput": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Connection"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "connections": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Connection"
+              }
+            }
+          },
+          "required": [
+            "connections"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "connection_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "disabled": {
+              "const": true
+            }
+          },
+          "required": [
+            "connection_id",
+            "disabled"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "connection_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "model_route_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "thinking_options": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RouteThinkingChoice"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "connection_id",
+            "model_route_id",
+            "thinking_options"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

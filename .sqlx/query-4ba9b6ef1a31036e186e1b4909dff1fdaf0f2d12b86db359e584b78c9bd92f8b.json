@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE usage_ledger SET usage_budget_status = 'pending', usage_budget_claimed_at = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4ba9b6ef1a31036e186e1b4909dff1fdaf0f2d12b86db359e584b78c9bd92f8b"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT endpoint.id FROM compute_endpoint_repository_mounts mount JOIN compute_endpoints endpoint ON endpoint.id = mount.compute_endpoint_id JOIN compute_pools pool ON pool.id = endpoint.compute_pool_id WHERE mount.workspace_id = $1 AND pool.lab_id = $2 AND endpoint.kind = 'daemon' AND endpoint.revoked_at IS NULL AND (pool.scope = 'lab' OR (pool.scope = 'personal' AND pool.owner_user_id = $3)) ORDER BY CASE WHEN pool.scope = 'personal' THEN 0 ELSE 1 END, endpoint.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "48bf3a96c1dd1bb34932cc108e209b31aec8f67da1eec7b768f30c879b749cf8"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_events (id, transcript_id, seq, kind, payload, created_at) VALUES ($1, $2, 1, 'user_message', $3, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "54bbe7e279ac6d6798196a1273d6af89f201c9cd296be5ab8e5f1a01749fa48d"
+}

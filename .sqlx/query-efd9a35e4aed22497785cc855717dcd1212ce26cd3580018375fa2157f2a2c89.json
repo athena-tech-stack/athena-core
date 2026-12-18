@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT latest.status FROM (\n                SELECT DISTINCT ON (node_id) status FROM execution_attempts\n                WHERE run_id = $1 ORDER BY node_id, attempt_number DESC\n            ) latest",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "efd9a35e4aed22497785cc855717dcd1212ce26cd3580018375fa2157f2a2c89"
+}

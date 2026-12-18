@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations SET last_discovered_sha = $3, last_seen_at = $4, updated_at = $4 WHERE materialization_binding_id = $1 AND authoring_context_id = $2 AND observed_head_sha = $3 AND observed_is_dirty = false",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "32c103cac70eb6cd50880a7bf702ead1abf2878bb64b1de6a555a3b43390c2b6"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_credentials SET revoked_at = now() WHERE compute_endpoint_id = $1 AND revoked_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "11ff4e563c37cce2391d133ccdcaedd1d74e1828bf226fe924b28fe02e9f5520"
+}

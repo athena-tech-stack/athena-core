@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS( SELECT 1 FROM session_directives source WHERE source.id = $2 AND source.transcript_id = $1 AND source.kind != 'interrupt' AND source.status = 'processing' AND NOT EXISTS ( SELECT 1 FROM session_directives interrupt WHERE interrupt.transcript_id = source.transcript_id AND interrupt.kind = 'interrupt' AND interrupt.status IN ('pending', 'processing') ) ) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9a84e81b2597edbe708f0c8fdf4c7339123dc2e9f3286fe13c802e835290b1fa"
+}

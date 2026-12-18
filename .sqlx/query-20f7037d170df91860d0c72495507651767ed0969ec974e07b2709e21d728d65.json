@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT attachment.seed_branch_name, attachment.seed_commit_sha, context.branch_name, context.seed_branch_name FROM session_attachments attachment JOIN authoring_contexts context ON context.id = attachment.selected_authoring_context_id WHERE attachment.session_id = $1 AND attachment.user_id = $2) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "20f7037d170df91860d0c72495507651767ed0969ec974e07b2709e21d728d65"
+}

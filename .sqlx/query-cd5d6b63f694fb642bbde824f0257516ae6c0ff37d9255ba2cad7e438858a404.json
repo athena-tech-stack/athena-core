@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET materialized_node = '\"invalid execution payload\"'::jsonb WHERE run_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cd5d6b63f694fb642bbde824f0257516ae6c0ff37d9255ba2cad7e438858a404"
+}

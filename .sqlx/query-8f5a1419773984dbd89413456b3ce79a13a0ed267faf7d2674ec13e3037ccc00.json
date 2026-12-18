@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM compute_endpoints endpoint JOIN authoring_contexts context ON context.id = $2 WHERE endpoint.id = $1 AND context.id = $2 AND endpoint.connection_generation = $3 AND ($4::uuid IS NULL OR EXISTS (SELECT 1 FROM context_materialization_bindings binding WHERE binding.id = $4 AND binding.authoring_context_id = context.id AND binding.compute_endpoint_id = endpoint.id AND binding.binding_state = 'active' AND binding.released_at IS NULL))) AS \"valid!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "valid!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "8f5a1419773984dbd89413456b3ce79a13a0ed267faf7d2674ec13e3037ccc00"
+}

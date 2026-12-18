@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE runtime_calls\n                SET cancel_requested_at = now(),\n                    version = version + 1,\n                    updated_at = now()\n                WHERE id = $1\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c5f270168d89fb8f173e57af3acc8defdb702bc1fc76e303ef59c3efd87cda32"
+}

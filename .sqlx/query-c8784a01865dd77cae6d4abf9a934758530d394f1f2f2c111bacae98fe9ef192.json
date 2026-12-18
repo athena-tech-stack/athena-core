@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT directive.status, directive.turn_owner_directive_id, (SELECT count(*) FROM session_transcript_items item WHERE item.transcript_id = directive.transcript_id AND item.source_event_id = $2 AND item.visible_to_model) FROM session_directives directive WHERE directive.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c8784a01865dd77cae6d4abf9a934758530d394f1f2f2c111bacae98fe9ef192"
+}

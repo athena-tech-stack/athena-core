@@ -1,0 +1,374 @@
+syntax = "proto3";
+
+package athena.session.v1;
+
+import "athena/common/v1/inference.proto";
+import "athena/common/v1/permissions.proto";
+import "athena/session/v1/message.proto";
+import "athena/value/v1/value.proto";
+import "google/protobuf/timestamp.proto";
+
+// AgentTurnStatus is the receipt-scoped state returned by WaitForTurn.
+enum AgentTurnStatus {
+  AGENT_TURN_STATUS_UNSPECIFIED = 0;
+  AGENT_TURN_STATUS_COMPLETED = 1;
+  AGENT_TURN_STATUS_FAILED = 2;
+  AGENT_TURN_STATUS_INTERRUPTED = 3;
+  AGENT_TURN_STATUS_WAITING_FOR_APPROVAL = 4;
+  AGENT_TURN_STATUS_WAITING_FOR_INPUT = 5;
+}
+
+// AgentItemPageAnchor selects the edge used only to bootstrap the first
+// snapshot-consistent page. Every returned page is chronological. BEGINNING
+// continuations move newer; LATEST continuations move older. The anchor is
+// bound into every opaque continuation token.
+enum AgentItemPageAnchor {
+  // Unspecified preserves the canonical whole-Agent iteration default:
+  // BEGINNING.
+  AGENT_ITEM_PAGE_ANCHOR_UNSPECIFIED = 0;
+  AGENT_ITEM_PAGE_ANCHOR_BEGINNING = 1;
+  AGENT_ITEM_PAGE_ANCHOR_LATEST = 2;
+}
+
+// AgentApprovalRequestKind is the closed public approval presentation family.
+enum AgentApprovalRequestKind {
+  AGENT_APPROVAL_REQUEST_KIND_UNSPECIFIED = 0;
+  AGENT_APPROVAL_REQUEST_KIND_COMMAND = 1;
+  AGENT_APPROVAL_REQUEST_KIND_FILE_CHANGE = 2;
+  AGENT_APPROVAL_REQUEST_KIND_TOOL = 3;
+}
+
+// Agent is one authenticated principal's managed runtime within a shared Session.
+// Its durable transcript is history, not a separate public runtime resource.
+// Ordinary Agents are owner-private; exact controller provenance additionally
+// permits read-only lab observation through the corresponding Run/node. The
+// exact model route is pinned when the Agent is created or changed; mutable
+// installation and lab defaults are never stored as Agent identity.
+message Agent {
+  string id = 1;
+  string session_id = 2;
+  reserved 3, 4;
+  reserved "provider", "model";
+  // Configured on this Agent.
+  athena.common.v1.AgentApprovalMode approval_mode = 5;
+  // Servers emit timestamps truncated to microsecond precision.
+  google.protobuf.Timestamp created_at = 6;
+  string model_route_id = 7;
+  // Present while this exact Agent is closed. Closed Agents remain available to
+  // GetAgent and ListAgentItems but are excluded from active collection listing.
+  optional google.protobuf.Timestamp closed_at = 8;
+  athena.common.v1.ThinkingChoice thinking = 9;
+  athena.common.v1.AgentAuthority authority = 10;
+  reserved 11;
+  // Absent grants all namespaces. A present empty list grants no memory.
+  athena.common.v1.MemoryNamespaces memory_namespaces = 12;
+  optional string parent_agent_id = 13;
+  string status = 14;
+  // Observed work on a live driver, absent between tasks.
+  optional string activity = 15;
+  repeated string active_tools = 16;
+  // Strictest mode across this Agent and its ancestors at read time.
+  athena.common.v1.AgentApprovalMode effective_approval_mode = 17;
+}
+
+// An immediate relative carries identity and activity only.
+message AgentRelative {
+  string id = 1;
+  string session_id = 2;
+  optional string parent_agent_id = 3;
+  string display_name = 4;
+  string status = 5;
+  uint32 pending_count = 6;
+  optional string activity = 7;
+  repeated string active_tools = 8;
+  uint32 ordinal = 9;
+  optional string starter_preview = 10;
+}
+
+message AgentContext {
+  Agent current = 1;
+  AgentRelative parent = 2;
+  repeated AgentRelative siblings = 3;
+  repeated AgentRelative children = 4;
+}
+
+// HumanAgentSubmission identifies a direct authenticated customer submission.
+message HumanAgentSubmission {}
+
+// ActionAgentSubmission identifies the exact executing attempt that submitted
+// on behalf of the effective Run principal.
+message ActionAgentSubmission {
+  string run_id = 1;
+  string node_id = 2;
+  string execution_attempt_id = 3;
+}
+
+message ManagedAgentSubmission {
+  string agent_id = 1;
+  string session_id = 2;
+}
+
+// AgentSubmissionOrigin preserves the effective principal and one closed
+// authenticated submission family.
+message AgentSubmissionOrigin {
+  string principal_user_id = 1;
+  oneof source {
+    HumanAgentSubmission human = 2;
+    ActionAgentSubmission action = 3;
+    ManagedAgentSubmission managed_agent = 4;
+  }
+}
+
+// AgentMessageReceipt proves durable acceptance of one exact text submission.
+// id is the durable source directive UUID.
+message AgentMessageReceipt {
+  string id = 1;
+  string agent_id = 2;
+  // Servers emit timestamps truncated to microsecond precision.
+  google.protobuf.Timestamp accepted_at = 3;
+  AgentSubmissionOrigin origin = 4;
+}
+
+// AgentStopReceipt confirms durable acceptance of one exact interruption
+// request. had_active_work is false when the Agent had nothing interruptible at
+// admission time; stop never closes the Agent.
+message AgentStopReceipt {
+  string agent_id = 1;
+  // Servers emit timestamps truncated to microsecond precision.
+  google.protobuf.Timestamp accepted_at = 2;
+  bool had_active_work = 3;
+}
+
+// AgentLifecycleReceipt identifies the exact Agent changed by one synchronous
+// close or resume command. Read the Agent separately for current lifecycle
+// state; an idempotent command replay never masquerades as a fresh resource read.
+message AgentLifecycleReceipt {
+  string agent_id = 1;
+}
+
+// AgentApprovalFileChange is one file affected by a permission request.
+message AgentApprovalFileChange {
+  string path = 1;
+  string kind = 2;
+}
+
+// AgentApprovalRequest is the typed public projection of one pending approval.
+// parameters carries the exact typed tool input only for tool requests.
+message AgentApprovalRequest {
+  string request_id = 1;
+  AgentApprovalRequestKind kind = 2;
+  string summary = 3;
+  optional string reason = 4;
+  optional string tool_name = 5;
+  optional athena.value.v1.Value parameters = 6;
+  repeated string command = 7;
+  optional string cwd = 8;
+  repeated AgentApprovalFileChange file_changes = 9;
+  uint32 ordinal = 10;
+  uint32 total = 11;
+}
+
+// AgentQuestionOption is one selectable answer advertised by the server.
+message AgentQuestionOption {
+  string label = 1;
+  string description = 2;
+}
+
+// AgentQuestion is one fully materialized caller-private question.
+message AgentQuestion {
+  string question_id = 1;
+  string question = 2;
+  string header = 3;
+  repeated AgentQuestionOption options = 4;
+  bool multi_select = 5;
+  bool allow_other = 6;
+  bool secret = 7;
+}
+
+// AgentQuestionRequest is the typed public projection of pending user input.
+message AgentQuestionRequest {
+  string request_id = 1;
+  repeated AgentQuestion questions = 2;
+  uint32 ordinal = 3;
+  uint32 total = 4;
+}
+
+// AgentTurn is the exact submitted receipt's causal outcome. Multiple receipts
+// may resolve to the same optional engine turn_id when input was admitted at an
+// existing tool frontier.
+message AgentTurn {
+  string receipt_id = 1;
+  string agent_id = 2;
+  optional string turn_id = 3;
+  AgentTurnStatus status = 4;
+  // Last visible assistant text of a completed turn, bounded to 2048 characters.
+  optional string final_text = 7;
+  oneof pending_request {
+    AgentApprovalRequest approval = 5;
+    AgentQuestionRequest question = 6;
+  }
+}
+
+// ApproveAgentRequest and RejectAgentRequest are explicit response intents.
+message ApproveAgentRequest {}
+
+message RejectAgentRequest {}
+
+// AgentQuestionAnswerList wraps a multi-select answer for oneof use.
+message AgentQuestionAnswerList {
+  repeated string values = 1;
+}
+
+// AgentQuestionAnswer preserves the single-versus-multiple shape enforced by
+// the stored question.
+message AgentQuestionAnswer {
+  string question_id = 1;
+  oneof answer {
+    string single = 2;
+    AgentQuestionAnswerList multiple = 3;
+  }
+}
+
+// AnswerAgentQuestions carries one complete answer set for a pending request.
+message AnswerAgentQuestions {
+  repeated AgentQuestionAnswer answers = 1;
+}
+
+// AgentRequestResponseReceipt proves durable acceptance of one approval,
+// rejection, or complete answer set without implying the causal turn settled.
+message AgentRequestResponseReceipt {
+  string id = 1;
+  string agent_id = 2;
+  string request_id = 3;
+  // Servers emit timestamps truncated to microsecond precision.
+  google.protobuf.Timestamp accepted_at = 4;
+}
+
+// AgentUserMessage is durable user-visible text plus its exact attachment
+// selections. Empty text remains valid when at least one attachment exists.
+message AgentUserMessage {
+  string text = 1;
+  reserved 2;
+  repeated MessageAttachment attachments = 5;
+  // receipt_id is the durable SendMessage receipt for this exact occurrence.
+  string receipt_id = 3;
+  // idempotency_key is the caller's exact SendMessage operation identity. It
+  // lets a client reconcile durable delivery after an acknowledgement is lost.
+  string idempotency_key = 4;
+  // Authenticated author of a message sent by a managed Agent.
+  AgentMessageSender sender = 6;
+}
+
+message AgentMessageSender {
+  string agent_id = 1;
+  string session_id = 2;
+  optional string display_name = 3;
+}
+
+// AgentAssistantMessage is one durable user-visible assistant text block.
+// Provider replay blocks are persisted separately and never projected through
+// this type.
+message AgentAssistantMessage {
+  string text = 1;
+  // Durable identity of the transient text stream replaced by this item.
+  optional string stream_id = 2;
+}
+
+// AgentToolCall is one durable user-visible tool invocation. call_id is
+// Athena's stable call UUID; provider_call_id is the optional provider token.
+message AgentToolCall {
+  string call_id = 1;
+  optional string provider_call_id = 2;
+  string tool_name = 3;
+  athena.value.v1.Value input = 4;
+  // Current observed call state; occurrence identity and input are immutable.
+  optional string state = 5;
+}
+
+// AgentToolResult is the durable user-visible result for one tool invocation.
+// output is the exact typed projection of the stored response payload.
+message AgentToolResult {
+  string call_id = 1;
+  optional string provider_call_id = 2;
+  string tool_name = 3;
+  string content = 4;
+  bool is_error = 5;
+  athena.value.v1.Value output = 6;
+  string status = 7;
+  // Server-owned navigation target of a successful Run operation, when present.
+  optional string run_target_id = 8;
+}
+
+// AgentApprovalResponse records the durable public decision for one request.
+message AgentApprovalResponse {
+  string request_id = 1;
+  bool approved = 2;
+}
+
+// AgentApprovalInteraction is the closed approval request/response family.
+message AgentApprovalInteraction {
+  oneof interaction {
+    AgentApprovalRequest request = 1;
+    AgentApprovalResponse response = 2;
+  }
+  // Exact invocation and observed lifecycle, even on pages without the tool call.
+  string call_id = 3;
+  string call_state = 4;
+}
+
+// AgentQuestionResponse records public answers only. Question IDs in
+// redacted_question_ids were answered through a secret input and deliberately
+// omit the answer value.
+message AgentQuestionResponse {
+  string request_id = 1;
+  repeated AgentQuestionAnswer answers = 2;
+  repeated string redacted_question_ids = 3;
+  // public_text is the server-owned, already-redacted display projection. It
+  // remains self-contained when a response and its request fall on different
+  // snapshot pages.
+  string public_text = 4;
+}
+
+// AgentInputInteraction is the closed user-input request/response family.
+message AgentInputInteraction {
+  oneof interaction {
+    AgentQuestionRequest request = 1;
+    AgentQuestionResponse response = 2;
+  }
+  // Exact tool invocation that originated this user-input interaction, when
+  // created by a turn tool call (such as request_user_input).
+  optional string call_id = 3;
+  // Current durable resolution, including when the response is on another page.
+  optional string request_state = 4;
+}
+
+// AgentSystemMessage is one durable user-visible server notice.
+message AgentSystemMessage {
+  string text = 1;
+}
+
+// AgentInterrupt records one durable user-requested interruption.
+message AgentInterrupt {
+  optional string reason = 1;
+}
+
+// AgentItem is one immutable, user-visible transcript occurrence. The governed
+// oneof has no generic event or custom-payload escape hatch.
+message AgentItem {
+  string id = 1;
+  string agent_id = 2;
+  uint64 sequence = 3;
+  optional string turn_id = 4;
+  // Servers emit timestamps truncated to microsecond precision.
+  google.protobuf.Timestamp created_at = 5;
+  oneof content {
+    AgentUserMessage user_message = 6;
+    AgentAssistantMessage assistant_message = 7;
+    AgentToolCall tool_call = 8;
+    AgentToolResult tool_result = 9;
+    AgentApprovalInteraction approval = 10;
+    AgentInputInteraction input = 11;
+    AgentSystemMessage system_message = 12;
+    AgentInterrupt interrupt = 13;
+  }
+}

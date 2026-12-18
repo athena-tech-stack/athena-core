@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE gate_firing_actions\n        SET status = $3, result = $4, updated_at = NOW(),\n            webhook_claim_token = NULL, webhook_lease_until = NULL\n        WHERE gate_firing_id = $1 AND action_index = $2\n          AND action = 'webhook' AND status = 'pending' AND webhook_claim_token = $5\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Varchar",
+        "Jsonb",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9f14be750cb0eb400c0c0f667fc62d380979f9e2979a1f73b3f6646a32c20fd0"
+}

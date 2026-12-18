@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE managed_artifact_blobs SET gc_claim_expires_at = now() - interval '1 second' WHERE lab_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e8c5b41bc9283df40197a0fd1bbfdabf832cd2a4c8c640caf1695cf7a5b046a6"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE authoring_contexts SET seed_branch_name = 'release/seed' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ac9a91c8a5ce07ff72b11c6036dcc3c01135f913c5b43395082c141738ed4848"
+}

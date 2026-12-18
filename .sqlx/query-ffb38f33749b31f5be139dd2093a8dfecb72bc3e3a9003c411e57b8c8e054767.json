@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT attempt.runtime_call_id,\n               call.state AS \"state?\",\n               call.cancel_requested_at\n        FROM execution_attempts attempt\n        LEFT JOIN runtime_calls call\n          ON call.id = attempt.runtime_call_id\n        WHERE attempt.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "runtime_call_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "state?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "cancel_requested_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "ffb38f33749b31f5be139dd2093a8dfecb72bc3e3a9003c411e57b8c8e054767"
+}

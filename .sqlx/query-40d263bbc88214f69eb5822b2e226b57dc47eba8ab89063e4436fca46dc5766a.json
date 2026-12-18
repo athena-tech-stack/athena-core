@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT id, lab_id, repo_url, commit_sha, is_dirty, image_spec_hash, fingerprint_mode, image_fingerprint, platform, image_spec, image_uri, image_digest, created_by, created_at FROM image_versions WHERE lab_id = $1 AND repo_url = $2 AND image_spec_hash = $3 AND fingerprint_mode = $4 AND image_fingerprint = $5 AND platform = $6) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "40d263bbc88214f69eb5822b2e226b57dc47eba8ab89063e4436fca46dc5766a"
+}

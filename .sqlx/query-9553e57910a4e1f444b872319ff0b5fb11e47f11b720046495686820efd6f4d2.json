@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT trigger_event_id FROM gate_firings WHERE gate_id = $1 ORDER BY trigger_run_sequence",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "trigger_event_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9553e57910a4e1f444b872319ff0b5fb11e47f11b720046495686820efd6f4d2"
+}

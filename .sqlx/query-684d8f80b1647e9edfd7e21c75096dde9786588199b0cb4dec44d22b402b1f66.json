@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT provider_state_after FROM session_turns WHERE transcript_id = $1 AND provider_state_after IS NOT NULL AND context_generation = ( SELECT context_generation FROM session_transcripts WHERE id = $1 ) AND model_route_id = ( SELECT model_route_id FROM session_transcripts WHERE id = $1 ) ORDER BY turn_index DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "provider_state_after",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "684d8f80b1647e9edfd7e21c75096dde9786588199b0cb4dec44d22b402b1f66"
+}

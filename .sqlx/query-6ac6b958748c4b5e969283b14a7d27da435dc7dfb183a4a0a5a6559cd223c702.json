@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE team_storage_usage SET managed_blob_bytes = 138 WHERE team_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6ac6b958748c4b5e969283b14a7d27da435dc7dfb183a4a0a5a6559cd223c702"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT authoring_compute_pool_id, authoring_pool_version FROM session_user_states WHERE session_id = $1 AND user_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "authoring_compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "authoring_pool_version",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "3fc7b1d4b482362488ed90d30a69dfffe388b72907e35f26bacb972762ae371e"
+}

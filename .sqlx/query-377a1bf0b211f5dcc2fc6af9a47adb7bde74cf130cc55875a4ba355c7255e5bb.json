@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO execution_attempts (\n            id,\n            execution_plan_id,\n            run_id,\n            node_id,\n            parent_node_id,\n            parent_attempt_id,\n            runtime_call_id,\n            attempt_number,\n            status,\n            resolution,\n            materialized_node,\n            placement_backends,\n            execution_backend,\n            queue_timeout_s,\n            priority,\n            system_retry_count,\n            system_retry_limit,\n            runner_reconnect_grace_s,\n            placement_failures,\n            started_at,\n            completed_at,\n            created_at\n        )\n        SELECT $1,\n               parent.execution_plan_id,\n               parent.run_id,\n               $3,\n               parent.node_id,\n               parent.id,\n               $2,\n               1,\n               'succeeded',\n               'executed',\n               parent.materialized_node,\n               '[\"process\"]'::jsonb,\n               'process',\n               86400,\n               5,\n               0,\n               2,\n               60,\n               '[]'::jsonb,\n               now() - interval '30 minutes',\n               now() - interval '30 minutes',\n               now() - interval '30 minutes'\n        FROM execution_attempts AS parent\n        WHERE parent.id = $4\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "377a1bf0b211f5dcc2fc6af9a47adb7bde74cf130cc55875a4ba355c7255e5bb"
+}

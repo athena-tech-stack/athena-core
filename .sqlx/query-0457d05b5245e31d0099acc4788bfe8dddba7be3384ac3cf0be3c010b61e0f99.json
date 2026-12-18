@@ -1,0 +1,140 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_transcripts (id, session_id, user_id, controller_run_id, controller_node_id, visible, lifecycle_generation, ordinal, model_route_id, approval_mode, thinking, authority_kind, authority_role, authority_custom_role_id, owner_credential_id, memory_namespaces, title, starter_preview, status, pending_directive_count, parent_agent_id) SELECT $1, $2, $3, $4, $5, $6, lifecycle_generation, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, 'Empty agent', 'idle', 0, $17 FROM athena_sessions WHERE id = $2 AND archived_at IS NULL AND archive_operation_id IS NULL RETURNING id, session_id, parent_agent_id, controller_run_id, controller_node_id, ordinal, model_route_id, thinking, approval_mode, authority_kind, authority_role, authority_custom_role_id, memory_namespaces, starter_preview, status, pending_directive_count, created_at, ended_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_agent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "controller_run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "controller_node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "ordinal",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "model_route_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "thinking",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "approval_mode",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "authority_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "authority_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 11,
+        "name": "authority_custom_role_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 12,
+        "name": "memory_namespaces",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 13,
+        "name": "starter_preview",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 14,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 15,
+        "name": "pending_directive_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 16,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 17,
+        "name": "ended_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Bool",
+        "Int4",
+        "Uuid",
+        "Varchar",
+        "Jsonb",
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "TextArray",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "0457d05b5245e31d0099acc4788bfe8dddba7be3384ac3cf0be3c010b61e0f99"
+}

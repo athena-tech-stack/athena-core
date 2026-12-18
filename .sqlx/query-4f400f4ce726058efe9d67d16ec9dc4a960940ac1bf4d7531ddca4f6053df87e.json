@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET status = 'archived', ended_at = now(), lifecycle_generation = 2 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4f400f4ce726058efe9d67d16ec9dc4a960940ac1bf4d7531ddca4f6053df87e"
+}

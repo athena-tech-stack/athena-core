@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT run_sequence FROM events WHERE run_id = $1 AND event_type = 'gate' AND payload->>'change' = 'budget_set' ORDER BY run_sequence DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_sequence",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5595d9f2af0a958829774c268e687058529dd259aa7d39569f5311fe0cfe1ad2"
+}

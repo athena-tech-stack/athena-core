@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM published_branch_heads WHERE lab_id = $1 AND branch_name = 'main'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cfdb52405c73458a3e0be27f91e1953674b64527ff1a5f4ee9dd1734d2a34b53"
+}

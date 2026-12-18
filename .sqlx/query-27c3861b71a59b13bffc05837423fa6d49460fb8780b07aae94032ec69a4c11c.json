@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.ui_visibility_generation, (SELECT COALESCE(MAX(item.seq), 0) FROM session_transcript_items item WHERE item.transcript_id = transcript.id AND item.visible_to_ui) AS \"snapshot_sequence!\" FROM session_transcripts transcript WHERE transcript.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ui_visibility_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "snapshot_sequence!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "27c3861b71a59b13bffc05837423fa6d49460fb8780b07aae94032ec69a4c11c"
+}

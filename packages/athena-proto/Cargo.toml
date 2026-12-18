@@ -1,0 +1,48 @@
+[package]
+name = "athena-proto"
+description = "Generated Rust bindings for Athena's canonical cross-process Protobuf contracts."
+
+[package.version]
+workspace = true
+
+[package.edition]
+workspace = true
+
+[package.license]
+workspace = true
+
+[dependencies.prost]
+workspace = true
+
+[dependencies.prost-types]
+workspace = true
+
+[dependencies.prost-reflect]
+version = "0.14.7"
+features = [
+    "serde",
+]
+
+[dependencies.schemars]
+workspace = true
+
+[dependencies.serde]
+workspace = true
+
+[dependencies.serde_json]
+workspace = true
+
+[dependencies.sha2]
+workspace = true
+
+[dependencies.tonic]
+workspace = true
+
+[build-dependencies]
+prost-build = "0.13"
+
+[build-dependencies.protoc-bin-vendored]
+workspace = true
+
+[build-dependencies.tonic-build]
+workspace = true

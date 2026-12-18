@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE gate_run_action_deliveries SET retry_count = $4, retry_after = $5, updated_at = NOW() WHERE gate_firing_id = $1 AND action_index = $2 AND run_id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Uuid",
+        "Int4",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "38c782025ab9be07817064ae2249e9309ddb1630e8a91866adf42d91c2ddba70"
+}

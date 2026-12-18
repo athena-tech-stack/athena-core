@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_pools (id, lab_id, scope, name, metadata) VALUES ($1, $2, 'lab', 'default', '{}'::jsonb)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "91d5046fba2b5ab2ed04c0a55d25639c9bcea4cb805cf1474ec6bb9986ad472a"
+}

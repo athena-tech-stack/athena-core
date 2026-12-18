@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT (\n                    SELECT COUNT(*) AS \"value!\" FROM artifacts\n                    WHERE lab_id = $1 AND content_hash = $2\n                      AND source_kind = 'managed' AND id <> $3\n                ) + (\n                    SELECT COUNT(*) AS \"value!\" FROM execution_output_references reference\n                    JOIN execution_outputs output ON output.id = reference.execution_output_id\n                    WHERE output.lab_id = $1 AND reference.content_hash = $2 AND output.deleted_at IS NULL\n                      AND NOT (output.id = ANY($4))\n                ) AS \"reference_count!\"\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "reference_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bb5c9a3c4cc63209fa3de40c71dd14f0c5bae6063667d5bb17b04bcf95c9f49f"
+}

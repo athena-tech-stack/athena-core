@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT context.id, context.lab_id, context.repo_id, context.repo_url, context.display_name, binding.binding_kind AS \"binding_kind?\" FROM authoring_contexts context LEFT JOIN context_materialization_bindings binding ON binding.authoring_context_id = context.id AND binding.compute_endpoint_id = $3 AND binding.binding_state = 'active' AND binding.released_at IS NULL WHERE context.workspace_id = $1 AND context.branch_name = $2 AND context.retired_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "repo_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "repo_url",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "display_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "binding_kind?",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "758e9cdffab5de51d63967ad5a77017b2cb8cabdb87063accf8f0a97a8017210"
+}

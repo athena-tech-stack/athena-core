@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH settled AS (UPDATE run_event_heads SET policy_pending = false WHERE run_id = ANY($1) RETURNING run_id, available_sequence) UPDATE run_policy_state policy SET applied_sequence = settled.available_sequence FROM settled WHERE policy.run_id = settled.run_id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "82686560bca05c9eaab15927fc52b8036c04b481c459ae253a3828f1c2769644"
+}

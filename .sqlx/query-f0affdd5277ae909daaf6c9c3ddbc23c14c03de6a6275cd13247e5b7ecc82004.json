@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT snapshot.discovery_payload, snapshot.commit_sha FROM published_branch_heads head JOIN published_snapshots snapshot ON snapshot.lab_id = head.lab_id AND snapshot.repo_id = head.repo_id AND snapshot.commit_sha = head.commit_sha WHERE head.lab_id = $1 AND head.repo_id = $2 AND head.branch_name = $3 AND head.commit_sha = $4 LIMIT 1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f0affdd5277ae909daaf6c9c3ddbc23c14c03de6a6275cd13247e5b7ecc82004"
+}

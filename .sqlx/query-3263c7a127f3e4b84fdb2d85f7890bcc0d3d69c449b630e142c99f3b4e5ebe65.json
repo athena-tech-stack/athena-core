@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (reason = $3 AND input_schema IS NOT DISTINCT FROM $4::jsonb) AS \"matches!\"\n           FROM run_block_pause_requests WHERE execution_attempt_id = $1 AND request_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "matches!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3263c7a127f3e4b84fdb2d85f7890bcc0d3d69c449b630e142c99f3b4e5ebe65"
+}

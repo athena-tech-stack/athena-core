@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT phase,\n               fence_token,\n               fence_generation,\n               lease_expires_at,\n               (lease_expires_at > now()) AS \"lease_active!\"\n        FROM run_preparations\n        WHERE run_id = $1\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "phase",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "fence_token",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "fence_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "lease_expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "lease_active!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "6a9223c966d91c6bd62cb7796408a19c2a0872463553da6b285affbc84197ff9"
+}

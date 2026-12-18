@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO runs (\n                id,\n                lab_id,\n                experiment_id,\n                principal_user_id,\n                principal_credential_id,\n                authority_kind,\n                authority_role,\n                authority_custom_role_id,\n                parent_run_id,\n                parent_node_id,\n                parent_execution_attempt_id,\n                launch_source,\n                launch_session_id,\n                launch_transcript_id,\n                name,\n                run_number,\n                workflow_key,\n                status\n            )\n            VALUES (\n                $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,\n                $12, $13, $14, $15, $16, $17, 'created'\n            )\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Jsonb",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Int4",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9a3a69cb63737f9989062cb91e62dc599be3ff1721a22ae157a68a8cf56634b0"
+}

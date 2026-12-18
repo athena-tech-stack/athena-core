@@ -1,0 +1,55 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT expected_content_hash AS \"expected_content_hash!\",\n               expected_size_bytes AS \"expected_size_bytes!\",\n               storage_key AS \"storage_key!\",\n               status AS \"status!\",\n               repo_url AS \"repo_url!\",\n               commit_sha AS \"commit_sha!\"\n        FROM code_bundle_uploads\n        WHERE lab_id = $1 AND status IN ('pending', 'promoting', 'abandoning')\n          AND (expected_content_hash = $2 OR (repo_url = $3 AND commit_sha = $4))\n        ORDER BY id\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "expected_content_hash!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "expected_size_bytes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "storage_key!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "repo_url!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "commit_sha!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f950644848ee5379643be3dbaa2fc7c9f651b998bdf73d2a69d767da6c2b77f7"
+}

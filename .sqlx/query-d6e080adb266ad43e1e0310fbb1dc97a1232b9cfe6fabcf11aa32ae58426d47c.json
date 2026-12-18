@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT model_key FROM models WHERE id = $1 AND is_active = true AND is_manifest_present = true AND (scope = 'installation' OR (scope = 'team' AND team_id = $2) OR lab_id = $3) FOR SHARE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "model_key",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d6e080adb266ad43e1e0310fbb1dc97a1232b9cfe6fabcf11aa32ae58426d47c"
+}

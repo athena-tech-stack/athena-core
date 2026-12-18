@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS (\n            SELECT 1\n            FROM UNNEST($1::uuid[], $2::bigint[], $3::bigint[])\n                AS bounds(run_id, available_sequence, retained_from_sequence)\n            JOIN events\n              ON events.run_id = bounds.run_id\n             AND events.delivery_sequence IS NULL\n             AND events.run_sequence >= bounds.retained_from_sequence\n             AND events.run_sequence <= bounds.available_sequence\n        ) AS \"has_pending!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "has_pending!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bd9f24511bffe7bcb8c1095404f2f3183148166214cc470b0dee3cb11f678206"
+}

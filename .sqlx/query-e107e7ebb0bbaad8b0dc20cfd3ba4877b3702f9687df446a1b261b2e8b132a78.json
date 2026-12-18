@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE run_preparations\n        SET phase = 'failed',\n            fence_token = NULL,\n            lease_expires_at = NULL,\n            updated_at = now()\n        WHERE run_id = $1 AND phase NOT IN ('completed', 'failed')\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e107e7ebb0bbaad8b0dc20cfd3ba4877b3702f9687df446a1b261b2e8b132a78"
+}

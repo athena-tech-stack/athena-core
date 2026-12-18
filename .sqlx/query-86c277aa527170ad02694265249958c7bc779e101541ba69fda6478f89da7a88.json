@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.team_id, l.default_team_role, l.default_team_custom_role_id, r.name AS \"custom_role_name?\" FROM labs l LEFT JOIN lab_roles r ON r.id = l.default_team_custom_role_id WHERE l.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "team_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "default_team_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "default_team_custom_role_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "custom_role_name?",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "86c277aa527170ad02694265249958c7bc779e101541ba69fda6478f89da7a88"
+}

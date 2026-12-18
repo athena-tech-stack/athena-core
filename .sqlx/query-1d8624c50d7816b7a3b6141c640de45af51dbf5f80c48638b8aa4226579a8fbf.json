@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT request_digest FROM core_control_idempotency_keys WHERE request_id = $1 AND command_kind = 'retire_gate' AND command_scope = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_digest",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "1d8624c50d7816b7a3b6141c640de45af51dbf5f80c48638b8aa4226579a8fbf"
+}

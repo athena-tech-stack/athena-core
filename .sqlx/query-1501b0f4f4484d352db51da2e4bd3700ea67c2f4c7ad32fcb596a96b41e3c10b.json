@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives receipt SET turn_owner_directive_id = $2\n             FROM session_pending_requests request\n             JOIN session_turns turn ON turn.id = request.turn_id\n             JOIN session_transcripts child ON child.id = turn.transcript_id\n             WHERE request.id = $1 AND receipt.turn_owner_directive_id = turn.source_directive_id\n               AND receipt.transcript_id = child.id AND receipt.submission_agent_id = child.parent_agent_id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1501b0f4f4484d352db51da2e4bd3700ea67c2f4c7ad32fcb596a96b41e3c10b"
+}

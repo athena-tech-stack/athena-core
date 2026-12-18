@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_bindings SET workspace_id = $2, binding_state = 'active', materialized_path = $3, released_at = NULL, bound_at = $4 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "365da584e28684009c1ec5404bc99eabdc922f7f5e5b7bc7a5b431d2decfff48"
+}

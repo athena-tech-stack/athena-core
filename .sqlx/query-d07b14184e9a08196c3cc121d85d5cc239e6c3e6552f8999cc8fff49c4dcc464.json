@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET machine_id = $2, launch_id = $3, name = $4, status = 'disconnected', worker_limit = $5, telemetry_json = $6, connected_at = NULL, last_heartbeat_at = NULL, disconnected_at = now(), reservation_expires_at = $7, connection_owner_id = NULL, connection_generation = $8, connection_lease_expires_at = NULL, kubernetes_config = $9 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Varchar",
+        "Int4",
+        "Jsonb",
+        "Timestamptz",
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d07b14184e9a08196c3cc121d85d5cc239e6c3e6552f8999cc8fff49c4dcc464"
+}

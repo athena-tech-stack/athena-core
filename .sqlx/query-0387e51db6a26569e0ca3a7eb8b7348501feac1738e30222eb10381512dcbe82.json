@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turn_calls SET state = $2, result_block = $3, completed_at = now() WHERE id = $1 AND state = 'running' AND result_block IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0387e51db6a26569e0ca3a7eb8b7348501feac1738e30222eb10381512dcbe82"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_repository_mounts SET local_path = '/repos/changed-after-prepare' WHERE compute_endpoint_id = $1 AND workspace_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "03784460b6c9f416a2c4092d91377971c1d5000ba90ee5073ccea1904b7e1483"
+}

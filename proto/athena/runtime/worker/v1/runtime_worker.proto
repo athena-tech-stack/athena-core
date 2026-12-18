@@ -1,0 +1,497 @@
+syntax = "proto3";
+
+package athena.runtime.worker.v1;
+
+import "athena/common/v1/errors.proto";
+import "athena/common/v1/inference.proto";
+
+// RuntimeWorkerGatewayService is the typed boundary between the Rust
+// control/API edge and the stateless Python provider runtime worker.
+//
+// This package is only for that surviving server-to-worker process boundary.
+// Daemon messages must never import it or create a daemon-to-worker edge.
+//
+// Topology: the gateway is HOSTED BY control-api (tonic server). The WORKER
+// DIALS OUT to it. Workers are stateless replicas behind one stable gateway
+// address; crash recovery is "reconnect + Hello", so no worker-side ingress is
+// required. Rust remains the only owner that decides and persists durable
+// state: the worker emits observations and results, never state commands.
+service RuntimeWorkerGatewayService {
+  // A worker opens exactly one long-lived bidirectional stream per connection.
+  // Worker -> gateway: Hello, Heartbeat, per-task lifecycle messages.
+  // Gateway -> worker: HelloAck (fencing token), AssignTask, CancelTask, Drain.
+  rpc WorkerSession(stream WorkerSessionRequest) returns (stream WorkerSessionResponse);
+}
+
+// ---------------------------------------------------------------------------
+// Worker -> gateway
+// ---------------------------------------------------------------------------
+
+// WorkerSessionRequest is every frame a worker can send on its session stream.
+message WorkerSessionRequest {
+  reserved 3;
+  reserved "task_accepted";
+
+  oneof body {
+    Hello hello = 1;
+    Heartbeat heartbeat = 2;
+    TaskEvent task_event = 4;
+    TaskCompleted task_completed = 5;
+    TaskFailed task_failed = 6;
+    TaskCancelled task_cancelled = 7;
+    GoingAway going_away = 8;
+  }
+}
+
+// Hello is the first frame on a fresh stream. The gateway replies with a
+// HelloAck carrying a fresh worker_session_id fencing token. A second Hello for
+// the same worker_id (a reconnect) mints a NEW fencing token and fences the old
+// stream: any tasks still in-flight on the prior stream resolve as lost.
+message Hello {
+  reserved 3, 5;
+  reserved "providers", "max_concurrent_tasks";
+
+  // Stable identity for a worker replica across reconnects. Not a fencing
+  // token; the gateway issues the fencing token in HelloAck.
+  string worker_id = 1;
+  // Informational worker build/version string for observability and release
+  // identity. Compatibility is fenced by protocol_revision and
+  // tool_catalog_hash below, not package-version equality.
+  string version = 2;
+  // Exact upstream wire protocols this worker can service. Authentication and
+  // endpoint selection are assignment-scoped properties of InferenceTarget,
+  // not worker capabilities.
+  repeated InferenceAdapter adapters = 7;
+  // SHA-256 release identity of the canonical Rust-owned session-tool catalog,
+  // including names, schemas, and ownership metadata. The worker uses its
+  // generated projection only when compiling model requests; Rust owns tool
+  // execution. The gateway requires exact equality before admitting a worker.
+  string tool_catalog_hash = 4;
+  // Exact wire revision. A worker and edge must agree before the gateway
+  // registers the connection or either side accepts an assignment.
+  RuntimeWorkerProtocolRevision protocol_revision = 6;
+}
+
+// JsonObject carries an opaque JSON object without translating numbers through
+// protobuf's double-only Struct representation. Its bytes must be UTF-8 JSON
+// whose root value is an object; the owner of each field defines its shape.
+message JsonObject {
+  bytes utf8_json = 1;
+}
+
+// This is an exact bilateral compatibility fence, not a feature-negotiation
+// range. Change it whenever an incompatible runtime-worker wire change lands.
+enum RuntimeWorkerProtocolRevision {
+  RUNTIME_WORKER_PROTOCOL_REVISION_UNSPECIFIED = 0;
+  reserved 1, 2, 3, 4, 5, 6, 7, 8;
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_EXACT_JSON";
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_CANONICAL_SESSION";
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_TOOL_REGISTRY";
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_CONTEXT_CUTOVER";
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_NO_PROVIDER_DEADLINE";
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_INFERENCE_TARGET";
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_STREAMLINED_CONTROL";
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_CANONICAL_FAILURE";
+  reserved 9;
+  reserved "RUNTIME_WORKER_PROTOCOL_REVISION_SAMPLED_TOOLS";
+  RUNTIME_WORKER_PROTOCOL_REVISION_ORDERED_CONTEXT = 10;
+}
+
+// DrainState reports whether a worker is still accepting new task assignments.
+enum DrainState {
+  DRAIN_STATE_UNSPECIFIED = 0;
+  // Accepting new assignments normally.
+  DRAIN_STATE_ACTIVE = 1;
+  // Finishing in-flight work; will reject/return new assignments.
+  DRAIN_STATE_DRAINING = 2;
+}
+
+// Heartbeat reports periodic liveness and the worker's admission state. The
+// gateway expires workers whose heartbeats go stale and resolves their tasks.
+message Heartbeat {
+  reserved 1, 2;
+  reserved "active_task_ids", "inflight_llm_calls";
+
+  // Whether the worker is draining.
+  DrainState drain_state = 3;
+}
+
+// TaskEvent is an incremental, non-terminal observation for an in-flight task.
+// The gateway forwards these to whichever control-plane consumer is awaiting
+// the task; it never treats them as durable state.
+message TaskEvent {
+  string task_id = 1;
+  // Monotonic per-task sequence number, so the consumer can order/dedupe
+  // deltas even across transport retries.
+  uint64 seq = 2;
+  oneof event {
+    TextDelta text_delta = 3;
+  }
+}
+
+// TextDelta is a streamed slice of model output text.
+message TextDelta {
+  // Logical output channel (e.g. an assistant text block index/key). Opaque to
+  // the gateway; meaningful only to the consumer projecting the transcript.
+  string stream_key = 1;
+  string delta = 2;
+}
+
+// TaskCompleted is the terminal success frame for a task. The carried result
+// is a pure observation; Rust validates and applies durable state from it.
+message TaskCompleted {
+  reserved 3;
+  reserved "tool_execution";
+
+  string task_id = 1;
+  oneof result {
+    ModelTurnResult model_turn = 2;
+    CompactionResult compaction = 4;
+  }
+}
+
+// TaskFailed is the terminal failure frame for a task.
+message TaskFailed {
+  string task_id = 1;
+  ErrorInfo error = 2;
+}
+
+// TaskCancelled is the terminal frame acknowledging a CancelTask, or reporting
+// that the worker abandoned the task on its own (e.g. during drain).
+message TaskCancelled {
+  string task_id = 1;
+}
+
+// GoingAway announces a graceful worker shutdown. The worker will stop
+// accepting assignments and finish or cancel in-flight tasks within the grace
+// window, then close the stream.
+message GoingAway {
+  uint32 grace_seconds = 1;
+}
+
+// ---------------------------------------------------------------------------
+// Gateway -> worker
+// ---------------------------------------------------------------------------
+
+// WorkerSessionResponse is every frame the gateway can send on a worker's
+// stream.
+message WorkerSessionResponse {
+  oneof body {
+    HelloAck hello_ack = 1;
+    AssignTask assign_task = 2;
+    CancelTask cancel_task = 3;
+    Drain drain = 4;
+  }
+}
+
+// HelloAck answers a Hello. worker_session_id is a fresh fencing token minted
+// per accepted Hello; it identifies this exact connection instance and fences
+// any prior connection for the same worker_id.
+message HelloAck {
+  string worker_session_id = 1;
+  RuntimeWorkerProtocolRevision protocol_revision = 2;
+}
+
+// AssignTask hands a unit of execution work to the worker. The spec oneof
+// selects the execution kind; each spec is a self-contained input, so the
+// stateless worker never has to infer or repair ownership.
+message AssignTask {
+  reserved 2, 4;
+  reserved "deadline_unix_ms", "tool_execution";
+
+  // Stable runtime correlation id assigned by the control plane.
+  string task_id = 1;
+  oneof spec {
+    ModelTurnSpec model_turn = 3;
+    CompactionSpec compaction = 5;
+  }
+}
+
+// CancelTask asks the worker to abandon an in-flight task.
+message CancelTask {
+  string task_id = 1;
+  string reason = 2;
+}
+
+// Drain asks the worker to stop accepting new assignments and wind down within
+// the grace window. Distinct from GoingAway: Drain is gateway-initiated.
+message Drain {
+  uint32 grace_seconds = 1;
+}
+
+// ---------------------------------------------------------------------------
+// Task specs (gateway -> worker inputs)
+// ---------------------------------------------------------------------------
+
+// InferenceAdapter identifies the exact upstream request/response wire
+// protocol. Endpoint hosting and authentication remain orthogonal so an
+// OpenAI-compatible deployment can use the same adapter without pretending to
+// be the OpenAI provider.
+enum InferenceAdapter {
+  INFERENCE_ADAPTER_UNSPECIFIED = 0;
+  INFERENCE_ADAPTER_ANTHROPIC_MESSAGES = 1;
+  INFERENCE_ADAPTER_OPENAI_RESPONSES = 2;
+  INFERENCE_ADAPTER_OPENAI_CHAT_COMPLETIONS = 3;
+}
+
+// InferenceAuthScheme tells the worker how to apply the ephemeral credential
+// to the exact endpoint. The credential is never durable worker state.
+enum InferenceAuthScheme {
+  INFERENCE_AUTH_SCHEME_UNSPECIFIED = 0;
+  INFERENCE_AUTH_SCHEME_NONE = 1;
+  INFERENCE_AUTH_SCHEME_BEARER = 2;
+  INFERENCE_AUTH_SCHEME_HEADER = 3;
+}
+
+// InferenceTarget is the complete immutable upstream routing snapshot for one
+// model sample (or its compaction call). route_id is opaque durable control-
+// plane identity; adapter is the only field used for worker capability
+// matching. endpoint_url is the exact request URL, not a base URL.
+message InferenceTarget {
+  string route_id = 1;
+  InferenceAdapter adapter = 2;
+  string endpoint_url = 3;
+  string model_key = 4;
+  InferenceAuthScheme auth_scheme = 5;
+  string ephemeral_credential = 6;
+  // Required only for HEADER. Stored route configuration chooses the header;
+  // the worker never infers one from a provider or endpoint hostname.
+  string auth_header_name = 7;
+  athena.common.v1.ThinkingChoice thinking = 8;
+}
+
+// SessionContextChange is the typed wire contract for Rust-sampled model
+// context snapshots and deltas (`kind = "session_context"`).
+message SessionContextChange {
+  optional JsonObject initial = 1;
+  optional JsonObject updated = 2;
+  repeated string removed = 3;
+}
+
+// TurnContextTranscriptItem is one Rust-selected, model-visible durable item.
+// Role and turn identity are explicit row facts; the worker never infers them
+// from the item payload.
+message TurnContextTranscriptItem {
+  reserved 3;
+
+  int64 seq = 1;
+  string kind = 2;
+  string role = 4;
+  string turn_id = 5;
+  JsonObject payload = 6;
+  optional SessionContextChange session_context_change = 7;
+}
+
+// TurnContextInputs is the complete immutable context snapshot for one
+// assignment. Rust reads and selects durable state once, embeds this projection
+// in the assignment, and remains the only durable-state owner. The stateless
+// worker compiles provider messages from these inputs without a second RPC.
+message TurnContextInputs {
+  reserved 2 to 10, 13, 15 to 18;
+  reserved "prior_turns", "provider", "model", "connected_compute_endpoint_count", "approval_mode", "session_title", "attachment_payloads", "process_session_payloads", "current_transcript_id", "current_user_id", "current_user_display_name";
+
+  repeated TurnContextTranscriptItem transcript_items = 1;
+  // Provider-context generation owned by the transcript. Continuation state
+  // is valid only inside this exact generation.
+  int64 context_generation = 11;
+  JsonObject latest_summary = 12;
+  // Latest durable provider continuation state selected by Rust.
+  JsonObject provider_state = 14;
+  // Complete tool selection for this sample, in canonical catalog order.
+  // The worker validates these identities and formats their generated schemas;
+  // it never derives visibility from transcript or compaction-summary content.
+  repeated SelectedTool selected_tools = 19;
+}
+
+message SelectedTool {
+  string tool_id = 1;
+  string revision = 2;
+}
+
+// ModelTurnSpec is one normalized provider-model turn request.
+message ModelTurnSpec {
+  reserved 1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14;
+  reserved "session_id", "transcript_id", "directive_id", "provider", "model", "api_key", "timeout_seconds", "provider_state_before", "compiled_model_request", "max_output_tokens", "sampling_intent";
+
+  reserved 15;
+  reserved "directive_payload";
+
+  // Source of this model assignment, e.g. "user_message" or "tool_results".
+  string directive_kind = 8;
+  // Complete Rust-selected context snapshot for this assignment.
+  TurnContextInputs context_inputs = 11;
+  // Stable, non-secret cache-routing key for provider prompt-prefix reuse.
+  // It identifies one transcript context generation without exposing durable
+  // identifiers or asking the provider to own conversation state.
+  string prompt_cache_key = 16;
+  // Complete assignment-scoped endpoint, adapter, model and credential.
+  InferenceTarget inference_target = 17;
+}
+
+// CompactionSpec is a self-contained transcript compaction unit. Rust embeds
+// the authoritative replay inputs and policy, and persists the returned
+// checkpoint. Assignment itself means compaction is required; the worker does
+// not re-decide admission from transcript row counts.
+message CompactionSpec {
+  reserved 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15;
+  reserved "transcript_id", "window_start_directive_id", "window_end_directive_id", "session_id", "provider", "model", "api_key", "timeout_seconds", "trigger_message_count", "required", "preserved_user_char_budget", "preserve_recent_message_count", "protect_recent_turn_count";
+
+  TurnContextInputs context_inputs = 12;
+  uint32 max_output_tokens = 14;
+  // Provider-input ceiling chosen from the selected model's canonical
+  // context policy. The worker shrinks only complete history units.
+  uint32 max_input_tokens = 16;
+  // Additional newest whole history units to leave outside the checkpoint
+  // after a provider rejects a prior compaction request for context length.
+  // Lowering the cutoff keeps every claimed-covered item in the summary and
+  // fails closed once only one new compactable unit remains.
+  uint32 additional_history_units_to_defer = 17;
+  // Complete assignment-scoped endpoint, adapter, model and credential.
+  InferenceTarget inference_target = 18;
+}
+
+// ---------------------------------------------------------------------------
+// Task results (worker -> gateway observations)
+// ---------------------------------------------------------------------------
+
+// TokenUsage is normalized provider token accounting for one model turn.
+message TokenUsage {
+  uint64 input_tokens = 1;
+  uint64 output_tokens = 2;
+  uint64 cache_read_tokens = 3;
+  uint64 cache_write_tokens = 4;
+  uint64 reasoning_output_tokens = 5;
+}
+
+// Provider-neutral terminal meaning. Raw provider finish strings never drive
+// durable control-plane policy.
+enum ModelTurnDisposition {
+  MODEL_TURN_DISPOSITION_UNSPECIFIED = 0;
+  MODEL_TURN_DISPOSITION_COMPLETE = 1;
+  MODEL_TURN_DISPOSITION_CONTINUE = 2;
+  MODEL_TURN_DISPOSITION_TRUNCATED = 3;
+}
+
+enum TruncationReason {
+  TRUNCATION_REASON_UNSPECIFIED = 0;
+  TRUNCATION_REASON_NONE = 1;
+  TRUNCATION_REASON_OUTPUT_LIMIT = 2;
+  TRUNCATION_REASON_CONTEXT_LIMIT = 3;
+}
+
+// ModelTurnResult is the normalized observation from one model turn.
+message ModelTurnResult {
+  reserved 1, 3;
+  reserved "provider_metadata", "tool_call_annotations";
+
+  TokenUsage usage = 2;
+  ModelTurnDisposition disposition = 4;
+  TruncationReason truncation_reason = 5;
+  // Provider-observed active context size when available. Zero means the
+  // provider did not report it and Rust must retain its deterministic estimate.
+  uint64 active_context_tokens = 6;
+  // Normalized provider content blocks. Rust persists these blocks and derives
+  // trusted tool-call routing and authorization from every tool call block.
+  repeated ModelContentBlock content_blocks = 7;
+  // Opaque provider continuation state for the next turn. Apart from the
+  // canonical context_generation fence, contents are provider-specific and
+  // interpreted only by the provider adapter.
+  JsonObject provider_state = 8;
+  // Diagnostic observations only; never provider replay or control policy.
+  // Absent means no diagnostic capture, not that the provider reported zeros.
+  ModelTurnDiagnostics diagnostics = 9;
+}
+
+// Bounded, content-free facts from the actual provider request and response.
+message ModelTurnDiagnostics {
+  string request_model_key = 1;
+  int64 request_started_at_unix_ms = 2;
+  // SHA-256 of JSON components after provider projection, with object keys
+  // canonicalized and array order preserved. Not the provider's cache key.
+  string system_prefix_sha256 = 3;
+  string tool_schema_sha256 = 4;
+  uint32 tool_count = 5;
+  bool usage_reported = 6;
+  bool cache_read_tokens_reported = 7;
+  bool cache_write_tokens_reported = 8;
+  string provider_request_id = 9;
+  string provider_response_id = 10;
+  string response_model_key = 11;
+}
+
+// Ordered normalized provider output. A block is either assistant text or a
+// model-proposed tool call; no generic object reconstruction is required.
+message ModelContentBlock {
+  oneof kind {
+    ModelTextBlock text = 1;
+    ModelToolCall tool_call = 2;
+    ModelProviderReplayBlock provider_replay = 3;
+  }
+}
+
+message ModelTextBlock {
+  string text = 1;
+  string stream_key = 2;
+}
+
+message ModelToolCall {
+  string tool_use_id = 1;
+  string tool_name = 2;
+  // Raw provider argument JSON. Rust parses it exactly once and requires an
+  // object before catalog validation or execution.
+  bytes input_json_utf8 = 3;
+  string model_tool_format = 4;
+}
+
+// Opaque provider-authenticated output that must be replayed with its original
+// assistant turn. This carries OpenAI encrypted reasoning/phase items and
+// Anthropic thinking/redacted-thinking blocks. Rust durably stores it but never
+// interprets or exposes it through the user-visible agent API.
+message ModelProviderReplayBlock {
+  reserved 1;
+  reserved "provider";
+
+  bytes provider_payload_json_utf8 = 2;
+  // Adapter that owns the opaque payload shape. Rust stamps the immutable
+  // route id from the assignment when persisting this block; the worker never
+  // supplies durable route identity.
+  InferenceAdapter adapter = 3;
+}
+
+// CompactionResult is a proposed durable checkpoint. `compacted=false` means
+// no structurally safe checkpoint fit the assigned input policy. Usage belongs
+// to the summary provider call and is metered with a zero turn increment by the
+// Rust driver.
+message CompactionResult {
+  reserved 5, 10, 11, 12;
+  reserved "preserved_user_messages", "loaded_skills", "active_tools";
+
+  bool compacted = 1;
+  string summary_text = 2;
+  uint64 covers_through_seq = 3;
+  TokenUsage usage = 4;
+  uint32 source_message_count = 6;
+  uint32 tail_message_count = 7;
+  uint32 preserved_recent_message_count = 8;
+  string strategy = 9;
+}
+
+// ---------------------------------------------------------------------------
+// Errors
+// ---------------------------------------------------------------------------
+
+// ErrorInfo is the structured cause of a TaskFailed.
+message ErrorInfo {
+  reserved 1, 2, 3;
+  reserved "code", "message", "retryable";
+  athena.common.v1.Failure failure = 9;
+  // Provider HTTP status when the failure originated in a provider call; 0
+  // otherwise.
+  uint32 provider_status = 4;
+  // Bounded provider error metadata. These fields are diagnostic facts only;
+  // the control plane owns any retry or scheduling decision.
+  string provider = 5;
+  string provider_request_id = 6;
+  string provider_error_type = 7;
+  string provider_error_code = 8;
+}

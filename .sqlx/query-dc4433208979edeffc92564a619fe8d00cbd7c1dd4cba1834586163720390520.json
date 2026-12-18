@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO provider_connections (id, lab_id, name, provider_type, is_active, config_json) VALUES ($1, $2, $3, $4, true, '{}'::jsonb)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dc4433208979edeffc92564a619fe8d00cbd7c1dd4cba1834586163720390520"
+}

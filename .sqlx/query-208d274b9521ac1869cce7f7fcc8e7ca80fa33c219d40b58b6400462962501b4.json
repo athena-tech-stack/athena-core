@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_transcript_items (id, session_id, transcript_id, seq, turn_id, turn_call_id, pending_request_id, role, kind, payload, visible_to_ui, visible_to_model, ui_visibility_ended_generation) VALUES ($1, $2, $3, $4, $5, $6, $7, 'assistant', $8, '{}', $9, false, $10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "208d274b9521ac1869cce7f7fcc8e7ca80fa33c219d40b58b6400462962501b4"
+}

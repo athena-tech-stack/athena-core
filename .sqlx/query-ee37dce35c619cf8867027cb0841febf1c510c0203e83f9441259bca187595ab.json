@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO execution_attempts (id, execution_plan_id, run_id, node_id, attempt_number, status, resolution, dispatch_id, dispatch_token, claimed_connection_generation, execution_backend, compute_endpoint_id, compute_pool_id, compute_endpoint_backend_id, queue_timeout_s, priority, system_retry_count, system_retry_limit, placement_failures, runner_reconnect_grace_s, claimed_at, lease_expires_at, created_at) VALUES ($1, $2, $3, 'controller', 1, 'running', 'executed', $4, $5, 1, 'process', $6, $7, $8, 3600, 0, 0, 3, '[]'::jsonb, 30, now(), now() + interval '5 minutes', now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ee37dce35c619cf8867027cb0841febf1c510c0203e83f9441259bca187595ab"
+}

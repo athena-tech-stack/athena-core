@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"count!\" FROM run_schedules schedule JOIN runs ON runs.id = schedule.run_id WHERE schedule.owner_process_id IS NULL AND schedule.next_tick_at IS NULL AND runs.status = 'succeeded'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "213dc006011f74d52d2f05522e60763ef4a2dc9dd38708137b216814a69ea75a"
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO usage_ledger (id, user_id, team_id, session_id, input_tokens, output_tokens, num_turns, cost_usd, model_id, model_route_id, inference_connection_id, created_at) SELECT $1, $2, $3, $4, 1, 1, 1, $5, route.model_id, route.id, route.inference_connection_id, now() - interval '2 minutes' FROM model_routes route JOIN inference_connections connection ON connection.id = route.inference_connection_id WHERE connection.scope = 'installation' ORDER BY route.sort_order, route.id LIMIT 1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a2daee42561af6e39ab5b00bfa5618c1292567e5d4509ab833d390082842e67e"
+}

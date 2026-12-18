@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT runs.id AS \"id!\"\n        FROM runs\n        WHERE runs.id IN (\n            SELECT execution_attempts.run_id\n            FROM execution_attempts\n            WHERE execution_attempts.id = ANY($1)\n        )\n        ORDER BY runs.id\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "cd5d9b96041db22757f19f281c2bbd51a372a7808df0bae7f9ecb255ec8d05da"
+}

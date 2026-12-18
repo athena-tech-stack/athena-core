@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT u.id AS user_id, NULLIF(btrim(u.display_name), '') AS \"display_name?\"\n           FROM effective_lab_members m JOIN users u ON u.id = m.user_id\n           WHERE m.lab_id = $1\n             AND ($2::uuid IS NULL OR u.id = $2)\n             AND strpos(lower(COALESCE(u.display_name, '')), lower($3)) > 0\n           ORDER BY lower(COALESCE(u.display_name, '')), u.id\n           LIMIT $4 OFFSET $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "display_name?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "4017da5dd811546beb83a3a480481432d2ed552acf59a3cf888a8ac568fc8f41"
+}

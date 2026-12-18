@@ -1,0 +1,612 @@
+syntax = "proto3";
+
+package athena.runtime.block.v1;
+
+import "athena/common/v1/errors.proto";
+import "athena/execution/v1/output.proto";
+import "athena/value/v1/artifact.proto";
+import "athena/value/v1/value.proto";
+import "athena/workflow/v1/workflow.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+// BlockWorkerService is the authenticated TLS boundary between Hosted and
+// disposable workers running in processes, Docker containers, or Kubernetes
+// Jobs. Hosted owns admission, assignment/control, operations, telemetry, and
+// completion. The daemon owns execution resources, not worker RPC forwarding.
+//
+// Bounded state transitions use focused unary RPCs. Only assignment/control
+// and logs/events stream, so a slow log consumer cannot block task completion,
+// output commit, or cancellation.
+service BlockWorkerService {
+  rpc OpenWorker(OpenWorkerRequest) returns (OpenWorkerResponse);
+  rpc ReadTaskInputs(ReadTaskInputsRequest) returns (ReadTaskInputsResponse);
+  rpc ReadInputListPage(ReadInputListPageRequest) returns (athena.value.v1.ListPage);
+  rpc AcquireInputDownload(AcquireInputDownloadRequest) returns (athena.value.v1.TransferCapability);
+  rpc GetTaskReadiness(GetTaskReadinessRequest) returns (GetTaskReadinessResponse);
+  rpc RequestPause(RequestPauseRequest) returns (RequestPauseResponse);
+  rpc PrepareOutput(PrepareOutputRequest) returns (PrepareOutputResponse);
+  rpc CommitOutput(CommitOutputRequest) returns (CommitOutputResponse);
+  rpc PrepareArtifactUpload(PrepareArtifactUploadRequest) returns (PrepareArtifactUploadResponse);
+  rpc CommitArtifactUpload(CommitArtifactUploadRequest) returns (ArtifactMetadata);
+  rpc RegisterExternalArtifact(RegisterExternalArtifactRequest) returns (ArtifactMetadata);
+  rpc GetArtifact(GetArtifactRequest) returns (ArtifactMetadata);
+  rpc AcquireArtifactDownload(AcquireArtifactDownloadRequest) returns (athena.value.v1.TransferCapability);
+  rpc PrepareRuntimeCallInputUpload(PrepareRuntimeCallInputUploadRequest) returns (PrepareRuntimeCallInputUploadResponse);
+  rpc CommitRuntimeCallInputUpload(CommitRuntimeCallInputUploadRequest) returns (athena.execution.v1.RuntimeInput);
+  rpc CreateRuntimeCall(CreateRuntimeCallRequest) returns (RuntimeCallSnapshot);
+  rpc GetRuntimeCall(GetRuntimeCallRequest) returns (RuntimeCallSnapshot);
+  rpc GetRuntimeCallOutput(GetRuntimeCallOutputRequest) returns (athena.execution.v1.NamedExecutionOutput);
+  rpc ListRuntimeCallOutputs(ListRuntimeCallOutputsRequest) returns (athena.execution.v1.ExecutionOutputPage);
+  rpc ConsumeRuntimeCall(ConsumeRuntimeCallRequest) returns (RuntimeCallSnapshot);
+  rpc CancelRuntimeCall(CancelRuntimeCallRequest) returns (RuntimeCallSnapshot);
+  rpc FinishAttempt(FinishAttemptRequest) returns (FinishAttemptResponse);
+
+  rpc AssignmentControl(stream AssignmentControlRequest) returns (stream AssignmentControlResponse);
+  rpc PublishEvents(stream PublishEventsRequest) returns (stream PublishEventsResponse);
+}
+
+// This is an exact bilateral protocol fence, not a negotiated version range.
+enum BlockWorkerProtocolRevision {
+  BLOCK_WORKER_PROTOCOL_REVISION_UNSPECIFIED = 0;
+  reserved 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13;
+  reserved "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V1", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V2", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V3", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V4", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V5", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V6", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V7", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V8", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V9", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V10", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V11", "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V12";
+  reserved "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V13";
+  reserved 14;
+  reserved "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V14";
+  reserved 15;
+  reserved "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V15";
+  reserved 16;
+  reserved "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V16";
+  reserved 17;
+  reserved "BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V17";
+  BLOCK_WORKER_PROTOCOL_REVISION_EXACT_V18 = 18;
+}
+
+// WorkerFence binds every operation to one OpenWorker admission.
+message WorkerFence {
+  string worker_id = 1;
+  string worker_session_id = 2;
+}
+
+// OpenWorkerRequest authenticates through transport metadata. No endpoint,
+// action, provider, or browser credential is copied into this message.
+message OpenWorkerRequest {
+  string worker_id = 1;
+  // Informational executable release identity; compatibility is revision-owned.
+  string worker_version = 2;
+  BlockWorkerProtocolRevision protocol_revision = 3;
+  reserved 4;
+  reserved "reuse_mode";
+  uint64 process_id = 5;
+}
+
+message OpenWorkerResponse {
+  string worker_session_id = 1;
+  BlockWorkerProtocolRevision protocol_revision = 2;
+  reserved 3;
+  reserved "lease_ttl_seconds";
+  uint32 max_input_descriptors_per_page = 4;
+  uint64 max_event_bytes = 5;
+  uint32 heartbeat_interval_ms = 6;
+}
+
+// AttemptBinding is the exact server-issued execution capability copied
+// through the Rust endpoint. It authorizes no other attempt.
+message AttemptBinding {
+  string execution_attempt_id = 1;
+  string dispatch_id = 2;
+  string dispatch_token = 3;
+  string compute_endpoint_id = 4;
+  string compute_endpoint_backend_id = 5;
+  reserved 6;
+  reserved "connection_generation";
+}
+
+// BlockTaskDescriptor is enough to import the entrypoint and request bounded
+// inputs. Config and inputs are fetched by ReadTaskInputs rather than being
+// placed on the long-lived control stream.
+message BlockTaskDescriptor {
+  string task_id = 1;
+  string run_id = 2;
+  string node_id = 3;
+  string file_path = 4;
+  string entrypoint = 5;
+  AttemptBinding attempt = 6;
+  // Exact immutable source inherited from the server's AttemptAssignment.
+  // Nested Runs derive their published-commit source from this descriptor,
+  // never from ambient repository environment variables.
+  athena.workflow.v1.CodeRef code_ref = 7;
+  // Required captured attempt policy; bounds in-process output publication recovery.
+  optional uint32 runner_reconnect_grace_seconds = 8;
+  // Owning lab ID for read-only block metadata (authorization remains server-derived).
+  optional string lab_id = 9;
+}
+
+enum TaskInputKind {
+  TASK_INPUT_KIND_UNSPECIFIED = 0;
+  TASK_INPUT_KIND_CONFIG = 1;
+  TASK_INPUT_KIND_INPUT = 2;
+  TASK_INPUT_KIND_SECRET = 3;
+  // Value is the name of a Kubernetes-injected environment variable, not its value.
+  TASK_INPUT_KIND_SECRET_ENVIRONMENT = 4;
+  TASK_INPUT_KIND_SECRET_FILE = 5;
+}
+
+message TaskInputDescriptor {
+  TaskInputKind kind = 1;
+  string name = 2;
+  athena.value.v1.Value value = 3;
+}
+
+// ReadTaskInputs is page-bounded. page_token is opaque and scoped to the exact
+// worker session and task; callers cannot use it to inspect another task.
+message ReadTaskInputsRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  uint32 page_size = 3;
+  optional string page_token = 4;
+}
+
+message ReadTaskInputsResponse {
+  repeated TaskInputDescriptor descriptors = 1;
+  optional string next_page_token = 2;
+}
+
+// Bulk input bytes are acquired separately from their durable BlobRef. The
+// server proves that the requested blob belongs to this exact task before
+// minting the short-lived transfer capability.
+message AcquireInputDownloadRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string blob_id = 3;
+  // Root assigned input/output followed by exact list-root and page ownership edges.
+  // Empty selects a blob directly present in this task's assigned input values.
+  repeated string value_path = 4;
+}
+
+message ReadInputListPageRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  // The first output must be assigned to this task or one of its successful calls.
+  // The final output is the canonical ListRef root.
+  repeated string value_path = 3;
+  uint64 item_index = 4;
+}
+
+// Observe one cooperative pause/hold checkpoint without waiting for it to clear.
+// Each successful observation validates the worker/task fence and renews the
+// attempt lease. Waiting is a healthy response, never a transport deadline.
+message GetTaskReadinessRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  // Return the resolution of this attempt's exact RequestPause command when runnable.
+  optional string pause_request_id = 3;
+}
+
+message GetTaskReadinessResponse {
+  message Waiting {
+    // Positive server-owned interval, bounded to renew before lease expiry.
+    uint32 poll_after_ms = 1;
+  }
+  string run_id = 1;
+  string node_id = 2;
+  oneof readiness {
+    google.protobuf.Empty runnable = 3;
+    Waiting waiting = 4;
+  }
+  // Present when resuming from a pause that required a typed HITL resolution payload.
+  optional string resolution_payload_json = 5;
+}
+
+// RequestPauseRequest lets an executing block durably pause its own Run
+// (optionally requiring a JSON Schema resolution payload on resume).
+message RequestPauseRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  optional string reason = 3;
+  optional string input_schema_json = 4;
+  // Client-generated per-pause logical request ID reused across transport retries.
+  string request_id = 5;
+}
+
+message RequestPauseResponse {
+  string run_id = 1;
+}
+
+enum OutputKind {
+  OUTPUT_KIND_UNSPECIFIED = 0;
+  OUTPUT_KIND_VALUE = 1;
+  OUTPUT_KIND_ARTIFACT = 2;
+}
+
+message PrepareOutputRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  // Escaped JSON Pointer path within the output tree, without a leading slash.
+  string output_name = 3;
+  OutputKind kind = 4;
+  uint64 byte_length = 5;
+  bytes sha256 = 6;
+  optional string media_type = 7;
+  // codec identifies the raw uploaded encoding (for example json, pickle, or
+  // bytes). CommitOutput returns a bounded Value containing the durable
+  // BlobRef/EncodedValue; bulk bytes never ride the gRPC response.
+  optional string codec = 8;
+  // When present, the server reuses this task-visible managed artifact's
+  // immutable bytes and records lineage on a DATA output. It is deliberately
+  // separate from BlobRef and from reference-only ArtifactRef delivery.
+  optional string source_artifact_id = 9;
+}
+
+message LocalOutputTarget {
+  string path = 1;
+}
+
+message SignedOutputTarget {
+  string url = 1;
+  repeated OutputRequestHeader headers = 2;
+  uint64 expires_unix_ms = 3;
+}
+
+message OutputRequestHeader {
+  string name = 1;
+  string value = 2;
+}
+
+// PrepareOutputResponse grants only one output upload. It never carries the
+// endpoint bearer credential or a browser token.
+message PrepareOutputResponse {
+  string output_upload_id = 1;
+  // False means the server bound the output to already-managed immutable bytes
+  // (for example RegisteredArtifact.as_data()) and no transfer is necessary.
+  bool upload_required = 2;
+  oneof target {
+    LocalOutputTarget local = 3;
+    SignedOutputTarget signed = 4;
+  }
+}
+
+message CommitOutputRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string output_upload_id = 3;
+  uint64 byte_length = 4;
+  bytes sha256 = 5;
+}
+
+message CommitOutputResponse {
+  reserved 4;
+  reserved "linked_artifact_id";
+  string output_name = 1;
+  oneof published {
+    athena.value.v1.Value value = 2;
+    athena.value.v1.ArtifactRef artifact = 3;
+  }
+}
+
+message PrepareArtifactUploadRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  bytes sha256 = 3;
+  uint64 byte_length = 4;
+  optional string media_type = 5;
+  // Stable caller-generated identity for this intentional artifact creation.
+  // Replaying this identity with a different preparation is rejected.
+  string artifact_upload_id = 6;
+}
+
+message PrepareArtifactUploadResponse {
+  string artifact_upload_id = 1;
+  bool upload_required = 2;
+  oneof target {
+    LocalOutputTarget local = 3;
+    SignedOutputTarget signed = 4;
+  }
+}
+
+message ArtifactRegistration {
+  string name = 1;
+  optional string format = 2;
+  optional string media_type = 3;
+  repeated string tags = 4;
+  athena.value.v1.Value metadata = 5;
+  reserved 6;
+  reserved "input_artifact_ids";
+  optional string code_sha = 7;
+}
+
+message CommitArtifactUploadRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string artifact_upload_id = 3;
+  ArtifactRegistration registration = 4;
+}
+
+message RegisterExternalArtifactRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string uri = 3;
+  string provider_connection_name = 4;
+  ArtifactRegistration registration = 5;
+}
+
+enum ArtifactByteDelivery {
+  ARTIFACT_BYTE_DELIVERY_UNSPECIFIED = 0;
+  ARTIFACT_BYTE_DELIVERY_MANAGED = 1;
+  ARTIFACT_BYTE_DELIVERY_REFERENCE_ONLY = 2;
+}
+
+message ArtifactMetadata {
+  reserved 6;
+  reserved "input_artifact_ids";
+
+  athena.value.v1.ArtifactRef artifact = 1;
+  optional string format = 2;
+  optional string media_type = 3;
+  repeated string tags = 4;
+  athena.value.v1.Value metadata = 5;
+  ArtifactByteDelivery byte_delivery = 7;
+}
+
+message GetArtifactRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string artifact_id = 3;
+}
+
+message AcquireArtifactDownloadRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string artifact_id = 3;
+}
+
+message PrepareRuntimeCallInputUploadRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string call_key = 3;
+  // Escaped JSON Pointer path within the input tree, without a leading slash.
+  string input_name = 4;
+  bytes sha256 = 5;
+  uint64 byte_length = 6;
+  optional string media_type = 7;
+  optional string codec = 8;
+}
+
+message PrepareRuntimeCallInputUploadResponse {
+  string input_upload_id = 1;
+  bool upload_required = 2;
+  oneof target {
+    LocalOutputTarget local = 3;
+    SignedOutputTarget signed = 4;
+  }
+  optional athena.execution.v1.RuntimeInput committed_input = 5;
+}
+
+message CommitRuntimeCallInputUploadRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string call_key = 3;
+  // Escaped JSON Pointer path within the input tree, without a leading slash.
+  string input_name = 4;
+  string input_upload_id = 5;
+}
+
+message CreateRuntimeCallRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string call_key = 3;
+  athena.workflow.v1.CallSource source = 4;
+  optional athena.workflow.v1.CodeSelector code_selector = 5;
+  repeated athena.execution.v1.NamedRuntimeInput inputs = 6;
+}
+
+message GetRuntimeCallRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string call_key = 3;
+}
+
+message ConsumeRuntimeCallRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string call_key = 3;
+}
+
+message CancelRuntimeCallRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string call_key = 3;
+}
+
+enum RuntimeCallState {
+  RUNTIME_CALL_STATE_UNSPECIFIED = 0;
+  RUNTIME_CALL_STATE_PENDING = 1;
+  RUNTIME_CALL_STATE_RUNNING = 2;
+  RUNTIME_CALL_STATE_SUCCEEDED = 3;
+  RUNTIME_CALL_STATE_FAILED = 4;
+  RUNTIME_CALL_STATE_KILLED = 5;
+}
+
+// Output reads are separate from call-state observation. They retain the
+// parent's existing consumption grant and never hydrate bulk bytes.
+message GetRuntimeCallOutputRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string call_key = 3;
+  string name = 4;
+}
+
+message ListRuntimeCallOutputsRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  string call_key = 3;
+  uint32 page_size = 4;
+  optional string page_token = 5;
+}
+
+message RuntimeCallError {
+  string code = 1;
+  string message = 2;
+}
+
+message RuntimeCallSnapshot {
+  string runtime_call_id = 1;
+  string call_key = 2;
+  RuntimeCallState state = 3;
+  uint64 version = 4;
+  athena.workflow.v1.CallSource source = 5;
+  athena.workflow.v1.CodeRef exact_code_ref = 6;
+  optional string child_root_node_id = 7;
+  reserved 8;
+  reserved "outputs";
+  optional RuntimeCallError error = 9;
+  optional google.protobuf.Timestamp cancel_requested_at = 10;
+  optional google.protobuf.Timestamp result_consumed_at = 11;
+}
+
+// NamedBlockOutput preserves the declared output name beside its exact value.
+message NamedBlockOutput {
+  reserved 3;
+  reserved "linked_artifact_id";
+  string name = 1;
+  athena.value.v1.Value value = 2;
+}
+
+message BlockOutputs {
+  repeated NamedBlockOutput outputs = 1;
+}
+
+// BlockExpansion is a closed runtime graph in the canonical recursive IR.
+message BlockExpansion {
+  athena.workflow.v1.WorkflowIr ir = 1;
+  reserved 2;
+  reserved "outputs";
+}
+
+message BlockCompletion {
+  oneof kind {
+    BlockOutputs outputs = 1;
+    BlockExpansion expansion = 2;
+  }
+}
+
+// A terminal worker outcome. Operation retryability does not authorize replay
+// of the enclosing block; system redispatch belongs to the execution supervisor.
+message BlockFailure {
+  athena.common.v1.Failure failure = 1;
+  reserved 2;
+  reserved "message";
+  string traceback = 3;
+}
+
+message BlockCancelled {
+  string reason = 1;
+}
+
+// Sent only when one or more worker events lacked a confirmed acknowledgement.
+message EventDeliveryDiagnostic {
+  uint64 unconfirmed_count = 1;
+  string first_event_id = 2;
+  string last_event_id = 3;
+  string last_error = 4;
+}
+
+// FinishAttempt is idempotent by task_id. Rust retains the response until the
+// child has observed it, so an ambiguous unary response may be retried.
+message FinishAttemptRequest {
+  WorkerFence fence = 1;
+  string task_id = 2;
+  oneof outcome {
+    BlockCompletion completed = 3;
+    BlockFailure failed = 4;
+    BlockCancelled cancelled = 5;
+  }
+  EventDeliveryDiagnostic event_delivery_diagnostic = 6;
+}
+
+enum FinishDisposition {
+  FINISH_DISPOSITION_UNSPECIFIED = 0;
+  FINISH_DISPOSITION_APPLIED = 1;
+  FINISH_DISPOSITION_ALREADY_APPLIED = 2;
+  FINISH_DISPOSITION_STALE_REJECTED = 3;
+}
+
+message FinishAttemptResponse {
+  FinishDisposition disposition = 1;
+}
+
+// First frame admits the worker; subsequent fenced frames prove worker liveness.
+// Heartbeats continue during execution, child-call waits, and healthy pauses.
+message AssignmentControlRequest {
+  reserved 2, 3;
+  reserved "task_accepted", "going_away";
+
+  WorkerFence fence = 1;
+}
+
+message AssignBlockTask {
+  BlockTaskDescriptor task = 1;
+}
+
+message CancelBlockTask {
+  string task_id = 1;
+  string reason = 2;
+}
+
+message DrainBlockWorker {
+  uint32 grace_seconds = 1;
+}
+
+message AssignmentControlResponse {
+  oneof body {
+    AssignBlockTask assign_task = 1;
+    CancelBlockTask cancel_task = 2;
+    DrainBlockWorker drain = 3;
+  }
+}
+
+enum WorkerLogLevel {
+  WORKER_LOG_LEVEL_UNSPECIFIED = 0;
+  WORKER_LOG_LEVEL_DEBUG = 1;
+  WORKER_LOG_LEVEL_INFO = 2;
+  WORKER_LOG_LEVEL_WARNING = 3;
+  WORKER_LOG_LEVEL_ERROR = 4;
+}
+
+message WorkerLogEvent {
+  WorkerLogLevel level = 1;
+  string message = 2;
+  optional string target = 3;
+}
+
+message WorkerProgressEvent {
+  string name = 1;
+  uint64 completed = 2;
+  optional uint64 total = 3;
+  optional string message = 4;
+}
+
+message WorkerMetricEvent {
+  string name = 1;
+  double value = 2;
+  optional double step = 3;
+  reserved 4;
+  reserved "labels";
+}
+
+// PublishEventsRequest is independently acknowledged for bounded backpressure.
+message PublishEventsRequest {
+  WorkerFence fence = 1;
+  string event_id = 2;
+  string task_id = 3;
+  oneof event {
+    WorkerLogEvent log = 4;
+    WorkerProgressEvent progress = 5;
+    WorkerMetricEvent metric = 6;
+  }
+}
+
+message PublishEventsResponse {
+  string event_id = 1;
+}

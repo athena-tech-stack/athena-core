@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+package athena.value.v1;
+
+import "athena/value/v1/artifact.proto";
+
+// Shared execution-value budgets. Inline data is budgeted across all named
+// values in one operation; references use the remaining transport headroom.
+// The complete RPC (including its envelope) must still fit MESSAGE_BYTES.
+enum ExecutionValueLimit {
+  EXECUTION_VALUE_LIMIT_UNSPECIFIED = 0;
+  EXECUTION_VALUE_LIMIT_INLINE_BYTES = 1048576;
+  EXECUTION_VALUE_LIMIT_MESSAGE_BYTES = 4194304;
+}
+
+// NullValue is the explicit null member of Value.
+message NullValue {}
+
+// InlineBytes carries only bounded, small byte values. Bulk bytes use BlobRef.
+message InlineBytes {
+  bytes data = 1;
+  optional string media_type = 2;
+}
+
+// EncodedValue preserves an exact ecosystem-native encoding such as canonical
+// JSON or a language-specific serialization. The codec owner defines the
+// bytes; protobuf Struct is not used as a universal value representation.
+message EncodedValue {
+  string codec = 1;
+  oneof body {
+    bytes inline_bytes = 2;
+    BlobRef blob = 3;
+  }
+  optional string media_type = 4;
+  optional string schema_uri = 5;
+}
+
+// ListValue is an ordered logical collection.
+message ListValue {
+  repeated Value items = 1;
+}
+
+// ListRef identifies an immutable ordered list whose pages are existing
+// execution outputs. It is an identity, never a read capability.
+message ListRef {
+  string execution_output_id = 1;
+  uint64 item_count = 2;
+}
+
+// One bounded physical page. Its value is a logical list or its managed JSON
+// backing; item_count describes that list after hydration.
+message ListPage {
+  uint64 start_index = 1;
+  uint64 item_count = 2;
+  Value value = 3;
+  string page_output_id = 4;
+}
+
+// ObjectField is one ordered, uniquely named object field.
+message ObjectField {
+  string name = 1;
+  Value value = 2;
+}
+
+// ObjectValue preserves authored field order across canonical wire, native,
+// storage, browser, and adaptive projections. Boundary validation rejects
+// duplicate names. A final executor-private JSON map is name-addressed and may
+// sort its keys.
+message ObjectValue {
+  repeated ObjectField fields = 1;
+}
+
+// Value is Athena's logical typed value. Integers use one canonical decimal
+// spelling because Protobuf integer scalars are bounded while Athena values
+// are not. Boundaries reject leading zeroes, a leading plus, and negative zero.
+message Value {
+  reserved 5;
+  reserved "signed_integer", "unsigned_integer";
+
+  oneof kind {
+    NullValue null_value = 1;
+    bool bool_value = 2;
+    string string_value = 3;
+    string integer_decimal = 4;
+    double float_value = 6;
+    InlineBytes inline_bytes = 7;
+    BlobRef blob_ref = 8;
+    ArtifactRef artifact_ref = 9;
+    ListValue list_value = 10;
+    ObjectValue object_value = 11;
+    EncodedValue encoded_value = 12;
+    ListRef list_ref = 13;
+  }
+}
+
+// NamedValue is one ordered name/value pair.
+message NamedValue {
+  string name = 1;
+  Value value = 2;
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_mutation_claims SET status = $3, completed_at = now() WHERE id = $1 AND claim_token = $2 AND session_id = $4 AND attachment_id = $5 AND user_id = $6 AND authoring_context_id = $7 AND status = 'active'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6f3547513e358ec9b1ca553f8176ae62a71960f6f5e8cf963efb7ccae61a6b39"
+}

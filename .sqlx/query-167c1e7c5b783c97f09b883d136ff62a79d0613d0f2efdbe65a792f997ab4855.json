@@ -1,0 +1,67 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT run.id, run.name, run.run_number, run.status, run.launch_source, run.failure, workspace.name AS \"workspace_name?\", (SELECT count(*) FROM jsonb_object_keys(plan.payload->'execution')) AS \"node_count!\" FROM runs run LEFT JOIN workspaces workspace ON workspace.id::text = run.launch_source ->> 'workspace_id' JOIN compiled_execution_plans plan ON plan.run_id = run.id WHERE run.lab_id = $1 AND (run.id = $3 OR ( run.status IN ('preparing', 'created', 'running', 'paused', 'failed') AND run.launch_session_id = $2 AND ($4::uuid IS NULL OR run.launch_source ->> 'workspace_id' = $4::text) )) ORDER BY CASE WHEN run.id = $3 THEN 0 ELSE 1 END, run.created_at DESC, run.id DESC LIMIT 3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "launch_source",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 5,
+        "name": "failure",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 6,
+        "name": "workspace_name?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "node_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "167c1e7c5b783c97f09b883d136ff62a79d0613d0f2efdbe65a792f997ab4855"
+}

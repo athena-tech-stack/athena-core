@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, lab_id, created_by, name, tags, metadata, source_kind, external_uri) VALUES ($1, $2, $3, 'callback-result', ARRAY[]::varchar[], '{}'::jsonb, 'external', 's3://workflow-runtime/callback-result')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a9bb8fcfb0a78756898cf6ae267385b19f179ac1a29baf42d0b07c04803c3995"
+}

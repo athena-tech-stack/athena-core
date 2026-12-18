@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM attachment_mutation_checkouts checkout JOIN session_attachment_mutation_claims claim ON claim.id = checkout.claim_id WHERE checkout.authoring_context_id = $1 AND checkout.compute_endpoint_id = $2 AND claim.status = 'active' AND claim.lease_expires_at > now() AND ($3::uuid IS NULL OR claim.id <> $3)) AS \"busy!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "busy!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "eb70d61e42e4b2a74f3aaca5deba085cd81c2dc10b4b4a1efb36e31197204a5e"
+}

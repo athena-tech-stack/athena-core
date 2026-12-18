@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id AS turn_call_id, tool_index, tool_use_id, tool_name, state FROM session_turn_calls WHERE turn_id = $1 AND state = ANY($2) ORDER BY tool_index ASC, id ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "turn_call_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "tool_index",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "tool_use_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "tool_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "state",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "1c3e0b77ebcc44f1c09bc21486d616979eba2dcafe69e5f61a28e989eb5bd4fa"
+}

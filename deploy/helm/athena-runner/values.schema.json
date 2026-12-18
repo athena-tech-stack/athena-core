@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "image": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*@sha256:[0-9a-f]{64}$"
+    },
+    "imagePullSecrets": {},
+    "serverUrl": {},
+    "installationId": {},
+    "name": {},
+    "computeCredential": {},
+    "workerLimit": {},
+    "acceleratorProfiles": {},
+    "workers": {},
+    "resources": {},
+    "nodeSelector": {},
+    "tolerations": {}
+  }
+}

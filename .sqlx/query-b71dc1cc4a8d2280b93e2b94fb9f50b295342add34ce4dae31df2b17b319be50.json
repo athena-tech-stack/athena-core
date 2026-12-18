@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id AS \"id!\"\n        FROM code_bundle_uploads\n        WHERE ($2::uuid IS NULL OR id > $2) AND ((status = 'pending' AND created_at < $1)\n           OR (status = 'promoting' AND (\n               promotion_claim_expires_at <= now() OR\n               (promotion_claim_expires_at IS NULL AND created_at < $1)))\n           OR (status = 'abandoning' AND (\n               promotion_claim_expires_at <= now() OR\n               promotion_claim_expires_at IS NULL))\n           OR (status = 'finalized' AND staging_key IS NOT NULL AND (\n               promotion_claim_expires_at <= now() OR\n               promotion_claim_expires_at IS NULL))\n        )\n        ORDER BY id LIMIT $3\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b71dc1cc4a8d2280b93e2b94fb9f50b295342add34ce4dae31df2b17b319be50"
+}

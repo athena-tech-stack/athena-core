@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_endpoint_repository_mounts (id, compute_endpoint_id, workspace_id, local_path, canonical_remote_name) VALUES ($1, $2, $3, '/repos/shared', 'origin')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1fd2b21be9b55823871e05c6bc234b5d382776f6322ed43550131b61f099ca9d"
+}

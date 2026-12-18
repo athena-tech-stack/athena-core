@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO login_sessions (id, status, user_id, expires_at) VALUES ($1, $2::text::loginsessionstatus, $3, clock_timestamp() - interval '1 second')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "06b3c3dcce6ec9e7e1022e27a93a34ce92bc2fdf993b78a3025077674b4f874a"
+}

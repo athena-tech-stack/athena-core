@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET approval_mode = 'ask', memory_namespaces = ARRAY['a']::text[], authority_kind='lab_role', authority_role='viewer' WHERE id=$1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a186d61a681cf945527d352f7ba776612feb2cabfe7bfcc7b265adaa016bad7a"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_output_references SET artifact_id = $2 WHERE execution_output_id = $1 AND path = ''",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1d3b7f8774b6733b817ca7d32ab6fb9f11f9450e377e6eb7f1a83ee3c8d2f746"
+}

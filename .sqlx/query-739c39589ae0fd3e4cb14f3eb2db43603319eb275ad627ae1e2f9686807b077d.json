@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "LOCK TABLE compute_endpoint_outbound_commands IN SHARE MODE",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "739c39589ae0fd3e4cb14f3eb2db43603319eb275ad627ae1e2f9686807b077d"
+}

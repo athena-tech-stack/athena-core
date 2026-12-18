@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id,\n               lease_expires_at,\n               status,\n               dispatch_id,\n               dispatch_token,\n               compute_endpoint_id,\n               compute_endpoint_backend_id\n        FROM execution_attempts\n        WHERE id = $1\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lease_expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "dispatch_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "dispatch_token",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "compute_endpoint_backend_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "f283ed2059d1d86bdc9f0bca22f880a66f9b7b1566bbceee53ee61658b03b87d"
+}

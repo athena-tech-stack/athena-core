@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE events SET payload = '{\"value\":\"not-a-number\"}'::jsonb WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c4342e8ce42c4e5e9a72e8c9472ad311e6a7abe19aa4f879d36ef253cd9580f3"
+}

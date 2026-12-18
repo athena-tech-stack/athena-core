@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE overlay_inspectors inspector\n        SET recent_diagnostics = (\n            SELECT COALESCE(jsonb_agg(retained.value ORDER BY retained.ordinality), '[]'::jsonb)\n            FROM (\n                SELECT value, ordinality,\n                       row_number() OVER (ORDER BY ordinality DESC) AS newest_position,\n                       sum(octet_length(value::text) + 2) OVER (ORDER BY ordinality DESC) AS total_bytes\n                FROM jsonb_array_elements(inspector.recent_diagnostics || jsonb_build_array($3::jsonb))\n                     WITH ORDINALITY\n            ) retained\n            WHERE retained.newest_position <= 20 AND retained.total_bytes <= 65536\n        )\n        WHERE inspector.id = $1 AND inspector.attachment_id = $2 AND inspector.created_by = $4\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Jsonb",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f5b0ca5e3c673040919fe61a11dc4898bae4bd3fa05ed21171e90127c5f19bfa"
+}

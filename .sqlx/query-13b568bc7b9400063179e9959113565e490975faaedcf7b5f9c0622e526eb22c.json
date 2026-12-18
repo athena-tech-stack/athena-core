@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM session_attachment_initialization_intents WHERE id = $1 AND command_id = $2 AND claim_token = $3 AND attachment_id = $4 AND user_id = $5 AND authoring_context_id = $6 AND status = 'dispatching' FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "13b568bc7b9400063179e9959113565e490975faaedcf7b5f9c0622e526eb22c"
+}

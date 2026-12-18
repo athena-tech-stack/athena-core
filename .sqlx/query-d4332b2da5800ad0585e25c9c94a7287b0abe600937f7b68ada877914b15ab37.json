@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT event.payload AS \"payload!: Value\"\n           FROM session_directives wake\n           JOIN session_events event ON event.directive_id = wake.id\n               AND event.transcript_id = wake.transcript_id AND event.kind = 'agent_completion'\n           WHERE wake.transcript_id = $1 AND wake.completion_receipt_id = ANY($2)\n               AND wake.kind = 'system_event' AND wake.status = 'pending'\n           ORDER BY event.seq",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payload!: Value",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d4332b2da5800ad0585e25c9c94a7287b0abe600937f7b68ada877914b15ab37"
+}

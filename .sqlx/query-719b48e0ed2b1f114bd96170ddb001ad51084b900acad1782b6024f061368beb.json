@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (COALESCE((SELECT SUM(size_bytes) FROM managed_artifact_blobs WHERE lab_id = $1), 0) + COALESCE((SELECT SUM(size_bytes) FROM ( SELECT MAX(size_bytes) AS size_bytes FROM code_bundles WHERE lab_id = $1 GROUP BY content_hash ) bundles), 0))::bigint AS \"bytes!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "bytes!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "719b48e0ed2b1f114bd96170ddb001ad51084b900acad1782b6024f061368beb"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inference_quota_pools SET tokens_per_minute = 50000 WHERE key = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f829f98ba1dedc1b354eab9185ceb49a5e4ceb1f7441f5f3d2626d438ed7f4b8"
+}

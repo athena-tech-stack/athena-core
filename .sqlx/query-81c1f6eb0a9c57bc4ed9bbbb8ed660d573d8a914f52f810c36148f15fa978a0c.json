@@ -1,0 +1,79 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT endpoint.id, endpoint.compute_pool_id, pool.scope AS compute_pool_scope, pool.name AS compute_pool_name, endpoint.compute_identity_id, endpoint.enrolled_by_user_id, endpoint.name, endpoint.machine_id, endpoint.status, endpoint.telemetry_json FROM compute_endpoints endpoint JOIN compute_pools pool ON pool.id = endpoint.compute_pool_id WHERE endpoint.id = ANY($1) AND pool.lab_id = $2 ORDER BY endpoint.name COLLATE \"C\" ASC, endpoint.id ASC LIMIT $3 OFFSET $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "compute_pool_scope",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "compute_pool_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "compute_identity_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "enrolled_by_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "machine_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "telemetry_json",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Uuid",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "81c1f6eb0a9c57bc4ed9bbbb8ed660d573d8a914f52f810c36148f15fa978a0c"
+}

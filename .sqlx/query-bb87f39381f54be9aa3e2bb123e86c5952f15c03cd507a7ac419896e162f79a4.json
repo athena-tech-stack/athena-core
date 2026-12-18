@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*)::bigint AS \"value!\" FROM events WHERE run_id = $1 AND node_id = 'node-a' AND event_type = 'attempt_status' AND payload->>'status' = 'running'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bb87f39381f54be9aa3e2bb123e86c5952f15c03cd507a7ac419896e162f79a4"
+}

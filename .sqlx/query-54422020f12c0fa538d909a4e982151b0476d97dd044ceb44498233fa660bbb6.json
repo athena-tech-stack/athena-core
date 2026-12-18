@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inference_connections (id, scope, team_id, name, endpoint_url, auth_mode, secret_source, secret_env_var, is_active) VALUES ($1, 'team', $2, 'Missing credential', 'https://missing-credential.example.test/v1', 'bearer', 'environment', 'CATALOG_READINESS_SECRET', true)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "54422020f12c0fa538d909a4e982151b0476d97dd044ceb44498233fa660bbb6"
+}

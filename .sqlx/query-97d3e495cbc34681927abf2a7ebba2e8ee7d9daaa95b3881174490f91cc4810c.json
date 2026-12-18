@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_transcript_items (id, session_id, transcript_id, seq, role, kind, payload, visible_to_ui, visible_to_model) SELECT $1,$2,t.id,$4,'user','session_context',$5,false,$6 FROM session_transcripts t WHERE t.id = $3 AND t.context_generation = $7 AND (SELECT COALESCE(MAX(seq),0)+1 FROM session_transcript_items WHERE transcript_id = t.id) = $4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Jsonb",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "97d3e495cbc34681927abf2a7ebba2e8ee7d9daaa95b3881174490f91cc4810c"
+}

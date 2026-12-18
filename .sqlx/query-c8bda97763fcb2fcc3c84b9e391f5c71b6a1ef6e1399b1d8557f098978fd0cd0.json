@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COALESCE(SUM(reservation.expected_size_bytes), 0)::bigint AS \"reserved_bytes!\"\n        FROM (\n            SELECT MAX(au.expected_size_bytes) AS expected_size_bytes\n            FROM artifact_uploads au\n            JOIN labs l ON l.id = au.lab_id\n            WHERE l.team_id = $1\n              AND au.status IN ('pending', 'promoting', 'uploaded', 'reused', 'abandoning')\n              AND NOT EXISTS (\n                  SELECT 1 FROM managed_artifact_blobs blob\n                  WHERE blob.lab_id = au.lab_id\n                    AND blob.content_hash = au.expected_content_hash\n              )\n            GROUP BY au.lab_id, au.expected_content_hash\n            UNION ALL\n            SELECT MAX(cbu.expected_size_bytes) AS expected_size_bytes\n            FROM code_bundle_uploads cbu\n            JOIN labs l ON l.id = cbu.lab_id\n            WHERE l.team_id = $1\n              AND cbu.status IN ('pending', 'promoting', 'abandoning')\n              AND NOT EXISTS (\n                  SELECT 1 FROM code_bundles cb\n                  WHERE cb.lab_id = cbu.lab_id\n                    AND cb.content_hash = cbu.expected_content_hash\n              )\n            GROUP BY cbu.lab_id, cbu.expected_content_hash\n            UNION ALL\n            SELECT ib.size_bytes AS expected_size_bytes\n            FROM inspector_bundles ib JOIN labs l ON l.id = ib.lab_id\n            WHERE l.team_id = $1 AND NOT ib.accounted\n        ) reservation\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "reserved_bytes!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c8bda97763fcb2fcc3c84b9e391f5c71b6a1ef6e1399b1d8557f098978fd0cd0"
+}

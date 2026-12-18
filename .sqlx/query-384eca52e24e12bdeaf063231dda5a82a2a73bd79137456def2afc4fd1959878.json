@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_mutation_claims SET reserves_publication = true WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "384eca52e24e12bdeaf063231dda5a82a2a73bd79137456def2afc4fd1959878"
+}

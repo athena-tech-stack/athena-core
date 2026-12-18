@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT id, model_key, name, label, description, context_window_tokens, auto_compact_input_tokens, scope, provenance FROM models WHERE is_active = true AND is_manifest_present = true AND (scope = 'installation' OR (scope = 'team' AND team_id = $1)) ORDER BY created_at, id) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "901cd9d0c075eab7ec51bc11de16f97174c5c7bea3ad5ccba62c655375772232"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO managed_artifact_blobs (id, lab_id, content_hash, size_bytes, ref_count) VALUES ($1, $2, $3, 4, 1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b2bdb989f311c2331d5d8d3214f85ecb6dc62509a73160e870eeeea08acf9bab"
+}

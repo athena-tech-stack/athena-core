@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_process_sessions SET state = 'outcome_unknown', updated_at = now() WHERE transcript_id = $1 AND state = 'starting' AND updated_at <= now() - interval '60 seconds'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a46c8ca9220fdcb4254f9872610f892060657ff7aff3c6249f4838d140cc47e0"
+}

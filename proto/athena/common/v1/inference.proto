@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package athena.common.v1;
+
+// A route advertises values of one control. An omitted message means the
+// upstream receives no explicit thinking selection.
+message ThinkingChoice {
+  oneof control {
+    string effort = 1;
+    uint32 budget_tokens = 2;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_identities identity SET status = 'revoked', revoked_at = COALESCE(revoked_at, $3) FROM compute_pools compute_pool WHERE identity.compute_pool_id = compute_pool.id AND identity.id = $1 AND compute_pool.lab_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "091ba2222ed1557a51a481c474d10f25de356f2a5465696d1390c946ea947078"
+}

@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT compute_endpoint_id, target_connection_generation, payload_proto, payload_digest, result_id AS \"result_id!\", result_proto AS \"result_proto!\" FROM compute_endpoint_outbound_commands WHERE id = $1 AND completed_at IS NOT NULL AND result_proto IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "target_connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "payload_proto",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 3,
+        "name": "payload_digest",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 4,
+        "name": "result_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "result_proto!",
+        "type_info": "Bytea"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "a59d82154d505f15704eaf6f65eeeec81b6f901d34b0968023362ae6bbf15b5b"
+}

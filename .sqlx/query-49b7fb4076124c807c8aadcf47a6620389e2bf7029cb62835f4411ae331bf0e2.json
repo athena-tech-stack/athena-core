@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.ui_visibility_generation, item.visible_to_ui, item.ui_visibility_ended_generation FROM session_transcripts transcript JOIN session_transcript_items item ON item.transcript_id = transcript.id WHERE transcript.id = $1 AND item.id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ui_visibility_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "visible_to_ui",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "ui_visibility_ended_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "49b7fb4076124c807c8aadcf47a6620389e2bf7029cb62835f4411ae331bf0e2"
+}

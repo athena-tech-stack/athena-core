@@ -1,0 +1,91 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT process.id, process.session_id, process.transcript_id,\n                  process.attachment_id, process.start_turn_call_id,\n                  process.compute_endpoint_id, process.connection_generation,\n                  process.materialization_binding_id, process.state, process.tty,\n                  process.exit_code, process.final_projection\n           FROM session_process_sessions process\n           JOIN session_attachments attachment\n             ON attachment.id = process.attachment_id\n            AND attachment.session_id = process.session_id\n           LEFT JOIN session_transcripts transcript\n             ON transcript.id = process.transcript_id\n           WHERE process.id = $1\n             AND process.session_id = $2\n             AND process.transcript_id IS NOT DISTINCT FROM $3\n             AND attachment.user_id = $4\n             AND (process.transcript_id IS NULL OR\n                      (transcript.user_id = $4 AND transcript.ended_at IS NULL))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "transcript_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "start_turn_call_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "materialization_binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "state",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "tty",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 10,
+        "name": "exit_code",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "final_projection",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "ba6d35c7fd138029b01ef8b84e0b59477ec1856a575fd886952474d16cd229e4"
+}

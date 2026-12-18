@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_process_sessions\n           SET state = $3,\n               exit_code = $4,\n               last_command_id = $5,\n               updated_at = now(),\n               completed_at = CASE WHEN $6 THEN COALESCE(completed_at, now()) ELSE NULL END,\n               final_projection = CASE WHEN $6 THEN $7::jsonb ELSE NULL END\n           WHERE id = $1\n             AND connection_generation = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Varchar",
+        "Int4",
+        "Uuid",
+        "Bool",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "508fb684f054a284033592c7dc018524b3f2ab36a66def3f288c5e01f3400f5e"
+}

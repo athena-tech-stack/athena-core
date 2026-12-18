@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT bool_and(revoked_at IS NOT NULL) AS \"value!\" FROM compute_identity_tokens WHERE compute_identity_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "6ace65e92b5c3aa8690c5107a62f2f4f74954e75ac6c68ed314503eb77d888d2"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO authoring_context_verification_states (id, authoring_context_id, created_at, updated_at) VALUES ($1, $2, now(), now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "67143cadd06f6726ffc4e3ff141cfa4cbb761fc1af444778e60a3f0341577358"
+}

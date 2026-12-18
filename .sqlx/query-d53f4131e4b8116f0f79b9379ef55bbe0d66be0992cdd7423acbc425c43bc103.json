@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inference_connections SET name = $2, endpoint_url = $3, auth_mode = $4, auth_header_name = $5, secret_source = $6, secret_env_var = $7, encrypted_credential = NULL, is_active = true, updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d53f4131e4b8116f0f79b9379ef55bbe0d66be0992cdd7423acbc425c43bc103"
+}

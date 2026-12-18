@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT estimated_tokens, observed_tokens FROM inference_admission_requests WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "estimated_tokens",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "observed_tokens",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "e14a4123463a174136b053aae10a00581bbefc5af224d3efd6bc7d492c9592f3"
+}

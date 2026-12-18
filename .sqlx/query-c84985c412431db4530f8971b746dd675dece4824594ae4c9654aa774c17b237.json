@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (EXISTS ( SELECT 1 FROM session_directives WHERE transcript_id = $1 AND status = 'processing' ) OR EXISTS ( SELECT 1 FROM session_turns turn JOIN session_directives source ON source.id = turn.source_directive_id WHERE turn.transcript_id = $1 AND source.status = 'processing' AND turn.phase IN ('model_running', 'scheduling', 'waiting_approval', 'waiting_session_question') )) AS \"has_active_work!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "has_active_work!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c84985c412431db4530f8971b746dd675dece4824594ae4c9654aa774c17b237"
+}

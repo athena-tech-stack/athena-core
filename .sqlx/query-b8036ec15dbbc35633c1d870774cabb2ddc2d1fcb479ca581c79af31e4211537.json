@@ -1,0 +1,120 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                WITH series AS (\n                    SELECT run_id,\n                           node_id,\n                           event_name AS name,\n                           COUNT(*)::bigint AS point_count,\n                           MIN(run_sequence) AS first_sequence,\n                           MAX(run_sequence) AS latest_sequence\n                    FROM events\n                    WHERE run_id = ANY($1)\n                      AND event_type = 'metric'\n                      AND event_name IS NOT NULL\n                      AND event_name = ANY($2)\n                      AND ($3::text IS NULL OR node_id = $3)\n                      AND ($8::uuid[] IS NULL OR (run_id, node_id) IN (SELECT * FROM unnest($8, $9::text[])))\n                    GROUP BY run_id, node_id, event_name\n                ), page AS (\n                    SELECT run_id, node_id, name, point_count,\n                           first_sequence, latest_sequence\n                    FROM series\n                    WHERE $4::uuid IS NULL\n                       OR (run_id, node_id IS NOT NULL, COALESCE(node_id, ''), name)\n                          > ($4, $5::text IS NOT NULL, COALESCE($5, ''), $6::text)\n                    ORDER BY run_id, node_id NULLS FIRST, name\n                    LIMIT $7\n                )\n                SELECT page.run_id AS \"run_id!\",\n                       page.node_id,\n                       page.name AS \"name!\",\n                       page.point_count AS \"point_count!\",\n                       first_event.id AS \"first_event_id!\",\n                       first_event.run_sequence AS \"first_run_sequence!\",\n                       first_event.execution_attempt_id AS \"first_execution_attempt_id?\",\n                       COALESCE(first_event.payload -> 'value', 'null'::jsonb) AS \"first_value!\",\n                       COALESCE(first_event.payload -> 'step', 'null'::jsonb) AS \"first_step!\",\n                       first_event.created_at AS \"first_created_at!\",\n                       latest_event.id AS \"latest_event_id!\",\n                       latest_event.run_sequence AS \"latest_run_sequence!\",\n                       latest_event.execution_attempt_id AS \"latest_execution_attempt_id?\",\n                       COALESCE(latest_event.payload -> 'value', 'null'::jsonb) AS \"latest_value!\",\n                       COALESCE(latest_event.payload -> 'step', 'null'::jsonb) AS \"latest_step!\",\n                       latest_event.created_at AS \"latest_created_at!\"\n                FROM page\n                JOIN events AS first_event\n                  ON first_event.run_id = page.run_id\n                 AND first_event.node_id IS NOT DISTINCT FROM page.node_id\n                 AND first_event.event_name = page.name\n                 AND first_event.run_sequence = page.first_sequence\n                JOIN events AS latest_event\n                  ON latest_event.run_id = page.run_id\n                 AND latest_event.node_id IS NOT DISTINCT FROM page.node_id\n                 AND latest_event.event_name = page.name\n                 AND latest_event.run_sequence = page.latest_sequence\n                ORDER BY page.run_id, page.node_id NULLS FIRST, page.name\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "name!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "point_count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "first_event_id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "first_run_sequence!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "first_execution_attempt_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "first_value!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "first_step!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "first_created_at!",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "latest_event_id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 11,
+        "name": "latest_run_sequence!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 12,
+        "name": "latest_execution_attempt_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 13,
+        "name": "latest_value!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 14,
+        "name": "latest_step!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 15,
+        "name": "latest_created_at!",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "TextArray",
+        "Text",
+        "Uuid",
+        "Text",
+        "Text",
+        "Int8",
+        "UuidArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      null,
+      false,
+      false,
+      true,
+      null,
+      null,
+      false,
+      false,
+      false,
+      true,
+      null,
+      null,
+      false
+    ]
+  },
+  "hash": "b8036ec15dbbc35633c1d870774cabb2ddc2d1fcb479ca581c79af31e4211537"
+}

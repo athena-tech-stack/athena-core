@@ -1,0 +1,157 @@
+syntax = "proto3";
+
+package athena.execution.v1;
+
+import "athena/value/v1/value.proto";
+import "athena/workflow/v1/workflow.proto";
+
+// AttemptStatus is the durable state of one execution attempt.
+enum AttemptStatus {
+  ATTEMPT_STATUS_UNSPECIFIED = 0;
+  ATTEMPT_STATUS_PENDING = 1;
+  ATTEMPT_STATUS_PENDING_PLACEMENT = 2;
+  ATTEMPT_STATUS_CONTEXT_PENDING = 3;
+  ATTEMPT_STATUS_DISPATCHED = 4;
+  ATTEMPT_STATUS_RUNNING = 5;
+  ATTEMPT_STATUS_KILLING = 6;
+  ATTEMPT_STATUS_SUCCEEDED = 7;
+  ATTEMPT_STATUS_FAILED = 8;
+  ATTEMPT_STATUS_SKIPPED = 9;
+  ATTEMPT_STATUS_KILLED = 10;
+}
+
+// ExecutionBackend is one evidenced execution backend.
+enum ExecutionBackend {
+  EXECUTION_BACKEND_UNSPECIFIED = 0;
+  EXECUTION_BACKEND_PROCESS = 1;
+  EXECUTION_BACKEND_DOCKER = 2;
+  EXECUTION_BACKEND_KUBERNETES = 3;
+}
+
+// ComputePoolScope is the ownership scope of a compute pool.
+enum ComputePoolScope {
+  COMPUTE_POOL_SCOPE_UNSPECIFIED = 0;
+  COMPUTE_POOL_SCOPE_PERSONAL = 1;
+  COMPUTE_POOL_SCOPE_LAB = 2;
+}
+
+// ResolutionMode controls whether a node may reuse or seed prior outputs.
+enum ResolutionMode {
+  RESOLUTION_MODE_UNSPECIFIED = 0;
+  RESOLUTION_MODE_CACHE = 1;
+  RESOLUTION_MODE_EXECUTE = 2;
+  RESOLUTION_MODE_SEED = 3;
+}
+
+// CodeTransportMode selects how code is delivered to remote execution backends.
+enum CodeTransportMode {
+  CODE_TRANSPORT_MODE_UNSPECIFIED = 0;
+  CODE_TRANSPORT_MODE_CODE_BUNDLE = 1;
+}
+
+// ComputePoolRef is a structured compute-pool selector.
+message ComputePoolRef {
+  ComputePoolScope scope = 1;
+  string name = 2;
+}
+
+// NamedArtifactSeed maps one output name to one durable artifact.
+message NamedArtifactSeed {
+  string output_name = 1;
+  string artifact_id = 2;
+}
+
+// ResolutionPolicy controls output resolution for one node.
+message ResolutionPolicy {
+  optional ResolutionMode mode = 1;
+  oneof source_run {
+    string source_run_id = 2;
+    athena.value.v1.NullValue clear_source_run = 4;
+  }
+  optional ArtifactSeeds artifacts = 3;
+}
+
+// ArtifactSeeds preserves an explicitly authored empty mapping.
+message ArtifactSeeds {
+  repeated NamedArtifactSeed entries = 1;
+}
+
+// BackendPreference wraps an ordered non-empty backend allowlist so field
+// absence remains distinct from an authored empty list.
+message BackendPreference {
+  repeated ExecutionBackend backends = 1;
+}
+
+// PlacementPolicy is the sparse authored placement overlay. Server-owned
+// defaults remain native Rust policy.
+message PlacementPolicy {
+  optional uint32 priority = 1;
+  optional uint32 queue_timeout_seconds = 2;
+  oneof backend_selection {
+    BackendPreference backends = 3;
+    athena.value.v1.NullValue clear_backends = 8;
+  }
+  optional uint32 system_retry_limit = 4;
+  optional uint32 block_retry_limit = 11;
+  oneof max_execution_setting {
+    uint32 max_execution_seconds = 5;
+    athena.value.v1.NullValue clear_max_execution = 9;
+  }
+  optional uint32 runner_reconnect_grace_seconds = 6;
+  oneof unschedulable_setting {
+    uint32 unschedulable_timeout_seconds = 7;
+    athena.value.v1.NullValue clear_unschedulable_timeout = 10;
+  }
+}
+
+// CodeTransportPolicy selects how code is delivered to remote execution backends.
+message CodeTransportPolicy {
+  reserved 1;
+  reserved "code_bundle";
+  optional CodeTransportMode mode = 2;
+}
+
+// NodeLaunchPolicy is a sparse policy overlay. Presence, not generated scalar
+// defaults, controls whether an authored value participates in lowering.
+message NodeLaunchPolicy {
+  // Omission preserves lower-precedence policy. Rust resolves the final pool.
+  optional ComputePoolRef pool = 1;
+  optional ResolutionPolicy resolution = 2;
+  reserved 3;
+  reserved "worker_reuse";
+  optional CodeTransportPolicy code_transport = 4;
+  optional PlacementPolicy placement = 5;
+}
+
+// ExecutionOverride targets nodes and supplies sparse execution settings.
+message ExecutionOverride {
+  oneof target {
+    string node = 1;
+    athena.workflow.v1.BlockRef block = 2;
+  }
+  optional ComputePoolRef pool = 3;
+  optional ResolutionPolicy resolution = 4;
+  reserved 5;
+  reserved "worker_reuse";
+  optional CodeTransportPolicy code_transport = 6;
+  optional PlacementPolicy placement = 7;
+}
+
+// WorkflowLaunchPolicy holds workflow-level execution defaults and node/block overrides.
+message WorkflowLaunchPolicy {
+  optional NodeLaunchPolicy defaults = 1;
+  reserved 2, 3, 4, 5;
+  reserved "node_overrides", "block_overrides", "blocks", "revision";
+  repeated ExecutionOverride overrides = 6;
+}
+
+// ExecutionAttempt is a read projection of one durable attempt. Generated
+// messages do not own state transitions or persistence.
+message ExecutionAttempt {
+  string execution_attempt_id = 1;
+  string run_id = 2;
+  string node_id = 3;
+  uint32 attempt_number = 4;
+  AttemptStatus status = 5;
+  optional string failure_message = 6;
+}

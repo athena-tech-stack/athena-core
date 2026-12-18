@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (\n        WITH candidates AS (\n            SELECT DISTINCT unnest($1::uuid[]) AS compute_endpoint_id\n        ),\n        viable_candidates AS (\n            SELECT candidate.compute_endpoint_id\n            FROM candidates candidate\n            WHERE NOT EXISTS (\n                SELECT 1\n                FROM context_materialization_bindings released_root\n                WHERE released_root.authoring_context_id = $2\n                  AND released_root.workspace_id = $3\n                  AND released_root.compute_endpoint_id = candidate.compute_endpoint_id\n                  AND released_root.binding_kind = 'repository_root'\n                  AND released_root.binding_state = 'released'\n                  AND released_root.released_at IS NOT NULL\n            )\n        )\n        SELECT candidate.compute_endpoint_id,\n               count(binding.id)::bigint AS \"active_binding_count!\"\n        FROM viable_candidates candidate\n        LEFT JOIN context_materialization_bindings binding\n          ON binding.compute_endpoint_id = candidate.compute_endpoint_id\n         AND binding.binding_kind = 'managed_worktree'\n         AND binding.binding_state = 'active'\n         AND binding.released_at IS NULL\n        GROUP BY candidate.compute_endpoint_id\n        ORDER BY candidate.compute_endpoint_id\n        ) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "20dc9af1539752ae863c09179d09f9de84e32e066b765feba61e96c44d316f15"
+}

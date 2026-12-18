@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM context_materialization_bindings WHERE authoring_context_id = $1 AND compute_endpoint_id = $2 AND binding_state = 'active' AND released_at IS NULL) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "001048f2d81fab4165344da1a31d41d752dba819a00067d6d6ca979aac365cb7"
+}

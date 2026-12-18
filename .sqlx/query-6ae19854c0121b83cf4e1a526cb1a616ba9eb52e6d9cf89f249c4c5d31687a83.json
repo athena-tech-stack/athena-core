@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_transcript_items (id, session_id, transcript_id, seq, source_event_id, role, kind, payload, visible_to_ui, visible_to_model, created_at) VALUES ($1, $2, $3, $4, $5, 'system', 'compaction_summary', $6, false, true, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6ae19854c0121b83cf4e1a526cb1a616ba9eb52e6d9cf89f249c4c5d31687a83"
+}

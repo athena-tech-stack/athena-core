@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inference_quota_pools (key, requests_per_minute, tokens_per_minute) VALUES ($1, 1000, 100000)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e186f462f70bd245dea8a67954a91dd9c56077afb0cfea6bd79561823b60367e"
+}

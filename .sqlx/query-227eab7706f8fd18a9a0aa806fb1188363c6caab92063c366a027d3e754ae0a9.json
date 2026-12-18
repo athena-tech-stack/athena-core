@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT expires_at > now() AS \"still_live!\" FROM authoring_context_discovery_refresh_claims WHERE materialization_binding_id = $1 AND claim_token = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "still_live!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "227eab7706f8fd18a9a0aa806fb1188363c6caab92063c366a027d3e754ae0a9"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT ( EXISTS( SELECT 1 FROM session_process_sessions WHERE session_id = $1 AND state IN ('starting', 'running', 'outcome_unknown')) OR EXISTS( SELECT 1 FROM session_attachment_mutation_claims WHERE session_id = $1 AND status = 'active' AND lease_expires_at > now()) OR EXISTS( SELECT 1 FROM session_attachment_placement_intents intent JOIN session_attachments attachment ON attachment.id = intent.attachment_id WHERE attachment.session_id = $1 AND (intent.status = 'pending' OR (intent.status = 'dispatching' AND intent.lease_expires_at > now()))) ) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "8b6dccdc0801c059c4f1060f3d5447ec2570d04e7b553391768b835c1949bca8"
+}

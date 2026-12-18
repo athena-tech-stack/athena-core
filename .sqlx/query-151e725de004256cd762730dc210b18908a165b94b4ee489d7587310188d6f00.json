@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO model_routes (id, model_id, inference_connection_id, adapter, is_active, sort_order) VALUES ($1, $2, $3, 'openai_responses', true, 0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "151e725de004256cd762730dc210b18908a165b94b4ee489d7587310188d6f00"
+}

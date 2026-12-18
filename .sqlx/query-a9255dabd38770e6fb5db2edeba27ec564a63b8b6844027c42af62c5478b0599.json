@@ -1,0 +1,155 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT intent.id AS intent_id,\n               claim.id AS claim_id,\n               claim.claim_token,\n               claim.session_id AS \"session_id!\",\n               intent.attachment_id,\n               intent.user_id,\n               intent.authoring_context_id,\n               context.lab_id,\n               intent.workspace_id,\n               intent.authoring_compute_pool_id,\n               intent.authoring_pool_version,\n               intent.target_compute_endpoint_id,\n               intent.connection_generation AS \"connection_generation!\",\n               intent.target_materialization_binding_id,\n               intent.strategy,\n               mount.local_path AS target_repository_mount_path,\n               mount.canonical_remote_name AS target_repository_remote_name,\n               binding.binding_kind AS \"target_kind?\",\n               COALESCE(binding.materialized_path, intent.adoption_worktree_path) AS \"target_materialized_path?\",\n               intent.adoption_source_binding_id,\n               source.compute_endpoint_id AS \"adoption_source_endpoint_id?\",\n               context.branch_name,\n               published.commit_sha AS \"published_head_sha?\"\n        FROM session_attachment_placement_intents intent\n        JOIN session_attachment_mutation_claims claim\n          ON claim.attachment_id = intent.attachment_id\n         AND claim.user_id = intent.user_id\n         AND claim.authoring_context_id = intent.authoring_context_id\n         AND claim.operation_kind = 'attachment_placement'\n         AND claim.status = 'active'\n         AND claim.lease_expires_at > now()\n        JOIN authoring_contexts context\n          ON context.id = intent.authoring_context_id\n         AND context.workspace_id = intent.workspace_id\n        JOIN compute_endpoint_repository_mounts mount\n          ON mount.compute_endpoint_id = intent.target_compute_endpoint_id\n         AND mount.workspace_id = intent.workspace_id\n        LEFT JOIN context_materialization_bindings binding\n          ON binding.id = intent.target_materialization_binding_id\n        LEFT JOIN context_materialization_bindings source\n          ON source.id = intent.adoption_source_binding_id\n        LEFT JOIN published_branch_heads published\n          ON published.lab_id = context.lab_id\n         AND published.repo_id = context.repo_id\n         AND published.branch_name = context.branch_name\n        WHERE intent.operation_id = $1\n          AND intent.ensure_request_id = $2\n          AND intent.status = 'dispatching'\n          AND intent.lease_expires_at > now()\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "intent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "claim_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "claim_token",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "session_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 9,
+        "name": "authoring_compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "authoring_pool_version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "target_compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 12,
+        "name": "connection_generation!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 13,
+        "name": "target_materialization_binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 14,
+        "name": "strategy",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 15,
+        "name": "target_repository_mount_path",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "target_repository_remote_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 17,
+        "name": "target_kind?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 18,
+        "name": "target_materialized_path?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 19,
+        "name": "adoption_source_binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 20,
+        "name": "adoption_source_endpoint_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 21,
+        "name": "branch_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 22,
+        "name": "published_head_sha?",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      null,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a9255dabd38770e6fb5db2edeba27ec564a63b8b6844027c42af62c5478b0599"
+}

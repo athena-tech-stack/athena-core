@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT lab.id, lab.creator_id, lab.team_id, lab.name, lab.slug, lab.description, lab.default_branch, lab.created_at, lab.updated_at FROM labs lab WHERE lab.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "6e6fb47558050ae470e4f668d279cff072b4800159c36d547f1b4b0a07dfea90"
+}

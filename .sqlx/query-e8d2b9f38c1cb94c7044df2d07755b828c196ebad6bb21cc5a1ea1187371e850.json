@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turns SET usage_pricing_status = 'priced', raw_cost_usd = $2, usage_cost_multiplier = $3, effective_cost_usd = $4 WHERE id = $1 AND usage_pricing_status = 'pending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Numeric",
+        "Numeric",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e8d2b9f38c1cb94c7044df2d07755b828c196ebad6bb21cc5a1ea1187371e850"
+}

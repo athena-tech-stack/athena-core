@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO provider_connections (id, lab_id, name, provider_type, is_active, created_by) VALUES ($1, $2, 'rotation-provider', 's3', true, $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "131b456ae1b6386650c2fb0df62c847f992c5e3723de35d3c82d4640250bf86b"
+}

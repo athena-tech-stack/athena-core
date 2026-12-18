@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(attempt.id)::bigint AS \"value!\" FROM runs run LEFT JOIN execution_attempts attempt ON attempt.run_id = run.id WHERE run.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "8cd4fae6e7c94e300d22493c1171244b867b6b34ff591a3a70d4be2593a14839"
+}

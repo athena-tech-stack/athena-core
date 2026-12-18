@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inference_quota_pools (key, requests_per_minute, tokens_per_minute) VALUES ($1,$2,$3) ON CONFLICT (key) DO UPDATE SET requests_per_minute = EXCLUDED.requests_per_minute, tokens_per_minute = EXCLUDED.tokens_per_minute, is_active = true",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cbfc7449846aeee49eed63b2f1a558831337c34aacbc7d12d9e62c06d3309d1a"
+}

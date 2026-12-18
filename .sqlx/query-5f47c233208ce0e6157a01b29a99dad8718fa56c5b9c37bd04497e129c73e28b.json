@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE model_routes SET is_active = false, updated_at = now() WHERE model_id = $1 AND is_active = true",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5f47c233208ce0e6157a01b29a99dad8718fa56c5b9c37bd04497e129c73e28b"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT st.user_id FROM session_transcripts st JOIN athena_sessions s ON s.id = st.session_id WHERE st.id = $1 AND st.session_id = $2 AND s.lab_id = $3 FOR UPDATE OF st",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ebe97926fd18bc42a879b6ea848ea6704d3d2c12e2145f960824adb890a62de4"
+}

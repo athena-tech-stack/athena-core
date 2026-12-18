@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inspector_bundles SET status = 'ready', manifest = $4, accounted = true, lease_id = NULL, lease_expires_at = NULL, retained_until = now() + interval '15 minutes' WHERE lab_id = $1 AND revision = $2 AND lease_id = $3 AND lease_expires_at > now() AND status = 'validating' AND NOT accounted",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5f9369b41d5e67062ce1b238d24b469e3ee1336bbb7b80f7497269e7321c09f9"
+}

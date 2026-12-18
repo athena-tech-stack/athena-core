@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT seq, payload FROM session_transcript_items WHERE transcript_id = $1 AND kind = 'compaction_summary' ORDER BY seq DESC LIMIT 1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ac4dedae20f8e44fd99c1595b24acee5263a675601aacd7a6bc69ce8a4eef1ca"
+}

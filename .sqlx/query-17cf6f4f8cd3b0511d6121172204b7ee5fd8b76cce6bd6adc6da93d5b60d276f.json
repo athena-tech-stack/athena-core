@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM managed_storage_deletions WHERE team_id <> $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "17cf6f4f8cd3b0511d6121172204b7ee5fd8b76cce6bd6adc6da93d5b60d276f"
+}

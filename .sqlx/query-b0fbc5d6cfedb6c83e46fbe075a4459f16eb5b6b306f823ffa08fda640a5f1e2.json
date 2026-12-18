@@ -1,0 +1,94 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH candidates AS (\n            SELECT DISTINCT artifact_id AS id, run_id AS matched_run_id\n            FROM run_artifact_scope\n            WHERE run_id = ANY($1) AND ($2::text IS NULL OR node_id = $2)\n              AND ($6::uuid[] IS NULL OR (run_id, node_id) IN (SELECT * FROM unnest($6, $7::text[])))\n        )\n        SELECT DISTINCT ON (candidate.matched_run_id) artifact.id, artifact.run_id, artifact.node_id,\n               artifact.name, artifact.format, artifact.mime_type, artifact.tags, artifact.metadata,\n               artifact.size_bytes, artifact.content_hash, artifact.created_at, candidate.matched_run_id\n        FROM candidates candidate JOIN artifacts artifact ON artifact.id = candidate.id\n        WHERE (cardinality($3::text[]) = 0 OR artifact.tags::text[] && $3)\n          AND ($4::text IS NULL OR artifact.name ILIKE $4)\n          AND ($5::text IS NULL OR artifact.mime_type = $5)\n        ORDER BY candidate.matched_run_id, artifact.created_at DESC, artifact.id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "format",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "mime_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "tags",
+        "type_info": "VarcharArray"
+      },
+      {
+        "ordinal": 7,
+        "name": "metadata",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "size_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "content_hash",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "matched_run_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Text",
+        "TextArray",
+        "Text",
+        "Text",
+        "UuidArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "b0fbc5d6cfedb6c83e46fbe075a4459f16eb5b6b306f823ffa08fda640a5f1e2"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_attempts\n        SET status = 'succeeded',\n            resolution = 'seeded',\n            effective_cache_key = $3,\n            compute_pool_id = COALESCE($4, compute_pool_id),\n            last_observed_at = $2\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6018754bc458d693471e3dcb8b0713ac2e850394161305defaba9915f549c924"
+}

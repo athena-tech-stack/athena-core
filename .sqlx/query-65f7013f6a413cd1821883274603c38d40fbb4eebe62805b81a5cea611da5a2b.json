@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT source.status, transcript.ended_at IS NULL, (SELECT COUNT(*) FROM session_directives interrupt WHERE interrupt.transcript_id = transcript.id AND interrupt.kind = 'interrupt') FROM session_directives source JOIN session_transcripts transcript ON transcript.id = source.transcript_id WHERE source.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "65f7013f6a413cd1821883274603c38d40fbb4eebe62805b81a5cea611da5a2b"
+}

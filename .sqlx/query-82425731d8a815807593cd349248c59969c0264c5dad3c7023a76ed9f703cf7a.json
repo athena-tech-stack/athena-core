@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO session_transcripts\n             (id, session_id, user_id, controller_run_id, controller_node_id,\n             visible, lifecycle_generation, ordinal,\n             model_route_id, approval_mode, memory_namespaces,\n             authority_kind, authority_role, authority_custom_role_id, owner_credential_id,\n             starter_preview, status, pending_directive_count)\n        SELECT $1, session.id, $2, $3, $4, $5, session.lifecycle_generation, $6,\n               route.id, $7, $14, $10, $11, $12, $13, 'Empty agent', 'idle', 0\n        FROM athena_sessions session\n        JOIN labs lab ON lab.id = session.lab_id\n        JOIN model_routes route ON route.id = $8 AND route.is_active\n        JOIN models model ON model.id = route.model_id AND model.is_active\n        JOIN inference_connections connection\n          ON connection.id = route.inference_connection_id AND connection.is_active\n        WHERE session.id = $9\n          AND session.archived_at IS NULL\n          AND session.archive_operation_id IS NULL\n          AND (model.scope = 'installation'\n               OR (model.scope = 'team' AND model.team_id = lab.team_id))\n          AND (connection.scope = 'installation'\n               OR (connection.scope = 'team' AND connection.team_id = lab.team_id))\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Bool",
+        "Int4",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "82425731d8a815807593cd349248c59969c0264c5dad3c7023a76ed9f703cf7a"
+}

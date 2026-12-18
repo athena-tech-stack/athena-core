@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO authoring_context_verification_states (id, authoring_context_id, created_at, updated_at) VALUES ($1, $2, now(), now()) ON CONFLICT (authoring_context_id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "62639a7f094854fbcd9c72dfde524800817c1176a173d8eceb7965ccd09240a3"
+}

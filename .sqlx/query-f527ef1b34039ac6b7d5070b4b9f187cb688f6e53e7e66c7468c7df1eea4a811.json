@@ -1,0 +1,88 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH RECURSIVE children AS (\n            SELECT id FROM session_transcripts WHERE parent_agent_id = $1 AND ended_at IS NULL\n            UNION ALL\n            SELECT t.id FROM children c JOIN session_transcripts t ON t.parent_agent_id = c.id\n            WHERE t.ended_at IS NULL\n        )\n        SELECT t.id, t.session_id, t.ordinal AS \"agent_ordinal!\",\n               COALESCE(NULLIF(t.title,''), 'Agent ' || t.ordinal) AS \"name!\",\n               t.starter_preview AS \"agent_starter_preview?\",\n               COALESCE(NULLIF(s.title,''), s.id::text) AS \"title!\", r.request_id, r.kind, r.payload,\n               call.routing_facts AS \"facts?\",\n               row_number() OVER (PARTITION BY turn.id, r.approval_phase_index ORDER BY call.tool_index, r.id) AS \"ordinal!\",\n               count(*) OVER (PARTITION BY turn.id, r.approval_phase_index) AS \"total!\"\n        FROM children c JOIN session_transcripts t ON t.id = c.id\n        JOIN athena_sessions s ON s.id = t.session_id\n        JOIN session_turns turn ON turn.transcript_id = t.id\n        JOIN session_pending_requests r ON r.turn_id = turn.id\n        LEFT JOIN session_turn_calls call ON call.id = r.turn_call_id AND call.turn_id = turn.id\n        WHERE r.state = 'pending' AND turn.phase IN ('waiting_approval','waiting_session_question')\n          AND s.archived_at IS NULL AND s.archive_operation_id IS NULL AND t.lifecycle_generation = s.lifecycle_generation\n        ORDER BY r.created_at, r.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "agent_ordinal!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "agent_starter_preview?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "title!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "request_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "facts?",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 10,
+        "name": "ordinal!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 11,
+        "name": "total!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      false,
+      null,
+      false,
+      false,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "f527ef1b34039ac6b7d5070b4b9f187cb688f6e53e7e66c7468c7df1eea4a811"
+}

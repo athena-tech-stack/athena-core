@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT payload ->> 'reason' FROM session_directives WHERE transcript_id = $1 AND kind = 'interrupt'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "?column?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "99c4207452d332cc554dfd29f57674b584b1fe3a24d847e568c75024a2b8281f"
+}

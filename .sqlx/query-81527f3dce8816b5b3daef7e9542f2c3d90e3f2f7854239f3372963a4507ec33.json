@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT transcript_id, (payload->>'covers_through_seq')::integer FROM session_transcript_items WHERE kind = 'compaction_summary' AND jsonb_typeof(payload->'usage') = 'object' AND NOT (payload ? 'usage_metered_at') ORDER BY created_at ASC LIMIT $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "81527f3dce8816b5b3daef7e9542f2c3d90e3f2f7854239f3372963a4507ec33"
+}

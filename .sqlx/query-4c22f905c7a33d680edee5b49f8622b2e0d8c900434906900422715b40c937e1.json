@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE managed_storage_deletions SET claim_expires_at = now() - interval '1 second' WHERE team_id = $1 AND claim_id IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4c22f905c7a33d680edee5b49f8622b2e0d8c900434906900422715b40c937e1"
+}

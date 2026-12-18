@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inspector_bundle_references (binding_id, package_name, lab_id, revision) VALUES ($1, $2, $3, $4) ON CONFLICT (binding_id, package_name, revision) DO UPDATE SET is_current = true, retained_until = now() + interval '15 minutes'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "18aef9d24255a04ceedff206aa40e2b2c7a68138023afd8ff8ecc7b1352bda0e"
+}

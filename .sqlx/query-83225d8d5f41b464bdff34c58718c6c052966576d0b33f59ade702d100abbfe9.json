@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT endpoint.connection_generation, mount.local_path FROM compute_endpoints endpoint JOIN compute_pools pool ON pool.id = endpoint.compute_pool_id JOIN athena_sessions session ON session.id = $4 JOIN compute_endpoint_repository_mounts mount ON mount.compute_endpoint_id = endpoint.id AND mount.workspace_id = $2 WHERE endpoint.id = $1 AND session.lab_id = pool.lab_id AND pool.retired_at IS NULL AND (pool.scope = 'lab' OR (pool.scope = 'personal' AND pool.owner_user_id = $3)) AND endpoint.kind = 'daemon' AND endpoint.status = 'connected' AND endpoint.revoked_at IS NULL AND endpoint.connection_lease_expires_at > now() FOR SHARE OF endpoint, pool, mount) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "83225d8d5f41b464bdff34c58718c6c052966576d0b33f59ade702d100abbfe9"
+}

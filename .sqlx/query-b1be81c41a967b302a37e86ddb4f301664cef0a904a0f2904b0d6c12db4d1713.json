@@ -1,0 +1,71 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT mount.workspace_id, workspace.name AS workspace_name, workspace.repo_url, mount.local_path, mount.canonical_remote_name, binding.authoring_context_id AS \"authoring_context_id?\", context.branch_name AS \"current_branch?\", observation.observed_head_sha AS last_commit_sha, COALESCE(observation.observed_is_dirty, false) AS \"is_dirty!\" FROM compute_endpoint_repository_mounts mount JOIN workspaces workspace ON workspace.id = mount.workspace_id JOIN compute_endpoints endpoint ON endpoint.id = mount.compute_endpoint_id LEFT JOIN context_materialization_bindings binding ON binding.compute_endpoint_id = mount.compute_endpoint_id AND binding.workspace_id = mount.workspace_id AND binding.binding_kind = 'repository_root' AND binding.binding_state = 'active' AND binding.released_at IS NULL LEFT JOIN authoring_contexts context ON context.id = binding.authoring_context_id LEFT JOIN context_materialization_observations observation ON observation.materialization_binding_id = binding.id AND observation.authoring_context_id = binding.authoring_context_id AND observation.connection_generation = endpoint.connection_generation WHERE mount.compute_endpoint_id = $1 AND mount.workspace_id = ANY($2) ORDER BY lower(workspace.name), mount.workspace_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "workspace_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "repo_url",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "local_path",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "canonical_remote_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "authoring_context_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "current_branch?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "last_commit_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "is_dirty!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "b1be81c41a967b302a37e86ddb4f301664cef0a904a0f2904b0d6c12db4d1713"
+}

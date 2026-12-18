@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT runs.lab_id, COUNT(events.id)::bigint AS \"count!\"\n        FROM events\n        JOIN runs ON events.run_id = runs.id\n        WHERE runs.lab_id = ANY($1)\n        GROUP BY runs.lab_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "eeca4b8fcebc352595b29a2ddc1a074e12176ba8593116f3e3aa3e7d47505fb8"
+}

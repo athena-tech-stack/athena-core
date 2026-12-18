@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO code_bundle_uploads (id, lab_id, repo_url, commit_sha, expected_content_hash, expected_size_bytes, storage_key, status, created_at, promotion_claim_id, promotion_claim_expires_at) VALUES ($1, $2, 'https://github.com/acme/q.git', 'c1', $3, 10, $4, 'promoting', now() - interval '2 days', $5, now() - interval '1 minute')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5589f2e6cce6caa53611e5fa8142511bd0484246c40c4aa8d325c827c28b4097"
+}

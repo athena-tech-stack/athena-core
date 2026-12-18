@@ -1,0 +1,101 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT transcript.id, transcript.session_id, transcript.parent_agent_id,\n                a.status AS \"status!\", a.activity AS \"activity?\", a.active_tools AS \"active_tools!\",\n                transcript.model_route_id, transcript.thinking,\n                transcript.authority_kind, transcript.authority_role, transcript.authority_custom_role_id,\n                transcript.memory_namespaces, transcript.created_at, transcript.ended_at\n         FROM session_transcripts transcript\n         JOIN agent_activity a ON a.id = transcript.id\n         WHERE transcript.id = $1 AND transcript.session_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_agent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "status!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "activity?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "active_tools!",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 6,
+        "name": "model_route_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "thinking",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "authority_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "authority_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "authority_custom_role_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 11,
+        "name": "memory_namespaces",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 12,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 13,
+        "name": "ended_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "2fb044d59881d681416a0aafbd4bb49f7209a9153dd29c76391b0e81bdbb1c6e"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE artifact_uploads\n                SET status = 'abandoned', staging_key = NULL,\n                    promotion_claim_id = NULL, promotion_claim_expires_at = NULL\n                WHERE id = $1 AND status = 'abandoning' AND promotion_claim_id = $2\n                  AND promotion_claim_expires_at > now()\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "55a6eba502316ca9fc838e3538b91aaa77515dbffd6efc3d5daa6e53011c74f3"
+}

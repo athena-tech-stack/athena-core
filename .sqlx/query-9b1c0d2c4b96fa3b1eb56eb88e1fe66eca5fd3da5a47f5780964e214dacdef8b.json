@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE context_materialization_observations SET observed_head_sha = $2, observed_is_dirty = false, last_seen_at = clock_timestamp(), updated_at = updated_at + interval '1 second' WHERE materialization_binding_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9b1c0d2c4b96fa3b1eb56eb88e1fe66eca5fd3da5a47f5780964e214dacdef8b"
+}

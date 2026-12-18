@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package athena.runtime.scanner.v1;
+
+import "athena/common/v1/errors.proto";
+import "athena/discovery/v1/discovery.proto";
+
+// ScannerFrame is the only framed-stdio envelope accepted by an Athena
+// workspace scanner. The process and daemon advance through the variants in
+// the fixed order ScannerHello -> ScanRequest -> ScanResult | ScanFailed.
+message ScannerFrame {
+  oneof body {
+    ScannerHello hello = 1;
+    ScanRequest request = 2;
+    ScanResult result = 3;
+    ScanFailed failed = 4;
+  }
+}
+
+// ScannerHello proves that the project-installed SDK speaks the exact
+// protocol expected by the Rust endpoint before repository input is sent.
+message ScannerHello {
+  uint32 protocol_revision = 1;
+  string language = 2;
+  // Informational SDK release identity; compatibility is revision-owned.
+  string sdk_version = 3;
+}
+
+// ScanRequest is bounded authoring-context input. workspace_path is the real
+// materialization selected by the endpoint and scan_paths remain
+// repository-relative public configuration.
+message ScanRequest {
+  string request_id = 1;
+  string workspace_path = 2;
+  repeated string scan_paths = 3;
+  reserved 4;
+  reserved "git_archive_tree";
+  // Exact public discovery.scanners.<language>.extensions selection. The
+  // repository SDK scanner owns how those source files are interpreted.
+  repeated string extensions = 5;
+  // Exact effective discovery.exclude_paths selection. This is already
+  // defaulted and validated by the endpoint; an empty list means no
+  // configurable exclusions.
+  repeated string exclude_paths = 6;
+  // Endpoint-enumerated source files, relative to workspace_path. This keeps
+  // mounted worktrees independent of host Git metadata inside containers.
+  repeated string candidate_paths = 7;
+}
+
+// ScanResult carries the canonical typed discovery registry. Scanner-produced
+// Athena semantics never pass through JSON or a generic encoded envelope.
+message ScanResult {
+  string request_id = 1;
+  reserved 2;
+  reserved "registry";
+  repeated athena.discovery.v1.BlockConfigEntry block_configs = 3;
+  repeated athena.discovery.v1.DiscoveryIssue issues = 4;
+  athena.discovery.v1.BlockRegistry block_registry = 5;
+}
+
+// ScanFailed is a structured scanner-owned failure. Interpreter startup,
+// malformed frames, output-size violations, and process supervision failures
+// are endpoint-owned errors and therefore are not represented here.
+message ScanFailed {
+  string request_id = 1;
+  reserved 2, 3;
+  reserved "code", "message";
+  athena.common.v1.Failure failure = 4;
+}

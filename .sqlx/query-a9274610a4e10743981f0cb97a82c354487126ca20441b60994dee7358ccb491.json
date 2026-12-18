@@ -1,0 +1,72 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.created_at, model.model_key AS model, l.input_tokens, l.output_tokens, l.cost_usd, connection.scope AS connection_scope, l.turn_source, l.usage_details, u.email AS \"email?\" FROM usage_ledger l JOIN models model ON model.id = l.model_id JOIN inference_connections connection ON connection.id = l.inference_connection_id LEFT JOIN users u ON u.id = l.user_id WHERE l.team_id = $1 AND l.created_at >= $2 AND l.created_at <= $3 ORDER BY l.created_at DESC, l.id DESC LIMIT 500",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 1,
+        "name": "model",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "input_tokens",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "output_tokens",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "cost_usd",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 5,
+        "name": "connection_scope",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "turn_source",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "usage_details",
+        "type_info": "Json"
+      },
+      {
+        "ordinal": 8,
+        "name": "email?",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "a9274610a4e10743981f0cb97a82c354487126ca20441b60994dee7358ccb491"
+}

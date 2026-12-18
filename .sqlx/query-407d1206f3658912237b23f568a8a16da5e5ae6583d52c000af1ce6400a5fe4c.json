@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT id, binding_kind, materialized_path FROM context_materialization_bindings WHERE authoring_context_id = $1 AND compute_endpoint_id = $2 AND workspace_id = $3 AND binding_state = 'active' AND released_at IS NULL FOR UPDATE) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "407d1206f3658912237b23f568a8a16da5e5ae6583d52c000af1ce6400a5fe4c"
+}

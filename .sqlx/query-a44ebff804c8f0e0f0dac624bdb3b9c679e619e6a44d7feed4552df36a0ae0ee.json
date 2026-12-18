@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT count(*)::bigint, count(*) FILTER (WHERE status = 'revoked')::bigint, count(*) FILTER (WHERE connection_generation IS NOT NULL)::bigint FROM compute_endpoints WHERE compute_identity_id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a44ebff804c8f0e0f0dac624bdb3b9c679e619e6a44d7feed4552df36a0ae0ee"
+}

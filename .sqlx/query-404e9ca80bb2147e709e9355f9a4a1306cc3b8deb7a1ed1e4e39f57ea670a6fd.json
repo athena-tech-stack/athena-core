@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT source_execution_output_id FROM run_input_lineage WHERE run_id = $1 AND input_path = '/candidate'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_execution_output_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "404e9ca80bb2147e709e9355f9a4a1306cc3b8deb7a1ed1e4e39f57ea670a6fd"
+}

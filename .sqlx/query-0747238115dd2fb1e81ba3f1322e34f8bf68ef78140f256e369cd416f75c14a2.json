@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT source.status, source.started_at IS NOT NULL, interrupt.status, transcript.status FROM session_directives source, session_directives interrupt, session_transcripts transcript WHERE source.id = $1 AND interrupt.id = $2 AND transcript.id = $3) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0747238115dd2fb1e81ba3f1322e34f8bf68ef78140f256e369cd416f75c14a2"
+}

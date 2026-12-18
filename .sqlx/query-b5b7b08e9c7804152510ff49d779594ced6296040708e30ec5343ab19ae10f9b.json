@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT turn.model_route_id, turn.context_generation, turn.provider_state_after, transcript.model_route_id, transcript.context_generation FROM session_turns turn JOIN session_transcripts transcript ON transcript.id = turn.transcript_id WHERE turn.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b5b7b08e9c7804152510ff49d779594ced6296040708e30ec5343ab19ae10f9b"
+}

@@ -1,0 +1,80 @@
+{{- $image := required "image must be an immutable compute image digest" .Values.image -}}
+{{- if not (regexMatch "^.+@sha256:[a-f0-9]{64}$" $image) -}}
+{{- fail "image must use an immutable sha256 digest" -}}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "athena-runner.fullname" . }}
+  labels:
+    {{- include "athena-runner.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  # The old supervisor releases its lease before the replacement starts.
+  # Existing worker Jobs run independently throughout the handoff.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: athena-runner
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        {{- include "athena-runner.labels" . | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      serviceAccountName: {{ include "athena-runner.fullname" . }}
+      automountServiceAccountToken: true
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      imagePullSecrets:
+        {{- .Values.imagePullSecrets | toYaml | nindent 8 }}
+      nodeSelector:
+        {{- .Values.nodeSelector | toYaml | nindent 8 }}
+      tolerations:
+        {{- .Values.tolerations | toYaml | nindent 8 }}
+      containers:
+        - name: runner
+          image: {{ $image | quote }}
+          args: [athena, runner, start, --config, /etc/athena/runner.yaml]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          env:
+            - name: ATHENA_COMPUTE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "computeCredential.secretName is required" .Values.computeCredential.secretName }}
+                  key: {{ .Values.computeCredential.secretKey }}
+            - name: ATHENA_RUNNER_READY_FILE
+              value: /tmp/athena-runner-ready
+          readinessProbe:
+            exec:
+              command: [test, -f, /tmp/athena-runner-ready]
+            periodSeconds: 5
+          resources:
+            {{- .Values.resources | toYaml | nindent 12 }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/athena
+              readOnly: true
+            - name: state
+              mountPath: /home/athena
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "athena-runner.fullname" . }}
+        - name: state
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}

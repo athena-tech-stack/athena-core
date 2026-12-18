@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT launch_request_id,\n               request_digest,\n               root_selection_fence,\n               preparation_snapshot,\n               phase,\n               fence_token,\n               fence_generation,\n               lease_expires_at,\n               COALESCE(lease_expires_at > now(), FALSE) AS \"lease_active!\",\n               commit_sha\n        FROM run_preparations\n        WHERE run_id = $1\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "launch_request_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "request_digest",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "root_selection_fence",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 3,
+        "name": "preparation_snapshot",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 4,
+        "name": "phase",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "fence_token",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "fence_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "lease_expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "lease_active!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 9,
+        "name": "commit_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      null,
+      true
+    ]
+  },
+  "hash": "dd649dda25cda69010d4821c110889326030419e3a3a74935a85b71bc3022681"
+}

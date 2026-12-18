@@ -1,0 +1,166 @@
+replicaCount: 1
+rollingUpdate:
+  maxSurge: 1
+terminationGracePeriodSeconds: 120
+autoscaling:
+  minReplicas: 1
+  targetCPUUtilizationPercentage: 65
+  targetMemoryUtilizationPercentage: 70
+  enabled: false
+  maxReplicas: 1
+serviceAccount:
+  create: true
+  name: ''
+  annotations: {}
+service:
+  type: ClusterIP
+  port: 8000
+  appProtocol: kubernetes.io/h2c
+  annotations: {}
+monitoring:
+  managedPrometheus:
+    interval: 60s
+    enabled: false
+podAnnotations: {}
+podLabels: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+resources:
+  edge:
+    requests:
+      memory: 1Gi
+      cpu: 500m
+    limits:
+      memory: 2Gi
+      cpu: '2'
+  worker:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 2
+      memory: 2Gi
+  cloudSqlProxy:
+    requests:
+      cpu: 500m
+      memory: 256Mi
+    limits:
+      cpu: 1
+      memory: 512Mi
+  job:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 1
+      memory: 1Gi
+cloudSqlProxy:
+  instanceConnectionName: ''
+  privateIp: true
+  enabled: false
+  image: gcr.io/cloud-sql-connectors/cloud-sql-proxy@sha256:d3f195cb893f2abb2ce8f28a4d3eee9b5589750711b4fbf67c78ce215c520e96
+validation:
+  enabled: true
+  backoffLimit: 0
+migration:
+  enabled: true
+  backoffLimit: 0
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+networkPolicy:
+  enabled: false
+sourceSha: 649c5f4067a740d0d32daf4d67ce670955a29cd6
+edition: core
+image:
+  reference: ghcr.io/athena-tech-stack/athena-server-core@sha256:dda710e8d4689d29cabb935093e661bbc3a928bec75806eb480c8045a7bcc8e5
+imagePullSecrets: []
+platformImages:
+  kubernetesMaterializer: ghcr.io/athena-tech-stack/athena-compute@sha256:90048db6d483149e43b7daaf77bb8ea54b24596a99be35c464be9aa123650edd
+secretName: athena-core-runtime
+database:
+  host: postgres
+  port: 5432
+  user: athena
+  database: athena
+config:
+  ARTIFACT_DOWNLOAD_URL_EXPIRES_SECONDS: '3600'
+  ATHENA_AUDIT_RETENTION_DAYS: '90'
+  ATHENA_AUTH_LOCAL_PASSWORD_ENABLED: 'true'
+  ATHENA_CODE_BUNDLE_GC_GRACE_SECONDS: '604800'
+  ATHENA_CONTROL_API_ACCESS_TOKEN_EXPIRE_MINUTES: '15'
+  ATHENA_CONTROL_API_BIND_ADDR: 127.0.0.1:50100
+  ATHENA_CONTROL_API_COMPUTE_ENDPOINT_ACCESS_TOKEN_EXPIRE_MINUTES: '60'
+  ATHENA_CONTROL_API_COMPUTE_ENDPOINT_REFRESH_TOKEN_EXPIRE_MINUTES: '43200'
+  ATHENA_CONTROL_API_COMPUTE_ENDPOINT_REFRESH_TOKEN_GRACE_PERIOD_SECONDS: '120'
+  ATHENA_CONTROL_API_JWT_ALGORITHM: HS256
+  ATHENA_CONTROL_API_REFRESH_TOKEN_EXPIRE_MINUTES: '43200'
+  ATHENA_CONTROL_API_REFRESH_TOKEN_GRACE_PERIOD_SECONDS: '120'
+  ATHENA_CORE_LIVE_DAEMON_ENDPOINT_LIMIT_PER_TEAM: '2'
+  ATHENA_CORE_LIVE_RUNNER_ENDPOINT_LIMIT_PER_TEAM: '2'
+  ATHENA_CORE_MAX_ACTIVE_AGENT_TRANSCRIPTS: '100'
+  ATHENA_CORE_MAX_CONCURRENT_ATTEMPTS_PER_RUN: '10000'
+  ATHENA_CORE_MAX_CONCURRENT_RUNS: '100'
+  ATHENA_CORE_MAX_LABS_PER_TEAM: '10'
+  ATHENA_CORE_MAX_TEAM_SEATS: unlimited
+  ATHENA_CORE_STORAGE_QUOTA_BYTES: '5368709120'
+  ATHENA_CORE_WORKSPACE_LIMIT_PER_TEAM: '3'
+  ATHENA_EDGE_BIND_ADDR: 0.0.0.0:8000
+  ATHENA_EXPANSION_MAX_CONTROL_VALUE_BYTES: '10485760'
+  ATHENA_EXPANSION_MAX_STATE_BYTES: '10485760'
+  ATHENA_IMAGE_BUILD_RECOVERY_SECONDS: '1800'
+  ATHENA_INSPECTOR_ORIGIN: https://inspectors.core.example.com
+  ATHENA_INTERACTIVE_CONNECTION_CAPACITY: '10000'
+  ATHENA_MODEL_BOOTSTRAP_FILE: /app/config/inference-models.yaml
+  ATHENA_RUNTIME_WORKER_REQUIRED: 'true'
+  ATHENA_SESSION_TOOL_EXECUTION_CAPACITY: '256'
+  ATHENA_SESSION_TRANSCRIPT_CAPACITY_PER_REPLICA: '100'
+  ATHENA_SESSION_TRANSCRIPT_CLAIM_HEARTBEAT_SECONDS: '30'
+  ATHENA_SESSION_TRANSCRIPT_CLAIM_TTL_SECONDS: '90'
+  ATHENA_SESSION_TURN_SCHEDULER_INTERVAL_MS: '250'
+  ATHENA_STATIC_DIR: /app/static
+  ATHENA_TEAM_CREATION_ENABLED: 'true'
+  ATHENA_TRUSTED_PROXIES: 127.0.0.1,::1
+  ATHENA_USAGE_RECOVERY_INTERVAL_SECONDS: '30'
+  ATHENA_WEB_SEARCH_PROVIDER: disabled
+  ATHENA_WEB_SEARCH_TIMEOUT_SECONDS: '45'
+  ATHENA_WORKER_GATEWAY_ECHO_SELFTEST: 'false'
+  ATHENA_WORKER_GRPC_BIND_ADDR: 127.0.0.1:50061
+  ATHENA_WORKER_SHUTDOWN_GRACE_SECONDS: '20'
+  CODE_BUNDLE_STORE_GCS_PREFIX: code-bundles
+  CODE_BUNDLE_STORE_PROVIDER: s3
+  CODE_BUNDLE_STORE_S3_BUCKET: athena-code-bundles
+  CODE_BUNDLE_STORE_S3_FORCE_PATH_STYLE: 'false'
+  CODE_BUNDLE_STORE_S3_PREFIX: code-bundles
+  CODE_BUNDLE_STORE_S3_REGION: us-east-1
+  CORS_ORIGINS: '["https://core.example.com"]'
+  DB_MAX_OVERFLOW: '2'
+  DB_POOL_SIZE: '8'
+  DB_POOL_TIMEOUT: '30'
+  DEBUG: 'false'
+  EMAIL_FROM: noreply@core.example.com
+  ENDPOINT_RELEASE_BASE_URL: https://buildathena.dev/releases
+  ENVIRONMENT: production
+  EXA_API_BASE_URL: https://api.exa.ai
+  EXECUTION_CLAIM_LEASE_TTL_SECONDS: '60'
+  EXECUTION_SCHEDULER_CLOCK_INTERVAL_SECONDS: '5'
+  EXECUTION_STARTUP_GRACE_SECONDS: '300'
+  FRONTEND_URL: https://core.example.com
+  MAINTENANCE_CLEANUP_INTERVAL_SECONDS: '10'
+  MANAGED_ARTIFACT_STORE_GCS_PREFIX: artifacts
+  MANAGED_ARTIFACT_STORE_PROVIDER: s3
+  MANAGED_ARTIFACT_STORE_S3_BUCKET: athena-managed-artifacts
+  MANAGED_ARTIFACT_STORE_S3_FORCE_PATH_STYLE: 'false'
+  MANAGED_ARTIFACT_STORE_S3_PREFIX: artifacts
+  MANAGED_ARTIFACT_STORE_S3_REGION: us-east-1
+  MANAGED_ARTIFACT_UPLOAD_URL_EXPIRES_SECONDS: '86400'
+  RUN_ENGINE_IDLE_RECHECK_MS: '30000'
+  RUN_ENGINE_LEASE_TTL_MS: '15000'
+  RUN_ENGINE_MAX_CONCURRENT_TICKS: '2'
+  RUN_ENGINE_POLL_INTERVAL_MS: '250'
+  RUST_LOG: info
+  SERVER_PUBLIC_URL: https://core.example.com
+  SESSION_STREAM_DURABLE_REPLAY_LIMIT: '2000'
+  SESSION_STREAM_EVENT_RETENTION_SECONDS: '86400'
+  SKIP_EMAIL_VERIFICATION: 'false'

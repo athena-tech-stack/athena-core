@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT node_id\n            FROM execution_attempts\n            WHERE run_id = $1\n              AND node_id = ANY($2)\n            LIMIT 1\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "node_id",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a4297ce4b92e432ab8fb4f94178a3aed16f5ed13bfd3c9d8e49a20f566699fc5"
+}

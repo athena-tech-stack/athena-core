@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT transcript.id AS agent_id,\n                   transcript.session_id,\n                   session.lab_id,\n                   transcript.user_id,\n                   transcript.controller_run_id,\n                   transcript.controller_node_id,\n                   (session.archived_at IS NULL AND session.archive_operation_id IS NULL) AS \"session_is_active!\"\n            FROM session_transcripts transcript\n            JOIN athena_sessions session ON session.id = transcript.session_id\n            WHERE transcript.id = $1\n              AND transcript.session_id = $2\n              AND transcript.ended_at IS NULL\n              AND transcript.lifecycle_generation = session.lifecycle_generation\n              AND session.archived_at IS NULL\n              AND session.archive_operation_id IS NULL\n            FOR SHARE OF transcript\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "agent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "controller_run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "controller_node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "session_is_active!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "e53212b68a665bf8f0224c314720a346f9976a0e2a0ebd3dd34c5fa7d701acff"
+}

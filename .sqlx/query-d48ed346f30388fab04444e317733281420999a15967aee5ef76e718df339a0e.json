@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT attempt.code_bundle_ref FROM execution_attempts attempt JOIN kubernetes_dispatches dispatch ON dispatch.execution_attempt_id = attempt.id AND dispatch.dispatch_id = attempt.dispatch_id WHERE dispatch.dispatch_id = $1 AND dispatch.cleanup_requested_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code_bundle_ref",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "d48ed346f30388fab04444e317733281420999a15967aee5ef76e718df339a0e"
+}

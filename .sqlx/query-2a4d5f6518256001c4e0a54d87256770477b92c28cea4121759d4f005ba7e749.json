@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inspector_bundles SET retained_until = GREATEST(retained_until, now() + interval '15 minutes'), upload_expires_at = CASE WHEN status <> 'ready' THEN $3 ELSE upload_expires_at END, lease_id = CASE WHEN status <> 'ready' THEN NULL ELSE lease_id END, lease_expires_at = CASE WHEN status <> 'ready' THEN NULL ELSE lease_expires_at END, status = CASE WHEN status <> 'ready' THEN 'pending' ELSE status END WHERE lab_id = $1 AND revision = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2a4d5f6518256001c4e0a54d87256770477b92c28cea4121759d4f005ba7e749"
+}

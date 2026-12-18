@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding.id, binding.compute_endpoint_id, binding.retirement_command_id AS \"command_id!\"\n             FROM context_materialization_bindings binding\n             JOIN authoring_contexts context ON context.id = binding.authoring_context_id\n             WHERE context.retired_at IS NOT NULL AND binding.retirement_command_id IS NOT NULL\n               AND binding.retirement_cleanup_completed_at IS NULL\n               AND ($1::uuid IS NULL OR binding.id > $1)\n             ORDER BY binding.id LIMIT 128",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "command_id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "10624cbd4410897cf43743328907b941d4b26e99d6cb31817766b26be8a052d4"
+}

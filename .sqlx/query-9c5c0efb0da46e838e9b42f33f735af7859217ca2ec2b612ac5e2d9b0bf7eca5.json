@@ -1,0 +1,61 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding.id, binding.binding_kind, binding.materialized_path, observation.connection_generation, observation.observed_head_sha, COALESCE(observation.observed_is_dirty, false) AS \"observed_is_dirty!\", COALESCE(observation.last_seen_at >= now() - ($4::bigint * interval '1 second'), false) AS \"observation_is_fresh!\" FROM context_materialization_bindings binding LEFT JOIN context_materialization_observations observation ON observation.materialization_binding_id = binding.id AND observation.authoring_context_id = binding.authoring_context_id WHERE binding.authoring_context_id = $1 AND binding.compute_endpoint_id = $2 AND binding.workspace_id = $3 AND binding.binding_state = 'active' AND binding.released_at IS NULL FOR UPDATE OF binding",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "binding_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "materialized_path",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "observed_head_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "observed_is_dirty!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 6,
+        "name": "observation_is_fresh!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "9c5c0efb0da46e838e9b42f33f735af7859217ca2ec2b612ac5e2d9b0bf7eca5"
+}

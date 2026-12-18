@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO models (id, scope, team_id, model_key, name, label, provenance, context_window_tokens, auto_compact_input_tokens, is_active, sort_order) VALUES ($1, 'team', $2, $3, $3, $3, 'test', 100000, 90000, true, 0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "811e69010521a042ee3ed3904e1880aee4660062227f3dea32d4d1213b3d20db"
+}

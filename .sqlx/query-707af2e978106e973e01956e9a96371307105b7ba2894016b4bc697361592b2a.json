@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT endpoint.id FROM compute_endpoints endpoint JOIN execution_attempts attempt ON attempt.compute_endpoint_id = endpoint.id WHERE endpoint.id = $1 AND attempt.id = $2 AND endpoint.revoked_at IS NULL AND (attempt.execution_backend = 'kubernetes' OR endpoint.connection_generation = attempt.claimed_connection_generation) FOR SHARE OF endpoint",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "707af2e978106e973e01956e9a96371307105b7ba2894016b4bc697361592b2a"
+}

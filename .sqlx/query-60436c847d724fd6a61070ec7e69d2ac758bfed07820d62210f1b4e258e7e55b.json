@@ -1,0 +1,84 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT mount.workspace_id, mount.compute_endpoint_id, endpoint.compute_pool_id, binding.authoring_context_id AS \"authoring_context_id?\", mount.local_path, context.branch_name AS \"observed_branch?\", observation.observed_head_sha AS \"observed_head_sha?\", COALESCE(observation.observed_is_dirty, false) AS \"observed_is_dirty!\", endpoint.name, endpoint.machine_id, endpoint.status FROM compute_endpoint_repository_mounts mount JOIN compute_endpoints endpoint ON endpoint.id = mount.compute_endpoint_id JOIN compute_pools pool ON pool.id = endpoint.compute_pool_id LEFT JOIN context_materialization_bindings binding ON binding.compute_endpoint_id = mount.compute_endpoint_id AND binding.workspace_id = mount.workspace_id AND binding.binding_kind = 'repository_root' AND binding.binding_state = 'active' AND binding.released_at IS NULL AND NOT EXISTS (SELECT 1 FROM authoring_contexts retired WHERE retired.id = binding.authoring_context_id AND retired.retired_at IS NOT NULL) LEFT JOIN authoring_contexts context ON context.id = binding.authoring_context_id LEFT JOIN context_materialization_observations observation ON observation.materialization_binding_id = binding.id AND observation.authoring_context_id = binding.authoring_context_id AND observation.connection_generation = endpoint.connection_generation WHERE mount.workspace_id = ANY($1) AND pool.lab_id = $2 AND endpoint.kind = 'daemon' AND endpoint.revoked_at IS NULL AND pool.retired_at IS NULL AND (pool.scope = 'lab' OR (pool.scope = 'personal' AND pool.owner_user_id = $3)) ORDER BY mount.workspace_id, mount.created_at, mount.compute_endpoint_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "authoring_context_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "local_path",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "observed_branch?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "observed_head_sha?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "observed_is_dirty!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "machine_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "status",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      null,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "60436c847d724fd6a61070ec7e69d2ac758bfed07820d62210f1b4e258e7e55b"
+}

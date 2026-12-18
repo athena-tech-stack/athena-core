@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET status = 'idle' WHERE id = $1 AND status IN ('processing', 'waiting')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c955f0df9d64edd162d2ec9cd7ffdbc52ec250a21e6e98e6e2a66ce9a6df581a"
+}

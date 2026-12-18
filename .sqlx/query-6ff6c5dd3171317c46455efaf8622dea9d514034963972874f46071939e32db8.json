@@ -1,0 +1,332 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            ea.id,\n            ea.execution_plan_id,\n            ea.run_id,\n            ea.node_id,\n            ea.parent_node_id,\n            ea.parent_attempt_id,\n            ea.runtime_call_id,\n            ea.attempt_number,\n            ea.status,\n            ea.resolution,\n            ea.materialized_node,\n            ea.error_message,\n            ea.started_at,\n            ea.completed_at,\n            ea.created_at,\n            ea.dispatch_id,\n            ea.dispatch_token,\n            ea.claimed_connection_generation,\n            ea.execution_backend,\n            ea.workspace_id,\n            ea.compute_pool_id,\n            ea.compute_endpoint_id,\n            ea.compute_endpoint_backend_id,\n            ea.effective_cache_key,\n            ea.pending_expansion,\n            ea.expansion_state,\n            NULL::uuid AS source_run_id,\n            ea.node_inputs,\n            ea.placement_failures,\n            ea.enqueued_at,\n            ea.queue_expires_at,\n            ea.queue_timeout_s,\n            ea.priority,\n            ea.claimed_at,\n            ea.lease_expires_at,\n            ea.system_retry_count,\n            ea.block_retry_count,\n            ea.system_retry_limit,\n            ea.block_retry_limit,\n            ea.backend_handle,\n            ea.resource_allocation,\n            ea.last_observed_at,\n            ea.node_config,\n            ea.node_environment,\n            ea.code_bundle_ref,\n            ea.input_artifact_ids,\n            ea.placement_backends,\n            ea.max_execution_s,\n            ea.runner_reconnect_grace_s,\n            ea.unschedulable_timeout_s,\n            ea.kill_requested_at,\n            ea.kill_error\n        FROM execution_attempts ea\n        JOIN runs r ON r.id = ea.run_id\n        WHERE ea.compute_pool_id = $1\n          AND ea.status = 'pending_placement'\n          AND r.status = 'running'\n          AND (\n              cardinality($2::uuid[]) = 0\n              OR ea.id <> ALL($2::uuid[])\n          )\n          AND ($4::text IS NULL OR ea.placement_backends ? $4)\n          AND ea.run_id <> ALL($5::uuid[])\n          AND (\n              ea.runtime_call_id IS NULL\n              OR EXISTS (\n                  SELECT 1\n                  FROM runtime_calls call\n                  WHERE call.id = ea.runtime_call_id\n                    AND call.state IN ('pending', 'running')\n                    AND call.cancel_requested_at IS NULL\n              )\n          )\n        ORDER BY ea.priority ASC, ea.last_observed_at ASC NULLS FIRST,\n                 ea.enqueued_at ASC, ea.created_at ASC, ea.id ASC\n        LIMIT $3\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "execution_plan_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "parent_node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "parent_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "runtime_call_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "attempt_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 8,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "resolution",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "materialized_node",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 11,
+        "name": "error_message",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "started_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 13,
+        "name": "completed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "dispatch_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 16,
+        "name": "dispatch_token",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 17,
+        "name": "claimed_connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 18,
+        "name": "execution_backend",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 19,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 20,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 21,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 22,
+        "name": "compute_endpoint_backend_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 23,
+        "name": "effective_cache_key",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 24,
+        "name": "pending_expansion",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 25,
+        "name": "expansion_state",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 26,
+        "name": "source_run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 27,
+        "name": "node_inputs",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 28,
+        "name": "placement_failures",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 29,
+        "name": "enqueued_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 30,
+        "name": "queue_expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 31,
+        "name": "queue_timeout_s",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 32,
+        "name": "priority",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 33,
+        "name": "claimed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 34,
+        "name": "lease_expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 35,
+        "name": "system_retry_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 36,
+        "name": "block_retry_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 37,
+        "name": "system_retry_limit",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 38,
+        "name": "block_retry_limit",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 39,
+        "name": "backend_handle",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 40,
+        "name": "resource_allocation",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 41,
+        "name": "last_observed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 42,
+        "name": "node_config",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 43,
+        "name": "node_environment",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 44,
+        "name": "code_bundle_ref",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 45,
+        "name": "input_artifact_ids",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 46,
+        "name": "placement_backends",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 47,
+        "name": "max_execution_s",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 48,
+        "name": "runner_reconnect_grace_s",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 49,
+        "name": "unschedulable_timeout_s",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 50,
+        "name": "kill_requested_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 51,
+        "name": "kill_error",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Int8",
+        "Text",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "6ff6c5dd3171317c46455efaf8622dea9d514034963972874f46071939e32db8"
+}

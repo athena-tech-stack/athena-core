@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT runs.status, runs.principal_user_id AS \"principal_user_id?\",\n               plan.id AS \"plan_id?\", plan.payload->'launch_snapshot'->'run_profile' AS \"profile?\"\n        FROM runs LEFT JOIN compiled_execution_plans plan ON plan.run_id = runs.id\n        WHERE runs.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "principal_user_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "plan_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "profile?",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "ab70556de9aec047c3761ea761ea2a35669ca4be501aa595a60ce4235b4eba39"
+}

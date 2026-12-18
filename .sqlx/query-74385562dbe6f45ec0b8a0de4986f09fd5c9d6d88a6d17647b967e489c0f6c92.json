@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_attempts\n        SET status = $2::text,\n            resolution = COALESCE($5, resolution),\n            started_at = CASE\n                WHEN $2::text = 'running' AND started_at IS NULL THEN $3\n                ELSE started_at\n            END,\n            -- Attempt messages describe the current state. A transition with\n            -- no new message clears the previous state's explanation instead\n            -- of leaking it into the new projection.\n            error_message = $4,\n            effective_cache_key = COALESCE($6, effective_cache_key),\n            -- Clearing a completed dispatch releases live authority and\n            -- capacity; placement is immutable provenance and must survive\n            -- for terminal run projections and debugging.\n            workspace_id = COALESCE($7, workspace_id),\n            compute_endpoint_id = COALESCE($8, compute_endpoint_id),\n            compute_pool_id = COALESCE($9, compute_pool_id),\n            dispatch_id = CASE WHEN $10 THEN NULL ELSE dispatch_id END,\n            dispatch_token = CASE WHEN $10 THEN NULL ELSE dispatch_token END,\n            lease_expires_at = CASE WHEN $10 THEN NULL ELSE lease_expires_at END,\n            last_observed_at = $3\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Timestamptz",
+        "Text",
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "74385562dbe6f45ec0b8a0de4986f09fd5c9d6d88a6d17647b967e489c0f6c92"
+}

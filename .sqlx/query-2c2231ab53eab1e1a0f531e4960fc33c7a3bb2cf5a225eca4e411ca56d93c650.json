@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT usage.lab_id AS \"lab_id?\", lab.name AS \"lab_name?\", SUM(usage.cost_usd)::numeric AS \"cost_usd?\", COUNT(*)::bigint AS \"count!\" FROM usage_ledger usage LEFT JOIN labs lab ON lab.id = usage.lab_id WHERE usage.team_id = $1 AND usage.created_at >= $2 AND usage.created_at <= $3 GROUP BY usage.lab_id, lab.name ORDER BY SUM(usage.cost_usd) DESC NULLS LAST, lab.name NULLS LAST, usage.lab_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "lab_name?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "cost_usd?",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 3,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "2c2231ab53eab1e1a0f531e4960fc33c7a3bb2cf5a225eca4e411ca56d93c650"
+}

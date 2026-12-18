@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO athena_sessions (id, lab_id, created_by_user_id, title, visible, input_tokens, output_tokens, total_turns, total_cost_microusd) VALUES ($1, $2, $3, 'linked hidden session', false, 0, 0, 0, 0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7ee7899f3bc066270617cebf6380ef2d964591f24bb890ac3094f6c1d3e968e8"
+}

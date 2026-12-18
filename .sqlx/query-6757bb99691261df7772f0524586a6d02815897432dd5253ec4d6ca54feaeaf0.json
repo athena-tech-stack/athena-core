@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_turns (id, session_id, transcript_id, source_directive_id, turn_index, model_id, model_route_id, inference_connection_id, phase, created_at) SELECT $1, $2, $3, $4, $5, route.model_id, route.id, route.inference_connection_id, $6, now() FROM model_routes route WHERE route.id = (SELECT model_route_id FROM session_transcripts WHERE id = $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6757bb99691261df7772f0524586a6d02815897432dd5253ec4d6ca54feaeaf0"
+}

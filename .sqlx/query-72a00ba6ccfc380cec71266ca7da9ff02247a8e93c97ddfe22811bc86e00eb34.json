@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT node_id,\n            materialized_node #>> '{kind,role}' AS role,\n            materialized_node #>> '{code_ref,repo_url}' AS repo_url,\n            materialized_node #>> '{kind,spec,block_key}' AS block_key\n        FROM execution_attempts WHERE id = $1 AND run_id = $2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "repo_url",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "block_key",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "72a00ba6ccfc380cec71266ca7da9ff02247a8e93c97ddfe22811bc86e00eb34"
+}

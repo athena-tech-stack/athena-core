@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT status FROM execution_attempts WHERE run_id = $1 AND node_id = $2 AND parent_attempt_id IS NULL AND parent_node_id IS NULL ORDER BY attempt_number DESC, id DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a830c48a81469ba06f66791d6ef76d25dd833ff467832ffa0e34505f59bd5bdc"
+}

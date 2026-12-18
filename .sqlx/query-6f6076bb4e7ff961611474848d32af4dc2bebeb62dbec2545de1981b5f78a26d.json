@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO credentials (id, lab_id, name, is_active, encrypted_value, created_by) VALUES ($1, $2, 'old', true, $3, $4), ($5, $2, 'current', true, $6, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6f6076bb4e7ff961611474848d32af4dc2bebeb62dbec2545de1981b5f78a26d"
+}

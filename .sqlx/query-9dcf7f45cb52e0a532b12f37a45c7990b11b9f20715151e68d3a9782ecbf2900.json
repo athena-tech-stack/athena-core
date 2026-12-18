@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT commit_request_digest\n        FROM artifact_uploads\n        WHERE id = $1 AND owner_kind = $2\n          AND created_by IS NOT DISTINCT FROM $3\n          AND execution_attempt_id IS NOT DISTINCT FROM $4\n          AND run_id IS NOT DISTINCT FROM $5\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "commit_request_digest",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "9dcf7f45cb52e0a532b12f37a45c7990b11b9f20715151e68d3a9782ecbf2900"
+}

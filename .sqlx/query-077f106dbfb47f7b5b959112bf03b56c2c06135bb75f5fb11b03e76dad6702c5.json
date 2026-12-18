@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT observation_confidence FROM context_materialization_observations WHERE materialization_binding_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "observation_confidence",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "077f106dbfb47f7b5b959112bf03b56c2c06135bb75f5fb11b03e76dad6702c5"
+}

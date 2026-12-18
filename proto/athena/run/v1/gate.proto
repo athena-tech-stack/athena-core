@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+package athena.run.v1;
+
+import "athena/run/v1/event.proto";
+import "athena/run/v1/profile.proto";
+import "athena/workflow/v1/workflow.proto";
+import "google/protobuf/timestamp.proto";
+
+// GatePredicateDisplayNode is presentation derived by the Rust predicate owner.
+// Consumers render this tree without interpreting predicate semantics.
+message GatePredicateDisplayNode {
+  string label = 1;
+  optional string detail = 2;
+  oneof reference {
+    athena.workflow.v1.BlockRef block = 3;
+    string gate_id = 4;
+  }
+  repeated GatePredicateDisplayNode children = 5;
+}
+
+// Gate is the durable gate projection shared by inspection and list readers.
+// Reading a wake destination ID grants no authority over its Agent or Session.
+message Gate {
+  string id = 1;
+  string run_id = 2;
+  GateDefinition definition = 3;
+  GateSource source = 4;
+  uint64 active_from_sequence = 5;
+  optional uint64 retired_from_sequence = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+  optional string created_by = 9;
+  string predicate_summary = 10;
+  GatePredicateDisplayNode predicate_display = 11;
+  // A lazy new_once wake may have acquired a destination since gate creation.
+  // The declaration's target mode remains unchanged.
+  optional string resolved_wake_agent_id = 12;
+}
+
+// GateList is the currently visible gate set for a Run.
+message GateList {
+  repeated Gate gates = 1;
+  uint64 total = 2;
+  bool has_more = 3;
+}
+
+// RunOverlay contains the active control overlays visible to a Run reader.
+message RunOverlay {
+  string run_id = 1;
+  repeated Gate gates = 2;
+}
+
+// GateRunActionResult records one explicit destination's control delivery.
+message GateRunActionResult {
+  string run_id = 1;
+  GateActionResult result = 2;
+}
+
+// GateFiringAction preserves the declaration order and individual Run results.
+message GateFiringAction {
+  uint32 action_index = 1;
+  GateActionResult result = 2;
+  repeated GateRunActionResult run_results = 3;
+}
+
+// GateFiring is one durable firing with its typed trigger and delivery results.
+message GateFiring {
+  string firing_id = 1;
+  string gate_id = 2;
+  RunEvent trigger_event = 3;
+  GateBudget budget_before = 4;
+  GateBudget budget_after = 5;
+  google.protobuf.Timestamp fired_at = 6;
+  repeated GateFiringAction actions = 7;
+  reserved 8;
+  reserved "resolution_payload_json";
+  optional google.protobuf.Timestamp resolved_at = 9;
+  repeated GateFiringDecision decisions = 10;
+  bool has_open_reviews = 11;
+}
+
+// One accepted review of a paused Run or a subset of its held nodes.
+message GateFiringDecision {
+  // Historical decisions may have lost their destination before the upgrade.
+  optional string run_id = 1;
+  repeated string node_ids = 2;
+  optional string input_json = 3;
+  google.protobuf.Timestamp resolved_at = 4;
+}
+
+// GateFiringList retains the existing descending audit-sequence pagination.
+message GateFiringList {
+  repeated GateFiring firings = 1;
+  bool has_more = 2;
+  optional uint64 next_before_sequence = 3;
+}

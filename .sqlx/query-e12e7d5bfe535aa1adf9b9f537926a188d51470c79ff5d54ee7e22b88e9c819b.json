@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            runs.status,\n            runs.failure,\n            compiled_execution_plans.payload AS \"compiled_plan?\"\n        FROM runs\n        LEFT JOIN compiled_execution_plans\n          ON compiled_execution_plans.run_id = runs.id\n        WHERE runs.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "failure",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 2,
+        "name": "compiled_plan?",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "e12e7d5bfe535aa1adf9b9f537926a188d51470c79ff5d54ee7e22b88e9c819b"
+}

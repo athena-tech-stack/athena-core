@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, lab_id, created_by, name, tags, metadata, source_kind) VALUES ($1, $3, $4, 'left-input', ARRAY[]::varchar[], '{}'::jsonb, 'external'), ($2, $3, $4, 'right-input', ARRAY[]::varchar[], '{}'::jsonb, 'external')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c3e31ca9c2dc1bf4fcbb37aa608f0c87c4f068f4ea800a5b2f553d9e301d843e"
+}

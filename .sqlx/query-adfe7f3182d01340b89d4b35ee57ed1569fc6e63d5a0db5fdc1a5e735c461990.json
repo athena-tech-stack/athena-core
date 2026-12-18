@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE events SET node_id = 'different-node' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "adfe7f3182d01340b89d4b35ee57ed1569fc6e63d5a0db5fdc1a5e735c461990"
+}

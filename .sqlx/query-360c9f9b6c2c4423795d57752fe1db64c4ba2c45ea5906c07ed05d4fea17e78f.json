@@ -1,0 +1,69 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH page AS MATERIALIZED (\n                SELECT n.id, n.namespace, r.revision, n.created_at, r.created_at AS updated_at\n                FROM notes n\n                JOIN note_revisions r ON r.note_id = n.id AND r.revision = n.current_revision\n                WHERE n.lab_id = $1\n                  AND ($7::uuid IS NULL OR n.created_by_user_id = $7)\n                  AND ($2::text IS NULL OR r.search_document @@ websearch_to_tsquery('english', $2))\n                  AND (cardinality($10::text[]) = 0 OR n.namespace = ANY($10))\n                  AND (NOT $11::boolean OR n.namespace = ANY($12::text[]))\n                  AND NOT EXISTS (\n                      SELECT 1 FROM unnest($3::text[], $4::uuid[]) AS f(kind, id)\n                      WHERE NOT EXISTS (\n                          SELECT 1 FROM note_revision_targets t\n                          WHERE t.note_id = n.id AND t.revision = n.current_revision\n                            AND t.target_type = f.kind AND t.target_id = f.id\n                      )\n                  )\n                ORDER BY\n                  CASE WHEN $9::boolean THEN CASE WHEN $8::boolean THEN r.created_at ELSE n.created_at END END ASC,\n                  CASE WHEN NOT $9::boolean THEN CASE WHEN $8::boolean THEN r.created_at ELSE n.created_at END END DESC,\n                  CASE WHEN $9::boolean THEN n.id END ASC,\n                  CASE WHEN NOT $9::boolean THEN n.id END DESC\n                LIMIT $5 OFFSET $6\n            )\n            SELECT page.id, page.namespace AS \"namespace!\", r.title, left(r.body, 2000) AS \"body!\",\n                   char_length(r.body) > 2000 AS \"body_truncated!\", page.updated_at, page.revision\n            FROM page\n            JOIN note_revisions r ON r.note_id = page.id AND r.revision = page.revision\n            ORDER BY\n              CASE WHEN $9::boolean THEN CASE WHEN $8::boolean THEN page.updated_at ELSE page.created_at END END ASC,\n              CASE WHEN NOT $9::boolean THEN CASE WHEN $8::boolean THEN page.updated_at ELSE page.created_at END END DESC,\n              CASE WHEN $9::boolean THEN page.id END ASC,\n              CASE WHEN NOT $9::boolean THEN page.id END DESC\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "namespace!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "body!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "body_truncated!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 5,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "revision",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "TextArray",
+        "UuidArray",
+        "Int8",
+        "Int8",
+        "Uuid",
+        "Bool",
+        "Bool",
+        "TextArray",
+        "Bool",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "360c9f9b6c2c4423795d57752fe1db64c4ba2c45ea5906c07ed05d4fea17e78f"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT input_tokens, cache_read_tokens, cache_write_tokens, reasoning_output_tokens, cost_usd, model_id, model_route_id, inference_connection_id FROM usage_ledger WHERE session_id = $1 ORDER BY created_at DESC LIMIT 1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "afb5fb33569b9519380e35b6f5fb19abec2d6b9e2a640752219d6c75717187e0"
+}

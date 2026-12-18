@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO run_input_lineage (run_id, input_path, artifact_id) VALUES ($1, '/direct', $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "406110b354e849a2f73405cca9d1f1da6cb609437c14c476248e558781ef4235"
+}

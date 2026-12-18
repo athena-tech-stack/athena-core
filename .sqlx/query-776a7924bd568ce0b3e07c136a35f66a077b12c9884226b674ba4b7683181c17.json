@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM kubernetes_dispatches WHERE compute_endpoint_id = ANY($1) AND cleanup_completed_at IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "776a7924bd568ce0b3e07c136a35f66a077b12c9884226b674ba4b7683181c17"
+}

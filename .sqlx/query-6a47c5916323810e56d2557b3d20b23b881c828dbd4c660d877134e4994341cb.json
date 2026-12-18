@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO execution_attempts (\n            id, execution_plan_id, run_id, node_id, parent_node_id, parent_attempt_id,\n            attempt_number, status, resolution, materialized_node, execution_backend,\n            queue_timeout_s, priority, system_retry_count, system_retry_limit,\n            runner_reconnect_grace_s, placement_failures, completed_at)\n        SELECT gen_random_uuid(), a.execution_plan_id, a.run_id,\n               'history/' || history.n, a.parent_node_id, a.parent_attempt_id,\n               1, 'succeeded', 'executed', a.materialized_node, a.execution_backend,\n               a.queue_timeout_s, a.priority, 0, a.system_retry_limit,\n               a.runner_reconnect_grace_s, '[]'::jsonb, now()\n        FROM execution_attempts a CROSS JOIN generate_series($2::int, $3::int) AS history(n)\n        WHERE a.id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6a47c5916323810e56d2557b3d20b23b881c828dbd4c660d877134e4994341cb"
+}

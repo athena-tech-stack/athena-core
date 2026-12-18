@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_pending_requests (id, request_id, turn_id, turn_call_id, approval_phase_index, kind, state, payload, created_at) VALUES ($1, $2, $3, $4, 1, 'permission_request', 'response_queued', '{}'::jsonb, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8840f809cfc3c3faa7fbc1f05e08b1bb90ab6bba90bf9a53c92d8aef6451111d"
+}

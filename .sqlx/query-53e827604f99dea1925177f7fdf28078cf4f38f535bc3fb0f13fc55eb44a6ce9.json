@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT directive.kind, directive.status, directive.payload FROM session_directives directive WHERE directive.id = $1 AND directive.transcript_id = $2 FOR UPDATE OF directive) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "53e827604f99dea1925177f7fdf28078cf4f38f535bc3fb0f13fc55eb44a6ce9"
+}

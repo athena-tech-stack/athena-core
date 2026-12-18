@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT result\n        FROM core_control_idempotency_keys\n        WHERE request_id = $1\n          AND command_kind = 'finalize_terminal_payload_run'\n          AND command_scope = $2\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "result",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ed3ba01749b43b08960a73ec796e5862dcca406a09e35d164cdd2d1001e5845a"
+}

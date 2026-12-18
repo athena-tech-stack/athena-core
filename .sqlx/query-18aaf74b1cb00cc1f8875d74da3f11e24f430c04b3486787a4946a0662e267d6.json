@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = 'processed', completed_at = now() WHERE id = $1 AND transcript_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "18aaf74b1cb00cc1f8875d74da3f11e24f430c04b3486787a4946a0662e267d6"
+}

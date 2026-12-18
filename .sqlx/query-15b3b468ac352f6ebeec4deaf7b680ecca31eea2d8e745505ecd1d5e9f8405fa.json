@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO runs (id, lab_id, experiment_id, principal_user_id, launch_source, launch_session_id, launch_transcript_id, name, run_number, workflow_key, status) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'wake-focus', $10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Jsonb",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Int4",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "15b3b468ac352f6ebeec4deaf7b680ecca31eea2d8e745505ecd1d5e9f8405fa"
+}

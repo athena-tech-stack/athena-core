@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH pages AS MATERIALIZED (\n            SELECT gen_random_uuid() id, start, LEAST(64::bigint, $4 - start)::int count\n            FROM generate_series(0, $4::bigint - 1, 64) item(start)\n        ), outputs AS (\n            INSERT INTO execution_outputs (id, owner_kind, lab_id, run_id, node_id, output_name,\n                resolution_origin, output_generation_id, value, tags, output_metadata, is_list_page)\n            SELECT page.id, 'run', $2, $3, '__workflow__', '@source/' || page.start,\n                'executed', gen_random_uuid(), jsonb_build_object('kind', 'list', 'value',\n                    (SELECT jsonb_agg(jsonb_build_object('kind', 'integer', 'value', n::text) ORDER BY n)\n                     FROM generate_series(page.start, page.start + page.count - 1) item_values(n))),\n                '[]', '{}', true\n            FROM pages page RETURNING id\n        ) INSERT INTO execution_output_list_pages (list_output_id, start_index, item_count, page_output_id)\n          SELECT $1, page.start, page.count, page.id FROM pages page JOIN outputs ON outputs.id = page.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a52d1e5fbff440c16e9648684871d32c36d0d50143efb02041caa63103068390"
+}

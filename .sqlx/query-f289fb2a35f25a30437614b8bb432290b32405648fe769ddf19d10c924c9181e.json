@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE execution_attempts\n            SET effective_cache_key = COALESCE($2, effective_cache_key)\n            WHERE id = $1\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f289fb2a35f25a30437614b8bb432290b32405648fe769ddf19d10c924c9181e"
+}

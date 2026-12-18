@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT lab_id, repo_id, branch_name FROM authoring_contexts WHERE id = $1 AND retired_at IS NULL FOR SHARE) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e93362382be10aa5d068590fef3c71d39bf2f65f61544bbd5acfe60b7041db05"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS(\n            SELECT 1\n            FROM published_snapshots snapshot\n            JOIN code_bundles bundle\n              ON bundle.lab_id = snapshot.lab_id\n             AND bundle.repo_url = snapshot.repo_id\n             AND bundle.commit_sha = snapshot.commit_sha\n            WHERE snapshot.lab_id = $1\n              AND bundle.id = ANY($2)\n        ) AS \"exists!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "197d0b21b4c9dc12249b910f2a11293e38677aee99d9c52adfc68109d6288f31"
+}

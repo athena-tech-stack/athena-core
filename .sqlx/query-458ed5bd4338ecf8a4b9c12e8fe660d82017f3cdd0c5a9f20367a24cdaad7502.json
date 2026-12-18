@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_initialization_intents SET status = 'expired', lease_expires_at = NULL, completed_at = now() WHERE status = 'dispatching' AND lease_expires_at <= now() AND (attachment_id = $1 OR authoring_context_id = $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "458ed5bd4338ecf8a4b9c12e8fe660d82017f3cdd0c5a9f20367a24cdaad7502"
+}

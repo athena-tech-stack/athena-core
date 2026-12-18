@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE gate_firing_actions\n        SET webhook_claim_token = $3, webhook_lease_until = NOW() + INTERVAL '30 seconds', updated_at = NOW()\n        WHERE gate_firing_id = $1 AND action_index = $2\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "92ba1f1c64b504b2ea4d2dae100d2d90a148253149f88f351608284e70ba5e3e"
+}

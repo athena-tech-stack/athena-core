@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachments SET preferred_compute_endpoint_id = $3, version = version + 1, updated_at = now() WHERE selected_authoring_context_id = $1 AND (preferred_compute_endpoint_id = $2 OR id = $4) AND preferred_compute_endpoint_id IS DISTINCT FROM $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5ec32e5877ca82374f371162b31167b25d7263bcbc3dc5c0aae14c2743ca650f"
+}

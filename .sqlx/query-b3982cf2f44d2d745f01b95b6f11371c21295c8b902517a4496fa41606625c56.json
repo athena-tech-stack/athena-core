@@ -1,0 +1,39 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT binding.id AS binding_id, endpoint.id AS endpoint_id, CASE WHEN endpoint.kind <> 'daemon' THEN 'preferred endpoint is not a daemon' WHEN endpoint.revoked_at IS NOT NULL THEN 'preferred endpoint is revoked' WHEN observation.last_seen_at IS NULL THEN 'observation timestamp is missing' WHEN observation.connection_generation IS NULL THEN 'observation generation is missing' WHEN observation.observation_confidence <> 'exact' THEN 'observation confidence is uncertain' WHEN observation.observed_is_dirty THEN 'source checkout is dirty' WHEN observation.observed_head_sha IS DISTINCT FROM $6 THEN 'source HEAD differs from published HEAD' WHEN binding.binding_state = 'active' AND binding.released_at IS NULL THEN CASE WHEN endpoint.connection_generation IS NULL THEN 'endpoint generation is missing' WHEN observation.connection_generation <> endpoint.connection_generation THEN 'observation generation is stale' END WHEN binding.binding_kind = 'repository_root' AND binding.binding_state = 'released' AND binding.released_at IS NOT NULL THEN CASE WHEN observation.last_seen_at > binding.released_at THEN 'source observation postdates repository-root release' END ELSE 'preferred binding is neither active nor a released repository root' END AS rejection_reason FROM session_attachments attachment JOIN context_materialization_bindings binding ON binding.authoring_context_id = attachment.selected_authoring_context_id AND binding.compute_endpoint_id = attachment.preferred_compute_endpoint_id AND binding.workspace_id = $3 JOIN context_materialization_observations observation ON observation.materialization_binding_id = binding.id AND observation.authoring_context_id = binding.authoring_context_id JOIN compute_endpoints endpoint ON endpoint.id = binding.compute_endpoint_id JOIN compute_pools pool ON pool.id = endpoint.compute_pool_id AND pool.lab_id = $4 AND (pool.scope = 'lab' OR (pool.scope = 'personal' AND pool.owner_user_id = $2)) WHERE attachment.id = $1 AND attachment.user_id = $2 AND attachment.selected_authoring_context_id = $5 ORDER BY rejection_reason NULLS FIRST, binding.id LIMIT 1 FOR UPDATE OF attachment, binding, observation",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "rejection_reason",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "b3982cf2f44d2d745f01b95b6f11371c21295c8b902517a4496fa41606625c56"
+}

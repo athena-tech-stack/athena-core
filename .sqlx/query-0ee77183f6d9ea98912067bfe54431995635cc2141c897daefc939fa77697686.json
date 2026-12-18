@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO run_wake_transcript_seeds\n            (run_id, principal_user_id,\n             controller_run_id, controller_node_id)\n        VALUES ($1, $2, $3, $4)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0ee77183f6d9ea98912067bfe54431995635cc2141c897daefc939fa77697686"
+}

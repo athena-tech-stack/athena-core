@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = 'interrupted', completed_at = now() WHERE transcript_id = $1 AND id != $2 AND status IN ('pending', 'processing') AND kind != 'interrupt' AND (status = 'processing' OR (kind != 'user_message' AND (created_at, id) <= ($3, $2)))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b5ddcf9da7684ec04649bbfce2629c7c78609609b36a7bb502ef53e2c18fc266"
+}

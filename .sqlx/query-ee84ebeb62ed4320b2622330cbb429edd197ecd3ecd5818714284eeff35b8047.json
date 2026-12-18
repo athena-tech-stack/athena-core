@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_user_states SET authoring_compute_pool_id = $3, authoring_pool_version = $4, updated_at = now(), last_activity = now() WHERE session_id = $1 AND user_id = $2 AND authoring_pool_version = $5",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ee84ebeb62ed4320b2622330cbb429edd197ecd3ecd5818714284eeff35b8047"
+}

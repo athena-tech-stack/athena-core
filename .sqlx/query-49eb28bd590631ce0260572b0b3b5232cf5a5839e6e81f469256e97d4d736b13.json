@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_schedules\n               SET lease_expires_at = clock_timestamp() + $4 * INTERVAL '1 millisecond'\n               WHERE run_id = $1 AND owner_process_id = $2 AND generation = $3\n                 AND lease_expires_at > clock_timestamp()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "49eb28bd590631ce0260572b0b3b5232cf5a5839e6e81f469256e97d4d736b13"
+}

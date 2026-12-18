@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT lab_id AS \"lab_id!\",\n               expected_content_hash AS \"expected_content_hash!\",\n               expected_size_bytes AS \"expected_size_bytes!\",\n               mime_type,\n               status AS \"status!\",\n               owner_kind AS \"owner_kind!\",\n               created_by,\n               execution_attempt_id,\n               run_id\n        FROM artifact_uploads\n        WHERE id = $1\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "expected_content_hash!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "expected_size_bytes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "mime_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "owner_kind!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "run_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "31b0f3c69bd7f86bd5e81a4b7c56c5bcd21e4b92f49f1abcf1c034fbdbeb73f3"
+}

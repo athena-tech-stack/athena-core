@@ -1,0 +1,31 @@
+# Release packaging pins this to the matching athena-compute image digest.
+image: "ghcr.io/athena-tech-stack/athena-compute@sha256:90048db6d483149e43b7daaf77bb8ea54b24596a99be35c464be9aa123650edd"
+imagePullSecrets: []
+serverUrl: ""
+# Generate once (uuidgen) and retain across upgrades and Pod replacements.
+installationId: ""
+name: ""
+computeCredential:
+  secretName: ""
+  secretKey: token
+# null leaves execution capacity to Kubernetes and Athena's pool/run limits.
+workerLimit: null
+# Canonical runner profile fields; Helm passes these through unchanged.
+acceleratorProfiles: []
+workers:
+  env: []
+  blockSecrets: {}
+  configFiles: []
+  serviceAccountName: null
+  imagePullSecrets: []
+  nodeSelector: {}
+  tolerations: []
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
+# These schedule the supervisor Pod. Accelerator profiles schedule worker Jobs.
+nodeSelector: {}
+tolerations: []

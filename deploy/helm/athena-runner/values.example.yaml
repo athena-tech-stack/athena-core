@@ -1,0 +1,58 @@
+serverUrl: https://athena.example.com
+# Replace once, then keep this value for the lifetime of this installation.
+installationId: "00000000-0000-4000-8000-000000000001"
+computeCredential:
+  secretName: athena-compute-enrollment
+  secretKey: token
+workerLimit: null
+
+# Omit profiles for CPU-only installations.
+acceleratorProfiles:
+  - name: l4
+    accelerator_class: nvidia-l4
+    gpu_memory: 20Gi
+    resource_name: nvidia.com/gpu
+    node_selector:
+      cloud.google.com/gke-accelerator: nvidia-l4
+    tolerations:
+      - key: nvidia.com/gpu
+        operator: Exists
+        effect: NoSchedule
+    default: true
+
+# Worker-only configuration. Referenced objects must exist in this namespace.
+workers:
+  env:
+    - name: LOG_LEVEL
+      value: info
+    - name: SERVICE_URL
+      valueFrom:
+        configMapKeyRef:
+          name: application
+          key: service-url
+  # Only blocks declaring these logical names receive their sources.
+  blockSecrets:
+    DB_PASSWORD:
+      name: database
+      key: password
+      asEnv: DB_PASSWORD
+    SERVICE_ACCOUNT:
+      name: service-account
+      key: credentials.json
+      mountPath: /etc/application/credentials.json
+  configFiles:
+    - name: application
+      key: settings.yaml
+      mountPath: /etc/application/settings.yaml
+  # Optional dedicated worker ServiceAccount (enables automountServiceAccountToken for IRSA / Workload Identity).
+  # serviceAccountName: worker-workload-identity
+  # Optional imagePullSecrets for private worker images.
+  # imagePullSecrets:
+  #   - regcred
+  # Optional default placement for CPU-only worker Jobs (GPU Jobs use acceleratorProfiles).
+  # nodeSelector:
+  #   workload: batch-cpu
+  # tolerations:
+  #   - key: spot
+  #     operator: Exists
+  #     effect: NoSchedule

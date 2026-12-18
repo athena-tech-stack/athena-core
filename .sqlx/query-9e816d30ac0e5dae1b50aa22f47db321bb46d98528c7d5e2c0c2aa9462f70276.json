@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE artifact_uploads SET commit_request_digest = $2 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9e816d30ac0e5dae1b50aa22f47db321bb46d98528c7d5e2c0c2aa9462f70276"
+}

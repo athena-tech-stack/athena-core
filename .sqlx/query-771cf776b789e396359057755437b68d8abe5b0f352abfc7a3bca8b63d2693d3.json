@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT last_verified_snapshot_commit_sha FROM authoring_context_verification_states WHERE authoring_context_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "last_verified_snapshot_commit_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "771cf776b789e396359057755437b68d8abe5b0f352abfc7a3bca8b63d2693d3"
+}

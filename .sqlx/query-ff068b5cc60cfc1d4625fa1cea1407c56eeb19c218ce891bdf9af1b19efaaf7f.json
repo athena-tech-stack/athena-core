@@ -1,0 +1,100 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH latest AS (\n        SELECT DISTINCT ON (node_id) id, node_id, parent_node_id, attempt_number, status, resolution, created_at, started_at, completed_at, error_message, system_retry_count, block_retry_count, placement_failures FROM execution_attempts WHERE run_id = $1 ORDER BY node_id, attempt_number DESC\n    ) SELECT resolution AS \"resolution?\",\n        created_at AS \"created_at?\",\n        id AS \"execution_attempt_id!\",\n        node_id AS \"node_id!\",\n        parent_node_id AS \"parent_node_id?\",\n        attempt_number AS \"attempt_number!\",\n        system_retry_count AS \"system_retry_count?\",\n        block_retry_count AS \"block_retry_count?\",\n        placement_failures AS \"placement_failures?\",\n        status AS \"status!\",\n        started_at AS \"started_at?\",\n        completed_at AS \"completed_at?\",\n        error_message AS \"error_message?\",\n        (SELECT CASE WHEN COUNT(*) > 0 AND COUNT(*) = COUNT(source_output.id) AND COUNT(DISTINCT source_output.run_id) = 1\n        THEN MIN(source_output.run_id::text)::uuid ELSE NULL END\n        FROM execution_outputs target_output LEFT JOIN execution_outputs source_output\n        ON source_output.id = target_output.source_execution_output_id AND source_output.deleted_at IS NULL\n                     AND EXISTS (SELECT 1 FROM runs WHERE id = source_output.run_id)\n        WHERE target_output.execution_attempt_id = latest.id AND target_output.resolution_origin IN ('cached', 'seeded')) AS \"source_run_id?\"\n        FROM latest ORDER BY node_id COLLATE \"C\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "resolution?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "created_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "execution_attempt_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "node_id!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "parent_node_id?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "attempt_number!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "system_retry_count?",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "block_retry_count?",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 8,
+        "name": "placement_failures?",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "status!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "started_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "completed_at?",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "error_message?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "source_run_id?",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "ff068b5cc60cfc1d4625fa1cea1407c56eeb19c218ce891bdf9af1b19efaaf7f"
+}

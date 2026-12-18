@@ -1,0 +1,113 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH RECURSIVE path AS (\n            SELECT id AS origin_id, id, parent_agent_id, 0 AS depth FROM session_transcripts WHERE id = ANY($1)\n            UNION ALL\n            SELECT path.origin_id, p.id, p.parent_agent_id, path.depth + 1 FROM path\n            JOIN session_transcripts p ON p.id = path.parent_agent_id WHERE path.depth < $2\n        )\n        SELECT path.origin_id AS \"origin_id!\", t.id, t.session_id, s.lab_id, t.user_id, t.parent_agent_id, t.controller_run_id,\n               (t.ended_at IS NULL AND s.archived_at IS NULL AND s.archive_operation_id IS NULL\n                AND t.lifecycle_generation = s.lifecycle_generation) AS \"active!\",\n               t.authority_kind, t.authority_role, t.authority_custom_role_id,\n               t.model_route_id, t.thinking, t.owner_credential_id, t.approval_mode, t.memory_namespaces\n        FROM path JOIN session_transcripts t ON t.id = path.id\n        JOIN athena_sessions s ON s.id = t.session_id ORDER BY path.depth",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "origin_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "parent_agent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "controller_run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "active!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "authority_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "authority_role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "authority_custom_role_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 11,
+        "name": "model_route_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 12,
+        "name": "thinking",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 13,
+        "name": "owner_credential_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 14,
+        "name": "approval_mode",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 15,
+        "name": "memory_namespaces",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      null,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "2ad421e34cc613b42a0dde1b3638cdb06d7b30aeb9bed54799a9e2163722e8b3"
+}

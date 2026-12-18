@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_directives\n             (id, transcript_id, kind, status, completion_receipt_id, payload, completed_at)\n         SELECT gen_random_uuid(), parent.id, 'system_event', 'interrupted', receipt.id,\n                '{\"suppressed_by_stop\":true}'::jsonb, $2\n         FROM session_transcripts child\n         JOIN session_transcripts parent ON parent.id = child.parent_agent_id\n         JOIN session_directives receipt ON receipt.transcript_id = child.id\n             AND receipt.submission_agent_id = parent.id\n         LEFT JOIN session_directives cause ON cause.id = receipt.turn_owner_directive_id\n         WHERE child.id = ANY($1)\n           AND receipt.kind = 'user_message'\n           AND COALESCE(cause.status, receipt.status) IN ('pending', 'processing')\n         ON CONFLICT (transcript_id, completion_receipt_id) WHERE completion_receipt_id IS NOT NULL\n         DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "61a435b9e3649a03e014838cbedf0cce071532ec95667cbb113c6b3bc489693c"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT jsonb_array_length(COALESCE(placement_failures, '[]'::jsonb))::bigint AS \"value!\" FROM execution_attempts WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "77a0ecfa0b2b2d3f49a7fc87cacb2d862055f3d4292bc0776a06b830f86ade2b"
+}

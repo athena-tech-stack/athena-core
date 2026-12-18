@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET status = 'connected', telemetry_json = $2, connected_at = COALESCE(connected_at, $3), last_heartbeat_at = $3, reservation_expires_at = NULL, disconnected_at = NULL, connection_owner_id = COALESCE(connection_owner_id, $4), connection_generation = COALESCE(connection_generation, 1), connection_lease_expires_at = COALESCE(connection_lease_expires_at, $5) WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Timestamptz",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "61283a37c1bb8700040a6b8b606a27ee23f8900aa541db2b01c66859727984e3"
+}

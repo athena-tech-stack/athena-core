@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT turn_index, CASE WHEN context_generation = $2 THEN provider_state_after ELSE NULL END FROM session_turns WHERE transcript_id = $1 ORDER BY turn_index DESC LIMIT 1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "6a161d9a929a6498ef614da54f93dab89a221065ab9c78d29228b69a1f183992"
+}

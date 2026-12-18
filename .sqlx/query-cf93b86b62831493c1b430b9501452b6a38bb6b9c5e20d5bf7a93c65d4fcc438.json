@@ -1,0 +1,81 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT endpoint.id AS compute_endpoint_id,\n               endpoint.name AS compute_endpoint_name,\n               endpoint.machine_id,\n               pool.id AS compute_pool_id,\n               pool.scope AS compute_pool_scope,\n               pool.name AS compute_pool_name,\n               mount.workspace_id,\n               endpoint.connection_generation AS \"connection_generation!\",\n               mount.local_path AS repository_mount_path,\n               mount.canonical_remote_name AS repository_remote_name\n        FROM compute_endpoints endpoint\n        JOIN compute_pools pool\n          ON pool.id = endpoint.compute_pool_id\n         AND pool.lab_id = $1\n         AND pool.retired_at IS NULL\n         AND (\n              pool.scope = 'lab'\n              OR (pool.scope = 'personal' AND pool.owner_user_id = $2)\n         )\n        JOIN effective_lab_members member\n          ON member.lab_id = pool.lab_id AND member.user_id = $2\n        JOIN compute_endpoint_repository_mounts mount\n          ON mount.compute_endpoint_id = endpoint.id\n         AND mount.workspace_id = $3\n        WHERE endpoint.id = $4\n          AND endpoint.kind = 'daemon'\n          AND endpoint.status = 'connected'\n          AND endpoint.revoked_at IS NULL\n          AND endpoint.connection_owner_id IS NOT NULL\n          AND endpoint.connection_generation IS NOT NULL\n          AND endpoint.connection_lease_expires_at > now()\n          AND ($5::uuid IS NULL OR pool.id = $5)\n          AND ($6::bigint IS NULL OR endpoint.connection_generation = $6)\n        FOR SHARE OF endpoint, pool, mount\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_endpoint_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "machine_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "compute_pool_scope",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "compute_pool_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "connection_generation!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "repository_mount_path",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "repository_remote_name",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "cf93b86b62831493c1b430b9501452b6a38bb6b9c5e20d5bf7a93c65d4fcc438"
+}

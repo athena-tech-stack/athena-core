@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, lab_id, run_id, name, source_kind, content_hash, size_bytes, tags, metadata) VALUES ($1, $2, $3, 'a', 'managed', $4, 7, '{}', '{}')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c32154c3a0194a61edcde4e71b740db2e8fbfd738d2eb5ca260dd8018845fbe1"
+}

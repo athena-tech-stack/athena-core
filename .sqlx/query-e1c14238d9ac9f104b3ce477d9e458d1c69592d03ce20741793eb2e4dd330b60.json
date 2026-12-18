@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.note_id AS source, t.target_id AS target FROM note_revision_targets t JOIN notes n ON n.id = t.note_id AND n.current_revision = t.revision\n             WHERE n.lab_id = $1 AND t.target_type = 'note' AND t.note_id = ANY($2) AND t.target_id = ANY($2) ORDER BY t.note_id, t.target_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "target",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "e1c14238d9ac9f104b3ce477d9e458d1c69592d03ce20741793eb2e4dd330b60"
+}

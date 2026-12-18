@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE run_schedules\n            SET owner_process_id = NULL, lease_expires_at = NULL,\n                consecutive_errors = $6,\n                next_tick_at = CASE\n                    WHEN wake_generation <> $4 THEN clock_timestamp()\n                    WHEN $5::double precision IS NULL THEN NULL\n                    ELSE clock_timestamp() + $5 * INTERVAL '1 millisecond'\n                END\n            WHERE run_id = $1 AND owner_process_id = $2 AND generation = $3\n              AND lease_expires_at > clock_timestamp()\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8",
+        "Float8",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bc89ecf35cd9f8a6a59289d35a560372df1a036800beda1fb6411f62fdcea7b3"
+}

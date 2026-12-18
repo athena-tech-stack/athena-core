@@ -1,0 +1,508 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InspectorTypes",
+  "$defs": {
+    "InspectorDiagnosticKind": {
+      "type": "string",
+      "enum": [
+        "runtime",
+        "uncaught_error",
+        "unhandled_rejection",
+        "bridge",
+        "data",
+        "build",
+        "bootstrap",
+        "load"
+      ]
+    },
+    "InspectorRuntimeFailure": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/InspectorDiagnosticKind"
+        },
+        "recoverable": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stack": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "request_context": {
+          "$ref": "#/$defs/InspectorRequestContext"
+        },
+        "run_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "kind",
+        "recoverable",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "InspectorDiagnosticInput": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/InspectorDiagnosticKind"
+        },
+        "recoverable": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stack": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bundle_fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "run_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxItems": 1000
+        },
+        "request_context": {
+          "$ref": "#/$defs/InspectorRequestContext"
+        }
+      },
+      "required": [
+        "kind",
+        "recoverable",
+        "message",
+        "run_ids"
+      ],
+      "additionalProperties": false
+    },
+    "InspectorDiagnostic": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/InspectorDiagnosticKind"
+        },
+        "recoverable": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stack": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bundle_fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "run_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxItems": 1000
+        },
+        "received_at": {
+          "type": "string",
+          "description": "Server receipt timestamp in RFC 3339 form."
+        },
+        "request_context": {
+          "$ref": "#/$defs/InspectorRequestContext"
+        }
+      },
+      "required": [
+        "kind",
+        "recoverable",
+        "message",
+        "run_ids",
+        "received_at"
+      ],
+      "additionalProperties": false
+    },
+    "InspectorRequestPhase": {
+      "type": "string",
+      "enum": [
+        "handoff",
+        "request",
+        "authentication",
+        "response_body",
+        "unknown"
+      ]
+    },
+    "InspectorDiagnosticFilters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "maxItems": 32
+        },
+        "name_pattern": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "mime_type": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "metric_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "maxItems": 32
+        },
+        "event_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "maxItems": 32
+        },
+        "event_name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "raw",
+            "sampled"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "forward",
+            "backward"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "has_cursor": {
+          "type": "boolean"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "truncated"
+      ]
+    },
+    "InspectorRequestContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Parent-owned operation failure identity and observed transport facts. Run selection is stored once in the containing diagnostic run_ids. Queue time includes rate-limit cooldowns; active time describes the final attempt.",
+      "properties": {
+        "failure_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "query_events",
+            "list_metric_series",
+            "read_metric_points",
+            "search_artifacts",
+            "get_artifact_meta",
+            "fetch_artifact",
+            "get_run_profile"
+          ]
+        },
+        "bridge_request_id": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "subscription_id": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "artifact_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "filters": {
+          "$ref": "#/$defs/InspectorDiagnosticFilters"
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Generated before dispatch and sent as X-Request-ID on control API requests. Absent for signed artifact downloads and handoff failures."
+        },
+        "route": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "phase": {
+          "$ref": "#/$defs/InspectorRequestPhase"
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "queue_elapsed_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_elapsed_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "failure_id",
+        "operation",
+        "phase"
+      ]
+    },
+    "InspectorRunContext": {
+      "type": "object",
+      "description": "Compact server-owned identity for an admitted run. Colors belong to the UI.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "run_number": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "run_number",
+        "name",
+        "branch",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "MetricSeriesKey": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "node_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[A-Za-z0-9_/.-]+$",
+          "description": "Exact, case-sensitive metric name. Names are validated by Core and never rewritten."
+        }
+      },
+      "required": [
+        "run_id",
+        "node_id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "MetricPoint": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "run_sequence": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "execution_attempt_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "value": {
+          "type": "number"
+        },
+        "step": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "event_id",
+        "run_sequence",
+        "execution_attempt_id",
+        "value",
+        "step",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "MetricSeriesSummary": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/MetricSeriesKey"
+        },
+        "point_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "first": {
+          "$ref": "#/$defs/MetricPoint"
+        },
+        "latest": {
+          "$ref": "#/$defs/MetricPoint"
+        }
+      },
+      "required": [
+        "key",
+        "point_count",
+        "first",
+        "latest"
+      ],
+      "additionalProperties": false
+    },
+    "MetricSeriesListResult": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MetricSeriesSummary"
+          }
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "series",
+        "next_cursor"
+      ],
+      "additionalProperties": false
+    },
+    "MetricPointPage": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "$ref": "#/$defs/MetricSeriesKey"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MetricPoint"
+          },
+          "description": "Sampled points are chronological. Raw points are oldest-first for forward reads or latest-first for backward reads."
+        },
+        "snapshot_upper_sequence": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "source_point_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sampled": {
+          "type": "boolean"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "For raw mode, continue with the same series, step filter, and direction."
+        }
+      },
+      "required": [
+        "series",
+        "points",
+        "snapshot_upper_sequence",
+        "source_point_count",
+        "sampled",
+        "has_more",
+        "next_cursor"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

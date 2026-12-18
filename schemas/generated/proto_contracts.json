@@ -1,0 +1,3164 @@
+{
+  "$comment": "Generated from proto/athena by buf.build/bufbuild/protoschema-jsonschema:v0.6.0; run make generate-proto-tool-contracts.",
+  "$defs": {
+    "athena.common.v1.AgentAuthority": {
+      "additionalProperties": false,
+      "description": "AgentAuthority selects the effective Lab Role used to authorize an Agent's\n tool calls.",
+      "properties": {
+        "builtInRole": {
+          "anyOf": [
+            {
+              "enum": [
+                "BUILT_IN_LAB_ROLE_UNSPECIFIED",
+                "BUILT_IN_LAB_ROLE_ADMIN",
+                "BUILT_IN_LAB_ROLE_EDITOR",
+                "BUILT_IN_LAB_ROLE_VIEWER"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "description": "Pinned to one built-in Lab Role.",
+          "title": "Built In Lab Role"
+        },
+        "customRoleId": {
+          "description": "Pinned to one custom Lab Role UUID in the Session's Lab.",
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/$defs/athena.common.v1.AgentOwnerAuthority",
+          "description": "Live-resolved from the owning user's current Lab Role."
+        }
+      },
+      "title": "Agent Authority",
+      "type": "object"
+    },
+    "athena.common.v1.AgentOwnerAuthority": {
+      "additionalProperties": false,
+      "description": "AgentOwnerAuthority resolves live from the owning user's current Lab Role.",
+      "properties": {},
+      "title": "Agent Owner Authority",
+      "type": "object"
+    },
+    "athena.common.v1.Failure": {
+      "additionalProperties": false,
+      "description": "Failure is the one small contract carried across Athena's external and\n durable boundaries. Domain-specific diagnostics remain adjacent typed\n fields on their owning protocol messages.",
+      "properties": {
+        "certainty": {
+          "anyOf": [
+            {
+              "pattern": "^FAILURE_CERTAINTY_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "FAILURE_CERTAINTY_KNOWN",
+                "FAILURE_CERTAINTY_UNKNOWN"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Failure Certainty"
+        },
+        "code": {
+          "default": "",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "pattern": "^FAILURE_KIND_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "FAILURE_KIND_INVALID_ARGUMENT",
+                "FAILURE_KIND_UNAUTHENTICATED",
+                "FAILURE_KIND_PERMISSION_DENIED",
+                "FAILURE_KIND_NOT_FOUND",
+                "FAILURE_KIND_CONFLICT",
+                "FAILURE_KIND_FAILED_PRECONDITION",
+                "FAILURE_KIND_RESOURCE_EXHAUSTED",
+                "FAILURE_KIND_UNAVAILABLE",
+                "FAILURE_KIND_INTERNAL"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Failure Kind"
+        },
+        "message": {
+          "default": "",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "Failure",
+      "type": "object"
+    },
+    "athena.common.v1.MemoryNamespaces": {
+      "additionalProperties": false,
+      "description": "Presence distinguishes an empty grant from an omitted setting.",
+      "properties": {
+        "names": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Memory Namespaces",
+      "type": "object"
+    },
+    "athena.execution.v1.ArtifactSeeds": {
+      "additionalProperties": false,
+      "description": "ArtifactSeeds preserves an explicitly authored empty mapping.",
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/athena.execution.v1.NamedArtifactSeed"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Artifact Seeds",
+      "type": "object"
+    },
+    "athena.execution.v1.BackendPreference": {
+      "additionalProperties": false,
+      "description": "BackendPreference wraps an ordered non-empty backend allowlist so field\n absence remains distinct from an authored empty list.",
+      "properties": {
+        "backends": {
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "EXECUTION_BACKEND_UNSPECIFIED",
+                  "EXECUTION_BACKEND_PROCESS",
+                  "EXECUTION_BACKEND_DOCKER",
+                  "EXECUTION_BACKEND_KUBERNETES"
+                ],
+                "type": "string"
+              },
+              {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              }
+            ],
+            "title": "Execution Backend"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Backend Preference",
+      "type": "object"
+    },
+    "athena.execution.v1.CodeTransportPolicy": {
+      "additionalProperties": false,
+      "description": "CodeTransportPolicy selects how code is delivered to remote execution backends.",
+      "properties": {
+        "mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "CODE_TRANSPORT_MODE_UNSPECIFIED",
+                "CODE_TRANSPORT_MODE_CODE_BUNDLE"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "title": "Code Transport Mode"
+        }
+      },
+      "title": "Code Transport Policy",
+      "type": "object"
+    },
+    "athena.execution.v1.ComputePoolRef": {
+      "additionalProperties": false,
+      "description": "ComputePoolRef is a structured compute-pool selector.",
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "pattern": "^COMPUTE_POOL_SCOPE_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "COMPUTE_POOL_SCOPE_PERSONAL",
+                "COMPUTE_POOL_SCOPE_LAB"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Compute Pool Scope"
+        }
+      },
+      "title": "Compute Pool Ref",
+      "type": "object"
+    },
+    "athena.execution.v1.ExecutionOverride": {
+      "additionalProperties": false,
+      "description": "ExecutionOverride targets nodes and supplies sparse execution settings.",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "codeTransport": {
+          "$ref": "#/$defs/athena.execution.v1.CodeTransportPolicy"
+        },
+        "node": {
+          "type": "string"
+        },
+        "placement": {
+          "$ref": "#/$defs/athena.execution.v1.PlacementPolicy"
+        },
+        "pool": {
+          "$ref": "#/$defs/athena.execution.v1.ComputePoolRef"
+        },
+        "resolution": {
+          "$ref": "#/$defs/athena.execution.v1.ResolutionPolicy"
+        }
+      },
+      "title": "Execution Override",
+      "type": "object"
+    },
+    "athena.execution.v1.NamedArtifactSeed": {
+      "additionalProperties": false,
+      "description": "NamedArtifactSeed maps one output name to one durable artifact.",
+      "properties": {
+        "artifactId": {
+          "default": "",
+          "type": "string"
+        },
+        "outputName": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Named Artifact Seed",
+      "type": "object"
+    },
+    "athena.execution.v1.NodeLaunchPolicy": {
+      "additionalProperties": false,
+      "description": "NodeLaunchPolicy is a sparse policy overlay. Presence, not generated scalar\n defaults, controls whether an authored value participates in lowering.",
+      "properties": {
+        "codeTransport": {
+          "$ref": "#/$defs/athena.execution.v1.CodeTransportPolicy"
+        },
+        "placement": {
+          "$ref": "#/$defs/athena.execution.v1.PlacementPolicy"
+        },
+        "pool": {
+          "$ref": "#/$defs/athena.execution.v1.ComputePoolRef",
+          "description": "Omission preserves lower-precedence policy. Rust resolves the final pool."
+        },
+        "resolution": {
+          "$ref": "#/$defs/athena.execution.v1.ResolutionPolicy"
+        }
+      },
+      "title": "Node Launch Policy",
+      "type": "object"
+    },
+    "athena.execution.v1.PlacementPolicy": {
+      "additionalProperties": false,
+      "description": "PlacementPolicy is the sparse authored placement overlay. Server-owned\n defaults remain native Rust policy.",
+      "properties": {
+        "backends": {
+          "$ref": "#/$defs/athena.execution.v1.BackendPreference"
+        },
+        "blockRetryLimit": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "clearBackends": {
+          "$ref": "#/$defs/athena.value.v1.NullValue"
+        },
+        "clearMaxExecution": {
+          "$ref": "#/$defs/athena.value.v1.NullValue"
+        },
+        "clearUnschedulableTimeout": {
+          "$ref": "#/$defs/athena.value.v1.NullValue"
+        },
+        "maxExecutionSeconds": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "queueTimeoutSeconds": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "runnerReconnectGraceSeconds": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "systemRetryLimit": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "unschedulableTimeoutSeconds": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "title": "Placement Policy",
+      "type": "object"
+    },
+    "athena.execution.v1.ResolutionPolicy": {
+      "additionalProperties": false,
+      "description": "ResolutionPolicy controls output resolution for one node.",
+      "properties": {
+        "artifacts": {
+          "$ref": "#/$defs/athena.execution.v1.ArtifactSeeds"
+        },
+        "clearSourceRun": {
+          "$ref": "#/$defs/athena.value.v1.NullValue"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "RESOLUTION_MODE_UNSPECIFIED",
+                "RESOLUTION_MODE_CACHE",
+                "RESOLUTION_MODE_EXECUTE",
+                "RESOLUTION_MODE_SEED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "title": "Resolution Mode"
+        },
+        "sourceRunId": {
+          "type": "string"
+        }
+      },
+      "title": "Resolution Policy",
+      "type": "object"
+    },
+    "athena.execution.v1.WorkflowLaunchPolicy": {
+      "additionalProperties": false,
+      "description": "WorkflowLaunchPolicy holds workflow-level execution defaults and node/block overrides.",
+      "properties": {
+        "defaults": {
+          "$ref": "#/$defs/athena.execution.v1.NodeLaunchPolicy"
+        },
+        "overrides": {
+          "items": {
+            "$ref": "#/$defs/athena.execution.v1.ExecutionOverride"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Workflow Launch Policy",
+      "type": "object"
+    },
+    "athena.run.v1.AnyStatus": {
+      "additionalProperties": false,
+      "description": "AnyStatus explicitly selects every status.",
+      "properties": {},
+      "title": "Any Status",
+      "type": "object"
+    },
+    "athena.run.v1.ArtifactWrittenEvent": {
+      "additionalProperties": false,
+      "description": "ArtifactWrittenEvent links one durable artifact to the Run journal.",
+      "properties": {
+        "artifactId": {
+          "default": "",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Artifact Written Event",
+      "type": "object"
+    },
+    "athena.run.v1.AttemptOutput": {
+      "additionalProperties": false,
+      "description": "AttemptOutput names the exact immutable output occurrence recorded by one\n attempt transition. The occurrence itself carries any prior-output lineage.",
+      "properties": {
+        "executionOutputId": {
+          "default": "",
+          "type": "string"
+        },
+        "outputName": {
+          "default": "",
+          "type": "string"
+        },
+        "valueKind": {
+          "anyOf": [
+            {
+              "pattern": "^OUTPUT_VALUE_KIND_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "OUTPUT_VALUE_KIND_BLOB",
+                "OUTPUT_VALUE_KIND_ARTIFACT"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Output Value Kind"
+        }
+      },
+      "title": "Attempt Output",
+      "type": "object"
+    },
+    "athena.run.v1.AttemptStatusEvent": {
+      "additionalProperties": false,
+      "description": "AttemptStatusEvent records one durable execution-attempt transition.",
+      "properties": {
+        "effectiveCacheKey": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.AttemptOutput"
+          },
+          "type": "array"
+        },
+        "resolutionOrigin": {
+          "anyOf": [
+            {
+              "enum": [
+                "OUTPUT_RESOLUTION_ORIGIN_UNSPECIFIED",
+                "OUTPUT_RESOLUTION_ORIGIN_EXECUTED",
+                "OUTPUT_RESOLUTION_ORIGIN_CACHED",
+                "OUTPUT_RESOLUTION_ORIGIN_SEEDED",
+                "OUTPUT_RESOLUTION_ORIGIN_RUN_PROJECTION"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "title": "Output Resolution Origin"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "pattern": "^ATTEMPT_STATUS_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "ATTEMPT_STATUS_PENDING",
+                "ATTEMPT_STATUS_PENDING_PLACEMENT",
+                "ATTEMPT_STATUS_CONTEXT_PENDING",
+                "ATTEMPT_STATUS_DISPATCHED",
+                "ATTEMPT_STATUS_RUNNING",
+                "ATTEMPT_STATUS_KILLING",
+                "ATTEMPT_STATUS_SUCCEEDED",
+                "ATTEMPT_STATUS_FAILED",
+                "ATTEMPT_STATUS_SKIPPED",
+                "ATTEMPT_STATUS_KILLED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Attempt Status"
+        }
+      },
+      "title": "Attempt Status Event",
+      "type": "object"
+    },
+    "athena.run.v1.AttemptStatusPredicate": {
+      "additionalProperties": false,
+      "description": "AttemptStatusPredicate matches an event from a node or block target.",
+      "properties": {
+        "any": {
+          "$ref": "#/$defs/athena.run.v1.AnyStatus"
+        },
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "node": {
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "ATTEMPT_STATUS_UNSPECIFIED",
+                "ATTEMPT_STATUS_PENDING",
+                "ATTEMPT_STATUS_PENDING_PLACEMENT",
+                "ATTEMPT_STATUS_CONTEXT_PENDING",
+                "ATTEMPT_STATUS_DISPATCHED",
+                "ATTEMPT_STATUS_RUNNING",
+                "ATTEMPT_STATUS_KILLING",
+                "ATTEMPT_STATUS_SUCCEEDED",
+                "ATTEMPT_STATUS_FAILED",
+                "ATTEMPT_STATUS_SKIPPED",
+                "ATTEMPT_STATUS_KILLED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "title": "Attempt Status"
+        }
+      },
+      "title": "Attempt Status Predicate",
+      "type": "object"
+    },
+    "athena.run.v1.BackendDepth": {
+      "additionalProperties": false,
+      "description": "BackendDepth records queue depth for one backend.",
+      "properties": {
+        "backend": {
+          "anyOf": [
+            {
+              "pattern": "^EXECUTION_BACKEND_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "EXECUTION_BACKEND_PROCESS",
+                "EXECUTION_BACKEND_DOCKER",
+                "EXECUTION_BACKEND_KUBERNETES"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Execution Backend"
+        },
+        "depth": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Backend Depth",
+      "type": "object"
+    },
+    "athena.run.v1.CompoundPredicate": {
+      "additionalProperties": false,
+      "description": "CompoundPredicate combines one or more child predicates.",
+      "properties": {
+        "operator": {
+          "anyOf": [
+            {
+              "pattern": "^COMPOUND_OPERATOR_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "COMPOUND_OPERATOR_AND",
+                "COMPOUND_OPERATOR_OR"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Compound Operator"
+        },
+        "predicates": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GatePredicate"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Compound Predicate",
+      "type": "object"
+    },
+    "athena.run.v1.ConfigOverride": {
+      "additionalProperties": false,
+      "description": "ConfigOverride merges values into each matching block invocation's config.",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "node": {
+          "type": "string"
+        },
+        "values": {
+          "$ref": "#/$defs/athena.value.v1.Value"
+        }
+      },
+      "title": "Config Override",
+      "type": "object"
+    },
+    "athena.run.v1.Gate": {
+      "additionalProperties": false,
+      "description": "Gate is the durable gate projection shared by inspection and list readers.\n Reading a wake destination ID grants no authority over its Agent or Session.",
+      "properties": {
+        "activeFromSequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "createdAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/athena.run.v1.GateDefinition"
+        },
+        "id": {
+          "default": "",
+          "type": "string"
+        },
+        "predicateDisplay": {
+          "$ref": "#/$defs/athena.run.v1.GatePredicateDisplayNode"
+        },
+        "predicateSummary": {
+          "default": "",
+          "type": "string"
+        },
+        "resolvedWakeAgentId": {
+          "description": "A lazy new_once wake may have acquired a destination since gate creation.\n The declaration's target mode remains unchanged.",
+          "type": "string"
+        },
+        "retiredFromSequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "runId": {
+          "default": "",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "pattern": "^GATE_SOURCE_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "GATE_SOURCE_PROFILE",
+                "GATE_SOURCE_RUNTIME"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Gate Source"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        }
+      },
+      "title": "Gate",
+      "type": "object"
+    },
+    "athena.run.v1.GateAction": {
+      "additionalProperties": false,
+      "description": "GateAction is one typed gate effect.",
+      "properties": {
+        "hold": {
+          "$ref": "#/$defs/athena.run.v1.HoldGateAction"
+        },
+        "kill": {
+          "$ref": "#/$defs/athena.run.v1.KillGateAction"
+        },
+        "pause": {
+          "$ref": "#/$defs/athena.run.v1.PauseGateAction"
+        },
+        "resume": {
+          "$ref": "#/$defs/athena.run.v1.ResumeGateAction"
+        },
+        "start": {
+          "$ref": "#/$defs/athena.run.v1.StartGateAction"
+        },
+        "wake": {
+          "$ref": "#/$defs/athena.run.v1.WakeGateAction"
+        },
+        "webhook": {
+          "$ref": "#/$defs/athena.run.v1.WebhookGateAction"
+        }
+      },
+      "title": "Gate Action",
+      "type": "object"
+    },
+    "athena.run.v1.GateActionResult": {
+      "additionalProperties": false,
+      "description": "GateActionResult is the closed public result shape for one gate action.",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "pattern": "^GATE_ACTION_KIND_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "GATE_ACTION_KIND_PAUSE",
+                "GATE_ACTION_KIND_HOLD",
+                "GATE_ACTION_KIND_KILL",
+                "GATE_ACTION_KIND_WAKE",
+                "GATE_ACTION_KIND_START",
+                "GATE_ACTION_KIND_RESUME",
+                "GATE_ACTION_KIND_WEBHOOK"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Gate Action Kind"
+        },
+        "agentId": {
+          "description": "Destination of a delivered wake. Reading this ID grants no Agent authority.",
+          "type": "string"
+        },
+        "delivery": {
+          "type": "string"
+        },
+        "nodeIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "pattern": "^GATE_ACTION_STATUS_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "GATE_ACTION_STATUS_PENDING",
+                "GATE_ACTION_STATUS_SUCCEEDED",
+                "GATE_ACTION_STATUS_SKIPPED",
+                "GATE_ACTION_STATUS_FAILED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Gate Action Status"
+        },
+        "targetCount": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "title": "Gate Action Result",
+      "type": "object"
+    },
+    "athena.run.v1.GateBudget": {
+      "additionalProperties": false,
+      "description": "GateBudget distinguishes unlimited, exhausted, and positive finite budgets.",
+      "properties": {
+        "remaining": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "unlimited": {
+          "$ref": "#/$defs/athena.run.v1.UnlimitedGateBudget"
+        }
+      },
+      "title": "Gate Budget",
+      "type": "object"
+    },
+    "athena.run.v1.GateBudgetSetEvent": {
+      "additionalProperties": false,
+      "description": "GateBudgetSetEvent records one audit-sequenced budget change.",
+      "properties": {
+        "activeFromSequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "budgetAfter": {
+          "$ref": "#/$defs/athena.run.v1.GateBudget"
+        },
+        "budgetBefore": {
+          "$ref": "#/$defs/athena.run.v1.GateBudget"
+        },
+        "gateId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateName": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Gate Budget Set Event",
+      "type": "object"
+    },
+    "athena.run.v1.GateCreatedEvent": {
+      "additionalProperties": false,
+      "description": "GateCreatedEvent records one runtime-installed gate, including an exact\n wake target Agent ID when known.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GateAction"
+          },
+          "type": "array"
+        },
+        "budget": {
+          "$ref": "#/$defs/athena.run.v1.GateBudget"
+        },
+        "gateId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateName": {
+          "default": "",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "pattern": "^GATE_SOURCE_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "GATE_SOURCE_PROFILE",
+                "GATE_SOURCE_RUNTIME"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Gate Source"
+        }
+      },
+      "title": "Gate Created Event",
+      "type": "object"
+    },
+    "athena.run.v1.GateDefinition": {
+      "additionalProperties": false,
+      "description": "GateDefinition is canonical gate authoring input.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GateAction"
+          },
+          "type": "array"
+        },
+        "budget": {
+          "$ref": "#/$defs/athena.run.v1.GateBudget",
+          "description": "Omission creates the current server-owned default budget of one."
+        },
+        "description": {
+          "type": "string"
+        },
+        "inputSchemaJson": {
+          "description": "Optional JSON Schema object requiring a validated resolution payload when\n resuming a pause or releasing nodes held by this gate.",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "predicate": {
+          "$ref": "#/$defs/athena.run.v1.GatePredicate"
+        }
+      },
+      "title": "Gate Definition",
+      "type": "object"
+    },
+    "athena.run.v1.GateErrorEvent": {
+      "additionalProperties": false,
+      "description": "GateErrorEvent records an unrecoverable evaluation failure. An empty gate_ids\n list attributes a shared processing failure to the enclosing Run.",
+      "properties": {
+        "failure": {
+          "$ref": "#/$defs/athena.common.v1.Failure"
+        },
+        "gateIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "triggerEventId": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Gate Error Event",
+      "type": "object"
+    },
+    "athena.run.v1.GateEvent": {
+      "additionalProperties": false,
+      "description": "GateEvent is the single gate journal family. Each change owns its fields;\n action delivery failures remain results of a firing.",
+      "properties": {
+        "budgetSet": {
+          "$ref": "#/$defs/athena.run.v1.GateBudgetSetEvent"
+        },
+        "created": {
+          "$ref": "#/$defs/athena.run.v1.GateCreatedEvent"
+        },
+        "error": {
+          "$ref": "#/$defs/athena.run.v1.GateErrorEvent"
+        },
+        "fired": {
+          "$ref": "#/$defs/athena.run.v1.GateFiredEvent"
+        },
+        "resolved": {
+          "$ref": "#/$defs/athena.run.v1.GateResolvedEvent"
+        },
+        "retired": {
+          "$ref": "#/$defs/athena.run.v1.GateRetiredEvent"
+        }
+      },
+      "title": "Gate Event",
+      "type": "object"
+    },
+    "athena.run.v1.GateFiredEvent": {
+      "additionalProperties": false,
+      "description": "GateFiredEvent records one firing and its ordered action delivery states.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GateActionResult"
+          },
+          "type": "array"
+        },
+        "budgetAfter": {
+          "$ref": "#/$defs/athena.run.v1.GateBudget"
+        },
+        "budgetBefore": {
+          "$ref": "#/$defs/athena.run.v1.GateBudget"
+        },
+        "gateFiringId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateName": {
+          "default": "",
+          "type": "string"
+        },
+        "triggerEventId": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "triggerRunSequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Gate Fired Event",
+      "type": "object"
+    },
+    "athena.run.v1.GateFiring": {
+      "additionalProperties": false,
+      "description": "GateFiring is one durable firing with its typed trigger and delivery results.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GateFiringAction"
+          },
+          "type": "array"
+        },
+        "budgetAfter": {
+          "$ref": "#/$defs/athena.run.v1.GateBudget"
+        },
+        "budgetBefore": {
+          "$ref": "#/$defs/athena.run.v1.GateBudget"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GateFiringDecision"
+          },
+          "type": "array"
+        },
+        "firedAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        },
+        "firingId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateId": {
+          "default": "",
+          "type": "string"
+        },
+        "hasOpenReviews": {
+          "default": false,
+          "type": "boolean"
+        },
+        "resolvedAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        },
+        "triggerEvent": {
+          "$ref": "#/$defs/athena.run.v1.RunEvent"
+        }
+      },
+      "title": "Gate Firing",
+      "type": "object"
+    },
+    "athena.run.v1.GateFiringAction": {
+      "additionalProperties": false,
+      "description": "GateFiringAction preserves the declaration order and individual Run results.",
+      "properties": {
+        "actionIndex": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "result": {
+          "$ref": "#/$defs/athena.run.v1.GateActionResult"
+        },
+        "runResults": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GateRunActionResult"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Gate Firing Action",
+      "type": "object"
+    },
+    "athena.run.v1.GateFiringDecision": {
+      "additionalProperties": false,
+      "description": "One accepted review of a paused Run or a subset of its held nodes.",
+      "properties": {
+        "inputJson": {
+          "type": "string"
+        },
+        "nodeIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "resolvedAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        },
+        "runId": {
+          "description": "Historical decisions may have lost their destination before the upgrade.",
+          "type": "string"
+        }
+      },
+      "title": "Gate Firing Decision",
+      "type": "object"
+    },
+    "athena.run.v1.GateFiringList": {
+      "additionalProperties": false,
+      "description": "GateFiringList retains the existing descending audit-sequence pagination.",
+      "properties": {
+        "firings": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GateFiring"
+          },
+          "type": "array"
+        },
+        "hasMore": {
+          "default": false,
+          "type": "boolean"
+        },
+        "nextBeforeSequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "title": "Gate Firing List",
+      "type": "object"
+    },
+    "athena.run.v1.GateList": {
+      "additionalProperties": false,
+      "description": "GateList is the currently visible gate set for a Run.",
+      "properties": {
+        "gates": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.Gate"
+          },
+          "type": "array"
+        },
+        "hasMore": {
+          "default": false,
+          "type": "boolean"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Gate List",
+      "type": "object"
+    },
+    "athena.run.v1.GatePolicy": {
+      "additionalProperties": false,
+      "description": "GatePolicy contains the profile-owned launch gates.",
+      "properties": {
+        "gates": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GateDefinition"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Gate Policy",
+      "type": "object"
+    },
+    "athena.run.v1.GatePredicate": {
+      "additionalProperties": false,
+      "description": "GatePredicate is the one canonical recursive gate predicate grammar.",
+      "properties": {
+        "attemptStatus": {
+          "$ref": "#/$defs/athena.run.v1.AttemptStatusPredicate"
+        },
+        "compound": {
+          "$ref": "#/$defs/athena.run.v1.CompoundPredicate"
+        },
+        "gateReference": {
+          "$ref": "#/$defs/athena.run.v1.GateReferencePredicate"
+        },
+        "metricThreshold": {
+          "$ref": "#/$defs/athena.run.v1.MetricThresholdPredicate"
+        },
+        "metricWindow": {
+          "$ref": "#/$defs/athena.run.v1.MetricWindowPredicate"
+        },
+        "not": {
+          "$ref": "#/$defs/athena.run.v1.NotPredicate"
+        },
+        "runStatus": {
+          "$ref": "#/$defs/athena.run.v1.RunStatusPredicate"
+        }
+      },
+      "title": "Gate Predicate",
+      "type": "object"
+    },
+    "athena.run.v1.GatePredicateDisplayNode": {
+      "additionalProperties": false,
+      "description": "GatePredicateDisplayNode is presentation derived by the Rust predicate owner.\n Consumers render this tree without interpreting predicate semantics.",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.GatePredicateDisplayNode"
+          },
+          "type": "array"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "gateId": {
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Gate Predicate Display Node",
+      "type": "object"
+    },
+    "athena.run.v1.GateReferencePredicate": {
+      "additionalProperties": false,
+      "description": "GateReferencePredicate matches one gate at the same audit sequence.",
+      "properties": {
+        "gateId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Gate Reference Predicate",
+      "type": "object"
+    },
+    "athena.run.v1.GateResolvedEvent": {
+      "additionalProperties": false,
+      "description": "GateResolvedEvent records a validated typed HITL resolution payload for a\n paused or held gate firing.",
+      "properties": {
+        "gateFiringId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateName": {
+          "default": "",
+          "type": "string"
+        },
+        "payloadJson": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Gate Resolved Event",
+      "type": "object"
+    },
+    "athena.run.v1.GateRetiredEvent": {
+      "additionalProperties": false,
+      "description": "GateRetiredEvent records the exact audit range of a retired gate.",
+      "properties": {
+        "effectiveThroughSequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "gateId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateName": {
+          "default": "",
+          "type": "string"
+        },
+        "retiredFromSequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Gate Retired Event",
+      "type": "object"
+    },
+    "athena.run.v1.GateRunActionResult": {
+      "additionalProperties": false,
+      "description": "GateRunActionResult records one explicit destination's control delivery.",
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/athena.run.v1.GateActionResult"
+        },
+        "runId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Gate Run Action Result",
+      "type": "object"
+    },
+    "athena.run.v1.GateRunTargets": {
+      "additionalProperties": false,
+      "description": "Omission targets the source Run. Presence selects 1..100 distinct Run IDs;\n an explicitly empty set is invalid.",
+      "properties": {
+        "runIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Gate Run Targets",
+      "type": "object"
+    },
+    "athena.run.v1.HoldGateAction": {
+      "additionalProperties": false,
+      "description": "HoldGateAction holds matching nodes materialized when the gate fires.",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "node": {
+          "type": "string"
+        },
+        "runs": {
+          "$ref": "#/$defs/athena.run.v1.GateRunTargets"
+        }
+      },
+      "title": "Hold Gate Action",
+      "type": "object"
+    },
+    "athena.run.v1.KillGateAction": {
+      "additionalProperties": false,
+      "description": "KillGateAction explicitly selects the Run or materialized matching nodes.",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "node": {
+          "type": "string"
+        },
+        "run": {
+          "$ref": "#/$defs/athena.run.v1.KillRun"
+        },
+        "runs": {
+          "$ref": "#/$defs/athena.run.v1.GateRunTargets"
+        }
+      },
+      "title": "Kill Gate Action",
+      "type": "object"
+    },
+    "athena.run.v1.KillRun": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Kill Run",
+      "type": "object"
+    },
+    "athena.run.v1.LogEvent": {
+      "additionalProperties": false,
+      "description": "LogEvent records one normalized textual observation.",
+      "properties": {
+        "level": {
+          "anyOf": [
+            {
+              "pattern": "^LOG_LEVEL_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "LOG_LEVEL_DEBUG",
+                "LOG_LEVEL_INFO",
+                "LOG_LEVEL_WARNING",
+                "LOG_LEVEL_ERROR"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Log Level"
+        },
+        "message": {
+          "default": "",
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "traceback": {
+          "type": "string"
+        }
+      },
+      "title": "Log Event",
+      "type": "object"
+    },
+    "athena.run.v1.MetricEvent": {
+      "additionalProperties": false,
+      "description": "MetricEvent records one finite metric sample.",
+      "properties": {
+        "step": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Metric Event",
+      "type": "object"
+    },
+    "athena.run.v1.MetricThresholdPredicate": {
+      "additionalProperties": false,
+      "description": "MetricThresholdPredicate matches one finite metric sample.",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "metricName": {
+          "default": "",
+          "type": "string"
+        },
+        "node": {
+          "type": "string"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "pattern": "^METRIC_COMPARISON_OPERATOR_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "METRIC_COMPARISON_OPERATOR_LESS_THAN",
+                "METRIC_COMPARISON_OPERATOR_LESS_THAN_OR_EQUAL",
+                "METRIC_COMPARISON_OPERATOR_GREATER_THAN",
+                "METRIC_COMPARISON_OPERATOR_GREATER_THAN_OR_EQUAL",
+                "METRIC_COMPARISON_OPERATOR_EQUAL",
+                "METRIC_COMPARISON_OPERATOR_NOT_EQUAL"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Metric Comparison Operator"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Metric Threshold Predicate",
+      "type": "object"
+    },
+    "athena.run.v1.MetricWindowPredicate": {
+      "additionalProperties": false,
+      "description": "MetricWindowPredicate matches a reduction over bounded metric history.",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "metricName": {
+          "default": "",
+          "type": "string"
+        },
+        "node": {
+          "type": "string"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "pattern": "^METRIC_COMPARISON_OPERATOR_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "METRIC_COMPARISON_OPERATOR_LESS_THAN",
+                "METRIC_COMPARISON_OPERATOR_LESS_THAN_OR_EQUAL",
+                "METRIC_COMPARISON_OPERATOR_GREATER_THAN",
+                "METRIC_COMPARISON_OPERATOR_GREATER_THAN_OR_EQUAL",
+                "METRIC_COMPARISON_OPERATOR_EQUAL",
+                "METRIC_COMPARISON_OPERATOR_NOT_EQUAL"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Metric Comparison Operator"
+        },
+        "reducer": {
+          "anyOf": [
+            {
+              "pattern": "^METRIC_REDUCER_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "METRIC_REDUCER_SLOPE",
+                "METRIC_REDUCER_MEAN",
+                "METRIC_REDUCER_MIN",
+                "METRIC_REDUCER_MAX",
+                "METRIC_REDUCER_STANDARD_DEVIATION"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Metric Reducer"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "window": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Metric Window Predicate",
+      "type": "object"
+    },
+    "athena.run.v1.NodesHeldEvent": {
+      "additionalProperties": false,
+      "description": "NodesHeldEvent records node holds applied by one gate firing.",
+      "properties": {
+        "gateFiringId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateId": {
+          "default": "",
+          "type": "string"
+        },
+        "gateName": {
+          "default": "",
+          "type": "string"
+        },
+        "nodeIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Nodes Held Event",
+      "type": "object"
+    },
+    "athena.run.v1.NodesReleasedEvent": {
+      "additionalProperties": false,
+      "description": "NodesReleasedEvent records an explicit or terminal node release.",
+      "properties": {
+        "nodeIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "releasedByUserId": {
+          "type": "string"
+        },
+        "source": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Nodes Released Event",
+      "type": "object"
+    },
+    "athena.run.v1.NotPredicate": {
+      "additionalProperties": false,
+      "description": "NotPredicate negates one child predicate.",
+      "properties": {
+        "predicate": {
+          "$ref": "#/$defs/athena.run.v1.GatePredicate"
+        }
+      },
+      "title": "Not Predicate",
+      "type": "object"
+    },
+    "athena.run.v1.PauseGateAction": {
+      "additionalProperties": false,
+      "properties": {
+        "runs": {
+          "$ref": "#/$defs/athena.run.v1.GateRunTargets"
+        }
+      },
+      "title": "Pause Gate Action",
+      "type": "object"
+    },
+    "athena.run.v1.PauseGateRef": {
+      "additionalProperties": false,
+      "description": "PauseGateRef identifies the gate firing currently pausing a Run.",
+      "properties": {
+        "gateFiringId": {
+          "type": "string"
+        },
+        "gateId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Pause Gate Ref",
+      "type": "object"
+    },
+    "athena.run.v1.PlacementQueueDepthEvent": {
+      "additionalProperties": false,
+      "description": "PlacementQueueDepthEvent records one server-owned queue projection.",
+      "properties": {
+        "attemptId": {
+          "type": "string"
+        },
+        "backends": {
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "EXECUTION_BACKEND_UNSPECIFIED",
+                  "EXECUTION_BACKEND_PROCESS",
+                  "EXECUTION_BACKEND_DOCKER",
+                  "EXECUTION_BACKEND_KUBERNETES"
+                ],
+                "type": "string"
+              },
+              {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              }
+            ],
+            "title": "Execution Backend"
+          },
+          "type": "array"
+        },
+        "computePoolId": {
+          "default": "",
+          "type": "string"
+        },
+        "depthByBackend": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.BackendDepth"
+          },
+          "type": "array"
+        },
+        "enqueuedAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        },
+        "poolDepth": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "queueDepth": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "queueExpiresAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        },
+        "resourceClass": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Placement Queue Depth Event",
+      "type": "object"
+    },
+    "athena.run.v1.ProgressEvent": {
+      "additionalProperties": false,
+      "description": "ProgressEvent records bounded progress.",
+      "properties": {
+        "current": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "message": {
+          "type": "string"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Progress Event",
+      "type": "object"
+    },
+    "athena.run.v1.ResumeGateAction": {
+      "additionalProperties": false,
+      "properties": {
+        "runs": {
+          "$ref": "#/$defs/athena.run.v1.GateRunTargets"
+        }
+      },
+      "title": "Resume Gate Action",
+      "type": "object"
+    },
+    "athena.run.v1.RunCapabilities": {
+      "additionalProperties": false,
+      "description": "RunCapabilities is the canonical lifecycle-action projection. Clients do not\n reconstruct action policy from status values.",
+      "properties": {
+        "canKill": {
+          "default": false,
+          "type": "boolean"
+        },
+        "canPause": {
+          "default": false,
+          "type": "boolean"
+        },
+        "canResume": {
+          "default": false,
+          "type": "boolean"
+        },
+        "canStart": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "Run Capabilities",
+      "type": "object"
+    },
+    "athena.run.v1.RunEvent": {
+      "additionalProperties": false,
+      "description": "RunEvent is one ordered durable journal record. Adding a payload requires a\n new governed oneof arm; there is no generic or custom escape hatch.",
+      "properties": {
+        "artifactWritten": {
+          "$ref": "#/$defs/athena.run.v1.ArtifactWrittenEvent"
+        },
+        "attemptStatus": {
+          "$ref": "#/$defs/athena.run.v1.AttemptStatusEvent"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        },
+        "display": {
+          "$ref": "#/$defs/athena.run.v1.RunEventDisplay"
+        },
+        "eventId": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "eventName": {
+          "type": "string"
+        },
+        "executionAttemptId": {
+          "type": "string"
+        },
+        "gate": {
+          "$ref": "#/$defs/athena.run.v1.GateEvent"
+        },
+        "log": {
+          "$ref": "#/$defs/athena.run.v1.LogEvent"
+        },
+        "metric": {
+          "$ref": "#/$defs/athena.run.v1.MetricEvent"
+        },
+        "nodeId": {
+          "type": "string"
+        },
+        "nodesHeld": {
+          "$ref": "#/$defs/athena.run.v1.NodesHeldEvent"
+        },
+        "nodesReleased": {
+          "$ref": "#/$defs/athena.run.v1.NodesReleasedEvent"
+        },
+        "placementQueueDepth": {
+          "$ref": "#/$defs/athena.run.v1.PlacementQueueDepthEvent"
+        },
+        "progress": {
+          "$ref": "#/$defs/athena.run.v1.ProgressEvent"
+        },
+        "runId": {
+          "default": "",
+          "type": "string"
+        },
+        "runSequence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "runStatus": {
+          "$ref": "#/$defs/athena.run.v1.RunStatusEvent"
+        }
+      },
+      "title": "Run Event",
+      "type": "object"
+    },
+    "athena.run.v1.RunEventDisplay": {
+      "additionalProperties": false,
+      "description": "RunEventDisplay is the canonical human-readable projection. Browser view\n models may style it, but never reconstruct its meaning from payload fields.",
+      "properties": {
+        "category": {
+          "default": "",
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "pattern": "^RUN_EVENT_DISPLAY_SEVERITY_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "RUN_EVENT_DISPLAY_SEVERITY_DEBUG",
+                "RUN_EVENT_DISPLAY_SEVERITY_INFO",
+                "RUN_EVENT_DISPLAY_SEVERITY_SUCCESS",
+                "RUN_EVENT_DISPLAY_SEVERITY_WARNING",
+                "RUN_EVENT_DISPLAY_SEVERITY_ERROR"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Run Event Display Severity"
+        },
+        "summary": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Run Event Display",
+      "type": "object"
+    },
+    "athena.run.v1.RunProfileSpec": {
+      "additionalProperties": false,
+      "description": "RunProfileSpec is workflow-agnostic reusable launch configuration.",
+      "properties": {
+        "configOverrides": {
+          "items": {
+            "$ref": "#/$defs/athena.run.v1.ConfigOverride"
+          },
+          "type": "array"
+        },
+        "execution": {
+          "$ref": "#/$defs/athena.execution.v1.WorkflowLaunchPolicy"
+        },
+        "gatePolicy": {
+          "$ref": "#/$defs/athena.run.v1.GatePolicy"
+        }
+      },
+      "title": "Run Profile Spec",
+      "type": "object"
+    },
+    "athena.run.v1.RunStatusEvent": {
+      "additionalProperties": false,
+      "description": "RunStatusEvent records one authoritative lifecycle transition projection.",
+      "properties": {
+        "capabilities": {
+          "$ref": "#/$defs/athena.run.v1.RunCapabilities"
+        },
+        "heldNodeIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "isTerminal": {
+          "default": false,
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "pauseGate": {
+          "$ref": "#/$defs/athena.run.v1.PauseGateRef"
+        },
+        "pauseInputSchemaJson": {
+          "type": "string"
+        },
+        "pauseReviewId": {
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "pattern": "^RUN_STATUS_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "RUN_STATUS_PREPARING",
+                "RUN_STATUS_CREATED",
+                "RUN_STATUS_RUNNING",
+                "RUN_STATUS_PAUSED",
+                "RUN_STATUS_KILLING",
+                "RUN_STATUS_SUCCEEDED",
+                "RUN_STATUS_FAILED",
+                "RUN_STATUS_KILLED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Run Status"
+        }
+      },
+      "title": "Run Status Event",
+      "type": "object"
+    },
+    "athena.run.v1.RunStatusPredicate": {
+      "additionalProperties": false,
+      "description": "RunStatusPredicate matches one Run status.",
+      "properties": {
+        "any": {
+          "$ref": "#/$defs/athena.run.v1.AnyStatus"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "RUN_STATUS_UNSPECIFIED",
+                "RUN_STATUS_PREPARING",
+                "RUN_STATUS_CREATED",
+                "RUN_STATUS_RUNNING",
+                "RUN_STATUS_PAUSED",
+                "RUN_STATUS_KILLING",
+                "RUN_STATUS_SUCCEEDED",
+                "RUN_STATUS_FAILED",
+                "RUN_STATUS_KILLED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "title": "Run Status"
+        }
+      },
+      "title": "Run Status Predicate",
+      "type": "object"
+    },
+    "athena.run.v1.StartGateAction": {
+      "additionalProperties": false,
+      "properties": {
+        "runs": {
+          "$ref": "#/$defs/athena.run.v1.GateRunTargets"
+        }
+      },
+      "title": "Start Gate Action",
+      "type": "object"
+    },
+    "athena.run.v1.UnlimitedGateBudget": {
+      "additionalProperties": false,
+      "description": "UnlimitedGateBudget explicitly selects an unlimited firing budget.",
+      "properties": {},
+      "title": "Unlimited Gate Budget",
+      "type": "object"
+    },
+    "athena.run.v1.WakeGateAction": {
+      "additionalProperties": false,
+      "description": "WakeGateAction enqueues private session work. Public projections may identify\n the target Agent; reading that ID grants no Agent read or control authority.",
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "agentMode": {
+          "anyOf": [
+            {
+              "enum": [
+                "WAKE_AGENT_MODE_UNSPECIFIED",
+                "WAKE_AGENT_MODE_EXACT",
+                "WAKE_AGENT_MODE_NEW_ONCE",
+                "WAKE_AGENT_MODE_NEW_EACH"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "title": "Wake Agent Mode"
+        },
+        "approvalMode": {
+          "anyOf": [
+            {
+              "enum": [
+                "AGENT_APPROVAL_MODE_UNSPECIFIED",
+                "AGENT_APPROVAL_MODE_ASK",
+                "AGENT_APPROVAL_MODE_SKIP",
+                "AGENT_APPROVAL_MODE_EDITS"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "description": "Creation policy for new_once/new_each. Omission selects edits; exact\n targets retain their own policy and reject this field.",
+          "title": "Agent Approval Mode"
+        },
+        "authority": {
+          "$ref": "#/$defs/athena.common.v1.AgentAuthority",
+          "description": "Role ceiling for new_once/new_each. Omission inherits the Run's authority\n ceiling; exact targets retain their own authority and reject this field."
+        },
+        "context": {
+          "default": "",
+          "type": "string"
+        },
+        "memoryNamespaces": {
+          "$ref": "#/$defs/athena.common.v1.MemoryNamespaces",
+          "description": "Optional for lazy Agents. Omit for unrestricted memory or supply an empty grant for none."
+        },
+        "modelSelector": {
+          "$ref": "#/$defs/athena.run.v1.WakeModelSelector",
+          "description": "Present only for lazy targets. Omission selects the platform default;\n an omitted connection_name selects the platform connection for model_key."
+        }
+      },
+      "title": "Wake Gate Action",
+      "type": "object"
+    },
+    "athena.run.v1.WakeModelSelector": {
+      "additionalProperties": false,
+      "description": "WakeModelSelector names one semantic model and its serving connection for a\n lazily created Agent. Omitted connection_name selects the platform connection.",
+      "properties": {
+        "connectionName": {
+          "type": "string"
+        },
+        "modelKey": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Wake Model Selector",
+      "type": "object"
+    },
+    "athena.run.v1.WebhookGateAction": {
+      "additionalProperties": false,
+      "description": "WebhookGateAction dispatches one signed canonical JSON event envelope to an\n external HTTPS endpoint when the gate fires.",
+      "properties": {
+        "secretRef": {
+          "description": "Optional lab secret name used for HMAC-SHA256 signing (X-Athena-Signature).",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Webhook Gate Action",
+      "type": "object"
+    },
+    "athena.session.v1.MessageArtifactAttachment": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactId": {
+          "default": "",
+          "type": "string"
+        },
+        "artifactName": {
+          "default": "",
+          "type": "string"
+        },
+        "contentHash": {
+          "type": "string"
+        },
+        "nodeId": {
+          "type": "string"
+        },
+        "runId": {
+          "type": "string"
+        },
+        "sizeBytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "title": "Message Artifact Attachment",
+      "type": "object"
+    },
+    "athena.session.v1.MessageArtifactInput": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Artifact Input",
+      "type": "object"
+    },
+    "athena.session.v1.MessageAttachment": {
+      "additionalProperties": false,
+      "description": "Immutable, authorized attachment presentation. It never grants resource access.",
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/athena.session.v1.MessageArtifactAttachment"
+        },
+        "node": {
+          "$ref": "#/$defs/athena.session.v1.MessageNodeAttachment"
+        },
+        "pastedContent": {
+          "$ref": "#/$defs/athena.session.v1.MessagePastedContentAttachment"
+        },
+        "run": {
+          "$ref": "#/$defs/athena.session.v1.MessageRunAttachment"
+        },
+        "runNode": {
+          "$ref": "#/$defs/athena.session.v1.MessageRunNodeAttachment"
+        },
+        "workflow": {
+          "$ref": "#/$defs/athena.session.v1.MessageWorkflowAttachment"
+        }
+      },
+      "title": "Message Attachment",
+      "type": "object"
+    },
+    "athena.session.v1.MessageAttachmentInput": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/athena.session.v1.MessageArtifactInput"
+        },
+        "node": {
+          "$ref": "#/$defs/athena.session.v1.MessageNodeInput"
+        },
+        "pastedContent": {
+          "$ref": "#/$defs/athena.session.v1.MessagePastedContentInput"
+        },
+        "run": {
+          "$ref": "#/$defs/athena.session.v1.MessageRunInput"
+        },
+        "runNode": {
+          "$ref": "#/$defs/athena.session.v1.MessageRunNodeInput"
+        },
+        "workflow": {
+          "$ref": "#/$defs/athena.session.v1.MessageWorkflowInput"
+        }
+      },
+      "title": "Message Attachment Input",
+      "type": "object"
+    },
+    "athena.session.v1.MessageNodeAttachment": {
+      "additionalProperties": false,
+      "properties": {
+        "attachmentId": {
+          "default": "",
+          "type": "string"
+        },
+        "blockKey": {
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "type": "string"
+        },
+        "nodeId": {
+          "default": "",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "ATTEMPT_STATUS_UNSPECIFIED",
+                "ATTEMPT_STATUS_PENDING",
+                "ATTEMPT_STATUS_PENDING_PLACEMENT",
+                "ATTEMPT_STATUS_CONTEXT_PENDING",
+                "ATTEMPT_STATUS_DISPATCHED",
+                "ATTEMPT_STATUS_RUNNING",
+                "ATTEMPT_STATUS_KILLING",
+                "ATTEMPT_STATUS_SUCCEEDED",
+                "ATTEMPT_STATUS_FAILED",
+                "ATTEMPT_STATUS_SKIPPED",
+                "ATTEMPT_STATUS_KILLED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "title": "Attempt Status"
+        },
+        "workflowKey": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Node Attachment",
+      "type": "object"
+    },
+    "athena.session.v1.MessageNodeInput": {
+      "additionalProperties": false,
+      "properties": {
+        "attachmentId": {
+          "default": "",
+          "type": "string"
+        },
+        "nodeId": {
+          "default": "",
+          "type": "string"
+        },
+        "workflowKey": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Node Input",
+      "type": "object"
+    },
+    "athena.session.v1.MessagePastedContentAttachment": {
+      "additionalProperties": false,
+      "properties": {
+        "charCount": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "content": {
+          "default": "",
+          "type": "string"
+        },
+        "lineCount": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "preview": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Pasted Content Attachment",
+      "type": "object"
+    },
+    "athena.session.v1.MessagePastedContentInput": {
+      "additionalProperties": false,
+      "description": "Message attachments select identities or authored text. Rust admits access\n and captures display metadata once, in the message transaction.",
+      "properties": {
+        "content": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Pasted Content Input",
+      "type": "object"
+    },
+    "athena.session.v1.MessageRunAttachment": {
+      "additionalProperties": false,
+      "properties": {
+        "errorMessage": {
+          "type": "string"
+        },
+        "failedNode": {
+          "type": "string"
+        },
+        "nodeCount": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ]
+        },
+        "runId": {
+          "default": "",
+          "type": "string"
+        },
+        "runName": {
+          "type": "string"
+        },
+        "runNumber": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "pattern": "^-?[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "status": {
+          "anyOf": [
+            {
+              "pattern": "^RUN_STATUS_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "RUN_STATUS_PREPARING",
+                "RUN_STATUS_CREATED",
+                "RUN_STATUS_RUNNING",
+                "RUN_STATUS_PAUSED",
+                "RUN_STATUS_KILLING",
+                "RUN_STATUS_SUCCEEDED",
+                "RUN_STATUS_FAILED",
+                "RUN_STATUS_KILLED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Run Status"
+        }
+      },
+      "title": "Message Run Attachment",
+      "type": "object"
+    },
+    "athena.session.v1.MessageRunInput": {
+      "additionalProperties": false,
+      "properties": {
+        "runId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Run Input",
+      "type": "object"
+    },
+    "athena.session.v1.MessageRunNodeAttachment": {
+      "additionalProperties": false,
+      "properties": {
+        "blockKey": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "nodeId": {
+          "default": "",
+          "type": "string"
+        },
+        "runId": {
+          "default": "",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "ATTEMPT_STATUS_UNSPECIFIED",
+                "ATTEMPT_STATUS_PENDING",
+                "ATTEMPT_STATUS_PENDING_PLACEMENT",
+                "ATTEMPT_STATUS_CONTEXT_PENDING",
+                "ATTEMPT_STATUS_DISPATCHED",
+                "ATTEMPT_STATUS_RUNNING",
+                "ATTEMPT_STATUS_KILLING",
+                "ATTEMPT_STATUS_SUCCEEDED",
+                "ATTEMPT_STATUS_FAILED",
+                "ATTEMPT_STATUS_SKIPPED",
+                "ATTEMPT_STATUS_KILLED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "title": "Attempt Status"
+        }
+      },
+      "title": "Message Run Node Attachment",
+      "type": "object"
+    },
+    "athena.session.v1.MessageRunNodeInput": {
+      "additionalProperties": false,
+      "properties": {
+        "nodeId": {
+          "default": "",
+          "type": "string"
+        },
+        "runId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Run Node Input",
+      "type": "object"
+    },
+    "athena.session.v1.MessageWorkflowAttachment": {
+      "additionalProperties": false,
+      "properties": {
+        "attachmentId": {
+          "default": "",
+          "type": "string"
+        },
+        "nodeCount": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        },
+        "workflowKey": {
+          "default": "",
+          "type": "string"
+        },
+        "workflowName": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Workflow Attachment",
+      "type": "object"
+    },
+    "athena.session.v1.MessageWorkflowInput": {
+      "additionalProperties": false,
+      "properties": {
+        "attachmentId": {
+          "default": "",
+          "type": "string"
+        },
+        "workflowKey": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Message Workflow Input",
+      "type": "object"
+    },
+    "athena.session.v1.QueueDirectivePreview": {
+      "additionalProperties": false,
+      "properties": {
+        "attachments": {
+          "items": {
+            "$ref": "#/$defs/athena.session.v1.MessageAttachment"
+          },
+          "type": "array"
+        },
+        "coalescingKey": {
+          "type": "string"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp"
+        },
+        "deliveryMode": {
+          "anyOf": [
+            {
+              "pattern": "^DIRECTIVE_DELIVERY_MODE_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "DIRECTIVE_DELIVERY_MODE_MANUAL",
+                "DIRECTIVE_DELIVERY_MODE_AUTO"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Directive Delivery Mode"
+        },
+        "directiveId": {
+          "default": "",
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "type": "string"
+        },
+        "previewText": {
+          "default": "",
+          "type": "string"
+        },
+        "sourceEventId": {
+          "type": "string"
+        },
+        "sourceRunId": {
+          "type": "string"
+        }
+      },
+      "title": "Queue Directive Preview",
+      "type": "object"
+    },
+    "athena.value.v1.ArtifactRef": {
+      "additionalProperties": false,
+      "description": "ArtifactRef identifies a durable user-visible resource. Artifact identity is\n distinct from both its optional blob-backed content and the execution output\n occurrence that may have produced it.",
+      "properties": {
+        "artifactId": {
+          "default": "",
+          "type": "string"
+        },
+        "content": {
+          "$ref": "#/$defs/athena.value.v1.BlobRef"
+        },
+        "externalUri": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "title": "Artifact Ref",
+      "type": "object"
+    },
+    "athena.value.v1.BlobRef": {
+      "additionalProperties": false,
+      "description": "BlobRef is an opaque identity for immutable stored bytes. It deliberately\n excludes object-store keys, filesystem paths, and signed URLs.",
+      "properties": {
+        "blobId": {
+          "default": "",
+          "type": "string"
+        },
+        "codec": {
+          "type": "string"
+        },
+        "contentDigest": {
+          "default": "",
+          "type": "string"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "sizeBytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "Blob Ref",
+      "type": "object"
+    },
+    "athena.value.v1.EncodedValue": {
+      "additionalProperties": false,
+      "description": "EncodedValue preserves an exact ecosystem-native encoding such as canonical\n JSON or a language-specific serialization. The codec owner defines the\n bytes; protobuf Struct is not used as a universal value representation.",
+      "properties": {
+        "blob": {
+          "$ref": "#/$defs/athena.value.v1.BlobRef"
+        },
+        "codec": {
+          "default": "",
+          "type": "string"
+        },
+        "inlineBytes": {
+          "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+          "type": "string"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "schemaUri": {
+          "type": "string"
+        }
+      },
+      "title": "Encoded Value",
+      "type": "object"
+    },
+    "athena.value.v1.InlineBytes": {
+      "additionalProperties": false,
+      "description": "InlineBytes carries only bounded, small byte values. Bulk bytes use BlobRef.",
+      "properties": {
+        "data": {
+          "default": null,
+          "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+          "type": "string"
+        },
+        "mediaType": {
+          "type": "string"
+        }
+      },
+      "title": "Inline Bytes",
+      "type": "object"
+    },
+    "athena.value.v1.ListRef": {
+      "additionalProperties": false,
+      "description": "ListRef identifies an immutable ordered list whose pages are existing\n execution outputs. It is an identity, never a read capability.",
+      "properties": {
+        "executionOutputId": {
+          "default": "",
+          "type": "string"
+        },
+        "itemCount": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          ],
+          "default": 0
+        }
+      },
+      "title": "List Ref",
+      "type": "object"
+    },
+    "athena.value.v1.ListValue": {
+      "additionalProperties": false,
+      "description": "ListValue is an ordered logical collection.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/athena.value.v1.Value"
+          },
+          "type": "array"
+        }
+      },
+      "title": "List Value",
+      "type": "object"
+    },
+    "athena.value.v1.NullValue": {
+      "additionalProperties": false,
+      "description": "NullValue is the explicit null member of Value.",
+      "properties": {},
+      "title": "Null Value",
+      "type": "object"
+    },
+    "athena.value.v1.ObjectField": {
+      "additionalProperties": false,
+      "description": "ObjectField is one ordered, uniquely named object field.",
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/athena.value.v1.Value"
+        }
+      },
+      "title": "Object Field",
+      "type": "object"
+    },
+    "athena.value.v1.ObjectValue": {
+      "additionalProperties": false,
+      "description": "ObjectValue preserves authored field order across canonical wire, native,\n storage, browser, and adaptive projections. Boundary validation rejects\n duplicate names. A final executor-private JSON map is name-addressed and may\n sort its keys.",
+      "properties": {
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/athena.value.v1.ObjectField"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Object Value",
+      "type": "object"
+    },
+    "athena.value.v1.Value": {
+      "additionalProperties": false,
+      "description": "Value is Athena's logical typed value. Integers use one canonical decimal\n spelling because Protobuf integer scalars are bounded while Athena values\n are not. Boundaries reject leading zeroes, a leading plus, and negative zero.",
+      "properties": {
+        "artifactRef": {
+          "$ref": "#/$defs/athena.value.v1.ArtifactRef"
+        },
+        "blobRef": {
+          "$ref": "#/$defs/athena.value.v1.BlobRef"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "encodedValue": {
+          "$ref": "#/$defs/athena.value.v1.EncodedValue"
+        },
+        "floatValue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "inlineBytes": {
+          "$ref": "#/$defs/athena.value.v1.InlineBytes"
+        },
+        "integerDecimal": {
+          "type": "string"
+        },
+        "listRef": {
+          "$ref": "#/$defs/athena.value.v1.ListRef"
+        },
+        "listValue": {
+          "$ref": "#/$defs/athena.value.v1.ListValue"
+        },
+        "nullValue": {
+          "$ref": "#/$defs/athena.value.v1.NullValue"
+        },
+        "objectValue": {
+          "$ref": "#/$defs/athena.value.v1.ObjectValue"
+        },
+        "stringValue": {
+          "type": "string"
+        }
+      },
+      "title": "Value",
+      "type": "object"
+    },
+    "athena.workflow.v1.BlockRef": {
+      "additionalProperties": false,
+      "description": "BlockRef identifies a reusable block across repository revisions.",
+      "properties": {
+        "blockKey": {
+          "default": "",
+          "type": "string"
+        },
+        "repoUrl": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "Block Ref",
+      "type": "object"
+    },
+    "athena.workflow.v1.NodeTarget": {
+      "additionalProperties": false,
+      "description": "NodeTarget selects runtime nodes by a full-ID pattern or reusable block.",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/athena.workflow.v1.BlockRef"
+        },
+        "node": {
+          "type": "string"
+        }
+      },
+      "title": "Node Target",
+      "type": "object"
+    },
+    "google.protobuf.Timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO mcp_oauth_grants (id,user_id,client_id,resource,scope,redirect_uri,code_hash,code_challenge,code_expires_at,expires_at)\n        VALUES ($1,$2,$3,'https://test.example/mcp','athena:tools','https://test.example/redirect',$3,'test',now(),now()+interval '1 hour')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bcd3618f955afbf9dc25cdba57782262f85528c8e5e4308ec7ad1d257fe25f93"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_attachment_mutation_claims SET lease_expires_at = GREATEST(lease_expires_at, $2) WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d771227b6816661dc6bb0debfa4a1525bc466ce1d1c625faee7c19215b65ed1b"
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_endpoint_backends (id, compute_endpoint_id, backend, status, lane_limit, last_heartbeat_at, disconnected_at, created_at) VALUES ($1, $2, $3, 'connected', $4, $5, NULL, $5) ON CONFLICT (compute_endpoint_id, backend) DO UPDATE SET status = 'connected', lane_limit = EXCLUDED.lane_limit, last_heartbeat_at = EXCLUDED.last_heartbeat_at, disconnected_at = NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Int4",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "13f06bfae8de9e0e11a6be67dbdc059cb30e591ea5b240347b4b5244b1b5c5a0"
+}

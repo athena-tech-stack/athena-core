@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"value!\" FROM session_transcript_items WHERE transcript_id = $1 AND source_event_id = $2 AND visible_to_model AND kind = 'user_message'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "71dd3dc651a3c2c538dc1e7ad059c9c2b8c46368be2eccec24743c25a8898e0d"
+}

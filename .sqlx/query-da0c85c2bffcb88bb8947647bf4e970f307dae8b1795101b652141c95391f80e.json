@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_directives SET status = 'interrupted', completed_at = $2\n         WHERE transcript_id = ANY($1) AND status = 'pending'\n           AND (\n               submission_origin_kind = 'managed_agent'\n               OR completion_receipt_id IS NOT NULL\n               OR id IN (\n                   SELECT turn_owner_directive_id\n                   FROM session_directives\n                   WHERE transcript_id = ANY($1)\n                     AND submission_origin_kind = 'managed_agent'\n                     AND turn_owner_directive_id IS NOT NULL\n               )\n           )\n         RETURNING transcript_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "transcript_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "da0c85c2bffcb88bb8947647bf4e970f307dae8b1795101b652141c95391f80e"
+}

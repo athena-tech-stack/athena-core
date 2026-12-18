@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_event_heads SET available_sequence = available_sequence + 1, policy_pending = true WHERE run_id = $1 RETURNING available_sequence",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "available_sequence",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5c71bd9abb3873ce588be5b756f065c3cfb9b0a6cf6ba3b406320a6a36c8288b"
+}

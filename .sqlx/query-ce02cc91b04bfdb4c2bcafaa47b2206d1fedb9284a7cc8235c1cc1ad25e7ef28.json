@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT COUNT(*) AS \"count!\"\n            FROM runs\n            JOIN labs ON labs.id = runs.lab_id\n            WHERE runs.status = ANY($1)\n              AND labs.team_id = $2\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ce02cc91b04bfdb4c2bcafaa47b2206d1fedb9284a7cc8235c1cc1ad25e7ef28"
+}

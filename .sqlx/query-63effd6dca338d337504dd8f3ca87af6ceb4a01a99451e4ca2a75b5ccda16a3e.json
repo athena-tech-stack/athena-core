@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE run_preparations\n        SET phase = $4,\n            commit_sha = COALESCE($5, commit_sha),\n            lease_expires_at = now() + ($6::bigint * interval '1 second'),\n            updated_at = now()\n        WHERE run_id = $1\n          AND fence_token = $2\n          AND fence_generation = $3\n          AND ($4 <> 'publishing' OR commit_sha IS NULL OR commit_sha = $5)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "63effd6dca338d337504dd8f3ca87af6ceb4a01a99451e4ca2a75b5ccda16a3e"
+}

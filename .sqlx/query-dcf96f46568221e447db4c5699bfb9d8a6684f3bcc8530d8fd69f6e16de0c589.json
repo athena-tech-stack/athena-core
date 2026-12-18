@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(usage.managed_blob_bytes, 0)::bigint AS \"value!\" FROM labs lab LEFT JOIN team_storage_usage usage ON usage.team_id = lab.team_id WHERE lab.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "dcf96f46568221e447db4c5699bfb9d8a6684f3bcc8530d8fd69f6e16de0c589"
+}

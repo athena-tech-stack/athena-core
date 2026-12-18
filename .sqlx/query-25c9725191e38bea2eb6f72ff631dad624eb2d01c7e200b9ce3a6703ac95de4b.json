@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    SELECT size_bytes AS \"size_bytes!\"\n                    FROM managed_artifact_blobs\n                    WHERE lab_id = $1 AND content_hash = $2\n                    FOR KEY SHARE\n                    ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "size_bytes!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "25c9725191e38bea2eb6f72ff631dad624eb2d01c7e200b9ce3a6703ac95de4b"
+}

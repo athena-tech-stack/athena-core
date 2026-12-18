@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM inspector_bundle_references WHERE lab_id = $1 AND revision = $2 AND NOT is_current AND retained_until <= now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7d7708cb6e0f890c41ec87313c6d0d71c67c1ef17fee530f4bcac4ea1795ada0"
+}

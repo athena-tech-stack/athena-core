@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT id,lab_id,repo_url,commit_sha,is_dirty,image_spec_hash,fingerprint_mode,image_fingerprint, platform,image_spec,image_uri,status,created_by,image_digest,mutation_claim_id,mutation_claim_token,log_summary,error_message,created_at,started_at,completed_at FROM image_builds WHERE id=$1 FOR UPDATE) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7c24d5cb436828813fc29bc0dd912ffc958c2a61cf7dc813271ad4f67bde06e3"
+}

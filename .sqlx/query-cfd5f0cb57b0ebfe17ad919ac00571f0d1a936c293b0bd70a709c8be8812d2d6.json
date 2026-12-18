@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT head.commit_sha FROM session_attachments attachment JOIN authoring_contexts context ON context.id = attachment.selected_authoring_context_id JOIN published_branch_heads head ON head.lab_id = context.lab_id AND head.repo_id = context.repo_id AND head.branch_name = context.branch_name WHERE attachment.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "commit_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "cfd5f0cb57b0ebfe17ad919ac00571f0d1a936c293b0bd70a709c8be8812d2d6"
+}

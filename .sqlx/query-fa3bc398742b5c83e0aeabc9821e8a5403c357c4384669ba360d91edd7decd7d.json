@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO login_sessions (id, status, created_at, expires_at) VALUES ($1, 'pending', now(), now() + interval '10 minutes')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fa3bc398742b5c83e0aeabc9821e8a5403c357c4384669ba360d91edd7decd7d"
+}

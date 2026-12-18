@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE runtime_calls SET state = 'failed', result_consumed_at = NULL WHERE parent_execution_attempt_id = $1 AND call_key = 'completed/1'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "afb95aa536ea1a9fca48cd88739dcf11d0b2fc0e9f8bd7a5519f7f432323f4fe"
+}

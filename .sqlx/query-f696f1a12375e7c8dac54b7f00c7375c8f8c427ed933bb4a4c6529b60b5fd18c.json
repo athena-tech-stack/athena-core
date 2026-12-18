@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE login_sessions SET status = 'claimed' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f696f1a12375e7c8dac54b7f00c7375c8f8c427ed933bb4a4c6529b60b5fd18c"
+}

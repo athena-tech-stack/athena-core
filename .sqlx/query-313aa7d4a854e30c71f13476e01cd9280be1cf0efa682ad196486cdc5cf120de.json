@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COALESCE(\n            (status IN ('failed', 'killed')\n             OR (status = 'skipped' AND resolution = 'dep_failed'))\n            AND COALESCE((materialized_node->>'allow_failure')::boolean, false),\n            false\n        ) AS \"allowed!\"\n        FROM execution_attempts\n        WHERE run_id = $1 AND node_id = $2\n        ORDER BY attempt_number DESC\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "allowed!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "313aa7d4a854e30c71f13476e01cd9280be1cf0efa682ad196486cdc5cf120de"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT call.id AS \"runtime_call_id!\",\n               output.output_name AS \"output_name!\"\n        FROM runtime_call_outputs output\n        JOIN runtime_calls call\n          ON call.id = output.runtime_call_id\n        JOIN execution_attempts parent\n          ON parent.id = call.parent_execution_attempt_id\n        JOIN execution_outputs value\n          ON value.id = output.execution_output_id\n        WHERE call.state = 'succeeded'\n          AND parent.status NOT IN ('succeeded', 'failed', 'skipped', 'killed')\n          AND (\n              EXISTS (SELECT 1 FROM execution_output_references reference WHERE reference.execution_output_id = value.id AND reference.artifact_id = ANY($1))\n              OR output.execution_output_id = ANY($2)\n          )\n        ORDER BY call.id, output.output_name\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "runtime_call_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "output_name!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "a3a5b3f241ef059693b0e983ecb3843389f6f2d1852aa84e7176fdd45eb498eb"
+}

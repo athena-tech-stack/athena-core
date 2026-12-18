@@ -1,0 +1,43 @@
+{
+  "topology": {
+    "title": "connected lab",
+    "centerLabel": "athena lab",
+    "centerSubtitle": "control plane · pools & routing",
+    "groups": [
+      {
+        "title": "personal/default",
+        "repos": ["training-repo", "eval-repo"],
+        "compute": "process backend",
+        "computeDetail": "limit 2 (shared)",
+        "accent": "emerald"
+      },
+      {
+        "title": "personal/metrics",
+        "repos": ["metrics-repo"],
+        "compute": "process backend",
+        "computeDetail": "limit 1",
+        "accent": "blue"
+      },
+      {
+        "title": "lab/gpu",
+        "repos": [],
+        "compute": "docker backend",
+        "computeDetail": "limit none",
+        "accent": "purple"
+      }
+    ]
+  },
+  "dag": {
+    "title": "workflow DAG",
+    "nodes": [
+      { "label": "DownloadData", "status": "completed", "secondaryLabel": "personal/default", "accent": "emerald" },
+      { "label": "TrainVAE", "status": "running", "secondaryLabel": "lab/gpu", "footer": "epoch 42/100", "accent": "blue" },
+      { "label": "Evaluate", "status": "pending", "secondaryLabel": "lab/gpu", "accent": "blue" }
+    ],
+    "legend": [
+      { "label": "running", "status": "running" },
+      { "label": "completed", "status": "completed" },
+      { "label": "pending", "status": "pending" }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            latest.event_id AS \"event_id?\",\n            latest.payload AS \"payload?\"\n        FROM runs\n        LEFT JOIN LATERAL (\n            SELECT events.id::bigint AS event_id, events.payload\n            FROM events\n            WHERE events.run_id = runs.id\n              AND events.event_type = 'metric'\n              AND events.event_name = $2\n            ORDER BY events.id DESC\n            LIMIT 1\n        ) latest ON TRUE\n        WHERE runs.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "event_id?",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "payload?",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "533d97a5145746bf97fc983c81afa59644a1f95d9a0e8ff73d7671a5626cb27f"
+}

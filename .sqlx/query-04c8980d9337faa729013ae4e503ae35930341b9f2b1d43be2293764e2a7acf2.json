@@ -1,0 +1,181 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                WITH visible AS (\n                    SELECT artifact.id, artifact.node_id AS output_node_id, NULL::text AS reuse_kind,\n                           artifact.created_at, artifact.size_bytes, artifact.name\n                    FROM artifacts artifact\n                    WHERE artifact.lab_id = $1 AND artifact.run_id = ANY($2::uuid[])\n                      AND ($3::text IS NULL OR artifact.node_id = $3)\n                      AND ($4::text IS NULL OR artifact.mime_type = $4)\n                      AND (cardinality($5::text[]) = 0 OR artifact.tags::text[] && $5)\n                      AND ($6::text IS NULL OR artifact.content_hash = $6)\n                      AND ($7::text IS NULL OR artifact.name ILIKE $7)\n                      AND ($8::text IS NULL OR artifact.format = $8 OR artifact.source_kind = $8)\n                    UNION\n                    SELECT artifact.id, output.node_id AS output_node_id,\n                           CASE WHEN output.resolution_origin IN ('cached', 'seeded')\n                                THEN output.resolution_origin ELSE NULL END AS reuse_kind,\n                           artifact.created_at, artifact.size_bytes, artifact.name\n                    FROM execution_outputs output\n                    JOIN execution_output_references reference ON reference.execution_output_id = output.id\n                    JOIN artifacts artifact ON artifact.id = reference.artifact_id\n                    WHERE artifact.lab_id = $1 AND output.deleted_at IS NULL\n                      AND output.run_id = ANY($2::uuid[])\n                      AND ($3::text IS NULL OR output.node_id = $3)\n                      AND ($4::text IS NULL OR artifact.mime_type = $4)\n                      AND (cardinality($5::text[]) = 0 OR artifact.tags::text[] && $5)\n                      AND ($6::text IS NULL OR artifact.content_hash = $6)\n                      AND ($7::text IS NULL OR artifact.name ILIKE $7)\n                      AND ($8::text IS NULL OR artifact.format = $8 OR artifact.source_kind = $8)\n                ), page AS MATERIALIZED (\n                    SELECT id, output_node_id, reuse_kind, created_at, size_bytes, name\n                    FROM visible\n                    ORDER BY visible.created_at ASC NULLS LAST,\n                             visible.id ASC, visible.output_node_id ASC NULLS LAST,\n                             visible.reuse_kind ASC NULLS LAST\n                    OFFSET $9 LIMIT $10\n                )\n                SELECT artifact.id, artifact.content_hash, artifact.lab_id,\n                       artifact.run_id, artifact.node_id, artifact.created_by,\n                       CASE WHEN artifact.run_id IS NULL THEN 'none'\n                            WHEN EXISTS (SELECT 1 FROM runs WHERE id = artifact.run_id) THEN 'available'\n                            ELSE 'deleted' END AS \"source_state!\",\n                       artifact.name, artifact.format, artifact.mime_type,\n                       artifact.size_bytes, artifact.tags, artifact.metadata,\n                       artifact.source_kind, artifact.external_uri,\n                       artifact.provider_connection_id, artifact.params_hash, artifact.code_sha,\n                       artifact.producer_attempt_id,\n                       producer.attempt_number AS \"producer_attempt_number?\",\n                       producer.status AS \"producer_attempt_status?\",\n                       visible.output_node_id AS \"output_node_id?\",\n                       visible.reuse_kind AS \"reuse_kind?\",\n                       CASE WHEN visible.reuse_kind IS NOT NULL THEN artifact.run_id END AS \"reuse_source_run_id?\",\n                       CASE WHEN visible.reuse_kind IS NOT NULL THEN artifact.id END AS \"reuse_source_artifact_id?\",\n                       artifact.created_at\n                FROM page visible\n                JOIN artifacts artifact ON artifact.id = visible.id\n                LEFT JOIN execution_attempts producer ON producer.id = artifact.producer_attempt_id\n                ORDER BY visible.created_at ASC NULLS LAST,\n                         visible.id ASC, visible.output_node_id ASC NULLS LAST,\n                         visible.reuse_kind ASC NULLS LAST\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "content_hash",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "source_state!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "format",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "mime_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "size_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 11,
+        "name": "tags",
+        "type_info": "VarcharArray"
+      },
+      {
+        "ordinal": 12,
+        "name": "metadata",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 13,
+        "name": "source_kind",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 14,
+        "name": "external_uri",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "provider_connection_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 16,
+        "name": "params_hash",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 17,
+        "name": "code_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 18,
+        "name": "producer_attempt_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 19,
+        "name": "producer_attempt_number?",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 20,
+        "name": "producer_attempt_status?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 21,
+        "name": "output_node_id?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 22,
+        "name": "reuse_kind?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 23,
+        "name": "reuse_source_run_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 24,
+        "name": "reuse_source_artifact_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 25,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Text",
+        "Text",
+        "TextArray",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      null,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      null,
+      null,
+      null,
+      null,
+      false
+    ]
+  },
+  "hash": "04c8980d9337faa729013ae4e503ae35930341b9f2b1d43be2293764e2a7acf2"
+}

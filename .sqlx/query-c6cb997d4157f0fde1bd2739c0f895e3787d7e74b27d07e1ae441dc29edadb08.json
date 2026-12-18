@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_turns (id, session_id, transcript_id, source_directive_id, turn_index, model_id, model_route_id, inference_connection_id, phase, provider_state_after, context_generation, created_at) SELECT $1, $2, $3, $4, 0, route.model_id, route.id, route.inference_connection_id, $5, '{\"previous_response_id\":\"stale\",\"context_generation\":1}'::jsonb, 1, now() FROM model_routes route WHERE route.id = $6",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c6cb997d4157f0fde1bd2739c0f895e3787d7e74b27d07e1ae441dc29edadb08"
+}

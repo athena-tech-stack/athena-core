@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    UPDATE compute_endpoint_backends\n                    SET runner_capabilities = $2,\n                        runner_capabilities_connection_generation = $3\n                    WHERE id = $1\n                    ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3a97159e8b5d895991ead8012f3acebfa7a962568d83cf02e2de88c49a7ffb96"
+}

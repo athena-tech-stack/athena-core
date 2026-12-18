@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoint_repository_mounts SET canonical_remote_name = 'upstream' WHERE compute_endpoint_id = $1 AND workspace_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5273105c3b8503be62ce04691d876fb8d8ccdf056c09363cff9129bfd0b16d4e"
+}

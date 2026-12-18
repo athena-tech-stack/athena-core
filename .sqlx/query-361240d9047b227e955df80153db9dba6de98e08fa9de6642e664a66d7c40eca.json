@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT command.id FROM compute_endpoint_outbound_commands command WHERE ($1::uuid[] IS NULL OR command.id = ANY($1)) AND ($2::uuid IS NULL OR command.id > $2) AND command.completed_at IS NOT NULL AND command.result_proto IS NOT NULL AND ( EXISTS ( SELECT 1 FROM session_attachment_initialization_intents initialization WHERE initialization.command_id = command.id AND initialization.status = 'dispatching' AND initialization.lease_expires_at > now() ) OR EXISTS ( SELECT 1 FROM session_attachment_placement_intents placement WHERE placement.operation_id = command.id AND placement.ensure_request_id = command.id::text AND placement.status = 'dispatching' AND placement.lease_expires_at > now() ) ) ORDER BY command.id LIMIT 32",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "361240d9047b227e955df80153db9dba6de98e08fa9de6642e664a66d7c40eca"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT v.encrypted_value FROM provider_connection_secret_versions v JOIN provider_connections c ON c.active_secret_version_id = v.id WHERE c.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "encrypted_value",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "86a6260cd600c8dd68eb08ec0fd93ca4362b4a1d6b90cefa0d30bba564167845"
+}

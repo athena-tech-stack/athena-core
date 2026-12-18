@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*)::bigint AS \"total_attempts!\", COUNT(*) FILTER (WHERE resolution = 'executed')::bigint AS \"executed_attempts!\", COUNT(*) FILTER (WHERE resolution = 'cached')::bigint AS \"cached_attempts!\", COUNT(*) FILTER (WHERE status = 'succeeded')::bigint AS \"succeeded_attempts!\", COUNT(*) FILTER (WHERE status = 'failed')::bigint AS \"failed_attempts!\", COALESCE(SUM(duration_ms), 0)::bigint AS \"total_compute_ms!\", COALESCE(SUM(duration_ms * gpu_count::bigint), 0)::bigint AS \"total_gpu_ms!\" FROM execution_usage_ledger WHERE team_id = $1 AND completed_at >= $2 AND completed_at <= $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total_attempts!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "executed_attempts!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "cached_attempts!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "succeeded_attempts!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "failed_attempts!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "total_compute_ms!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "total_gpu_ms!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "78825c3447805f2328dd280104f697fe43d201adf3ebb3038a1fd0c67a974780"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*)::bigint AS \"value!\" FROM execution_attempts WHERE compute_pool_id = $1 AND status NOT IN ('succeeded', 'failed', 'skipped', 'killed')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ecd41e6b2bf7aa950ccc4fddeca058b2e5834135e97f890c6e6bb27d1f06320c"
+}

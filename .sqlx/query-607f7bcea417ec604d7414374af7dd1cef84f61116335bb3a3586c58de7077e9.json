@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET status = 'dispatched', execution_backend = 'kubernetes', node_environment = $2, code_bundle_ref = $3 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "607f7bcea417ec604d7414374af7dd1cef84f61116335bb3a3586c58de7077e9"
+}

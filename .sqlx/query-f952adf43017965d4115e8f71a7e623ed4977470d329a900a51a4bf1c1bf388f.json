@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT source.status, stop.status, turn.phase, turn.completed_at IS NOT NULL, turn.provider_state_after IS NULL, request.state, request.resolved_at IS NOT NULL, transcript.status, transcript.context_generation FROM session_directives source JOIN session_directives stop ON stop.id = $2 JOIN session_turns turn ON turn.id = $3 JOIN session_pending_requests request ON request.id = $4 JOIN session_transcripts transcript ON transcript.id = $5 WHERE source.id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f952adf43017965d4115e8f71a7e623ed4977470d329a900a51a4bf1c1bf388f"
+}

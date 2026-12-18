@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE model_routes SET is_active = true, sort_order = $2, quota_pool_key = $3, thinking_options = $4, updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c126192358c1b9423d468ad78ea878de95f8b65feb1b712c85dda10c6926eec6"
+}

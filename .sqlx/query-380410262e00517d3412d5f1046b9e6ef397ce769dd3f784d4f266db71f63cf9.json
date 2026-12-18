@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turns SET budget_status = 'pending', budget_claimed_at = NULL WHERE id = $1 AND budget_status = 'processing'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "380410262e00517d3412d5f1046b9e6ef397ce769dd3f784d4f266db71f63cf9"
+}

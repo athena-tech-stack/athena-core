@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compiled_execution_plans (id, run_id, workflow_key, payload, created_at) VALUES ($1, $2, 'wait-action', '{}'::jsonb, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "29fd7ddfe6acf937137e89e04befa94b281e09ac80264ed152a20e8dac1aef13"
+}

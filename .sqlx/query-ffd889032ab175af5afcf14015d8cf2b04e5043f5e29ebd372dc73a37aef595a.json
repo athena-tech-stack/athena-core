@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH RECURSIVE token_chain AS ( SELECT id, replaced_by_id FROM refresh_tokens WHERE id = $1 UNION ALL SELECT rt.id, rt.replaced_by_id FROM refresh_tokens rt JOIN token_chain tc ON rt.id = tc.replaced_by_id ) UPDATE refresh_tokens SET revoked_at = now() WHERE id IN (SELECT id FROM token_chain) AND revoked_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ffd889032ab175af5afcf14015d8cf2b04e5043f5e29ebd372dc73a37aef595a"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE artifacts\n            SET name = 'canonical-artifact',\n                format = 'bytes',\n                mime_type = 'application/octet-stream',\n                tags = ARRAY['server-tag']::varchar[],\n                metadata = '{\"server\":\"metadata\"}'::jsonb\n            WHERE id = $1\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4cc5952bfcae08fed2eca58a832497c55779ba1b0f25174c8694b5d0feca18c5"
+}

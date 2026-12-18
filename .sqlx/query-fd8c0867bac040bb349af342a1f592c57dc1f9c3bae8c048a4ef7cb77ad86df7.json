@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM compute_pools WHERE id = $1 AND (scope = 'lab' OR owner_user_id = $2) AND retired_at IS NULL FOR SHARE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fd8c0867bac040bb349af342a1f592c57dc1f9c3bae8c048a4ef7cb77ad86df7"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_transcripts SET memory_namespaces = $2, context_generation = context_generation + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9bbbf32e93c24e5aeff4cc83c98b45e04915b7a81b18cc9e8e8f4cc2f469c362"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE run_preparations\n        SET fence_token = $2,\n            fence_generation = fence_generation + 1,\n            lease_expires_at = now() + ($3::bigint * interval '1 second'),\n            updated_at = now()\n        WHERE run_id = $1\n        RETURNING fence_generation\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "fence_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5568fe33c106d92071352f2557f87ef2d7c919694b434049679a8001b2416309"
+}

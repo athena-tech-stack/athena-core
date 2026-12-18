@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT execution_attempt_id\n        FROM events\n        WHERE run_id = $1\n          AND event_type = 'attempt_status'\n          AND node_id = 'node-a'\n          AND payload->>'status' = 'succeeded'\n        ORDER BY run_sequence DESC\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "execution_attempt_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "5a7b83215c48f7285b21688982fe3fcaa0570b16a505d3a0629b0e2f7fc578a6"
+}

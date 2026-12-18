@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT transcript.user_id, actor.display_name FROM session_transcripts transcript JOIN users actor ON actor.id = transcript.user_id WHERE transcript.id = $1 AND transcript.session_id = $2 AND transcript.ended_at IS NULL) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "6390fd9e5cb973a5bf3f56add90babb2efb7492cc4795410b26dcbe4c27b2cf5"
+}

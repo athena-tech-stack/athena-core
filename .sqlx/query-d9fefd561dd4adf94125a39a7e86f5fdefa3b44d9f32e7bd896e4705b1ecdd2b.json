@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO provider_connection_secret_versions (id, provider_connection_id, encrypted_value, is_active, created_by) VALUES ($1, $2, 'not-a-fernet-token', true, $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d9fefd561dd4adf94125a39a7e86f5fdefa3b44d9f32e7bd896e4705b1ecdd2b"
+}

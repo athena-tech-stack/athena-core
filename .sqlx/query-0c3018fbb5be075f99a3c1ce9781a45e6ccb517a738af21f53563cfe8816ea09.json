@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(( SELECT next_sequence FROM session_stream_heads WHERE transcript_id = $1 ), 0)::bigint AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0c3018fbb5be075f99a3c1ce9781a45e6ccb517a738af21f53563cfe8816ea09"
+}

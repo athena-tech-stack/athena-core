@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT node_id AS \"node_id!\"\n            FROM execution_attempts\n            WHERE runtime_call_id = $1 AND parent_attempt_id = $2 AND attempt_number = 1\n            ORDER BY node_id\n            LIMIT $3\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "node_id!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3daa241ca68d74ee404a9c7f103d02c13f89ef3b23fbcf5305481094a406604c"
+}

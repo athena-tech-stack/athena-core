@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(SELECT 1 FROM attachment_mutation_checkouts WHERE claim_id = $1 AND authoring_context_id = $2 AND compute_endpoint_id = $3 AND connection_generation = $4 AND ($5::uuid IS NULL OR materialization_binding_id = $5)) AS \"reserved!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "reserved!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "657a5931a7a469c8793f9c3dec60f198dfe26fbfb7fc73a9ac032a8d7eff66cf"
+}

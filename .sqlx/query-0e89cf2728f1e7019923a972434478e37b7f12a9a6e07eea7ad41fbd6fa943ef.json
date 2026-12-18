@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT EXISTS (\n                SELECT 1 FROM artifact_uploads\n                WHERE id = $1 AND owner_kind = 'attempt' AND execution_attempt_id = $2\n                  AND lab_id = $3 AND status IN ('uploaded', 'reused', 'finalized')\n                  AND expected_content_hash = $4 AND expected_size_bytes = $5\n            ) AS \"ready!\"\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ready!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0e89cf2728f1e7019923a972434478e37b7f12a9a6e07eea7ad41fbd6fa943ef"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.scope, r.thinking_options AS \"options!: sqlx::types::Json<Vec<ThinkingChoice>>\"\n           FROM model_routes r\n           JOIN inference_connections c ON c.id = r.inference_connection_id\n           JOIN models m ON m.id = r.model_id\n           JOIN labs l ON l.id = $2\n           WHERE r.id = $1 AND r.is_active AND c.is_active AND m.is_active AND m.is_manifest_present\n             AND (c.scope = 'installation' OR c.team_id = l.team_id OR c.lab_id = l.id)\n             AND (m.scope = 'installation' OR m.team_id = l.team_id OR m.lab_id = l.id)\n           FOR SHARE OF c, r, m",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "scope",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "options!: sqlx::types::Json<Vec<ThinkingChoice>>",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "c67cae39fc6a658d1a3d773f74e5839fc6665c29867c517d642afa8ef4473df7"
+}

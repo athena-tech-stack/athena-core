@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE login_sessions SET status = 'denied', user_id = NULL, access_token = NULL, refresh_token = NULL WHERE id = $1 AND status = 'pending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9d3616bdf142b53db2884d5db2e81222f4b4e1c7f940a84e7b2039624b9b9d50"
+}

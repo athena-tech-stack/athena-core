@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET status = 'failed', completed_at = now(), dispatch_id = NULL, dispatch_token = NULL, lease_expires_at = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b6afa16509a3c1e961cf80fa873d94215d33b8e61ab84581d6dc2a8cf019747c"
+}

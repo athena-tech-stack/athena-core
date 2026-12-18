@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE runtime_call_input_uploads\n        SET value_ref = $2, completed_at = now()\n        WHERE upload_id = $1 AND value_ref IS NULL AND completed_at IS NULL\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "665b44023dcff49972f933d61cdb405cc328c458abde577d0ff761e42ebc6945"
+}

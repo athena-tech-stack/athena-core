@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.id AS compute_pool_id, l.team_id FROM compute_identity_tokens t JOIN compute_identities i ON i.id = t.compute_identity_id JOIN compute_pools p ON p.id = i.compute_pool_id JOIN labs l ON l.id = p.lab_id WHERE t.token_hash = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "team_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "58a9ab584d2f6208796633071f76ae2d63ea2e2dc5f4db05821f2cc160b1716f"
+}

@@ -1,0 +1,337 @@
+syntax = "proto3";
+
+package athena.run.v1;
+
+import "athena/common/v1/errors.proto";
+import "athena/common/v1/pagination.proto";
+import "athena/execution/v1/attempt.proto";
+import "athena/execution/v1/output.proto";
+import "athena/run/v1/profile.proto";
+import "athena/run/v1/run.proto";
+import "google/protobuf/timestamp.proto";
+
+// RunEventType is the governed filter vocabulary for durable Run events.
+enum RunEventType {
+  reserved 7, 9, 10, 11, 14;
+  reserved "RUN_EVENT_TYPE_GATE_FIRED", "RUN_EVENT_TYPE_GATE_CREATED", "RUN_EVENT_TYPE_GATE_BUDGET_SET", "RUN_EVENT_TYPE_GATE_RETIRED", "RUN_EVENT_TYPE_GATE_ERROR";
+
+  RUN_EVENT_TYPE_UNSPECIFIED = 0;
+  RUN_EVENT_TYPE_METRIC = 1;
+  RUN_EVENT_TYPE_PROGRESS = 2;
+  RUN_EVENT_TYPE_ARTIFACT_WRITTEN = 3;
+  RUN_EVENT_TYPE_ATTEMPT_STATUS = 4;
+  RUN_EVENT_TYPE_RUN_STATUS = 5;
+  RUN_EVENT_TYPE_LOG = 6;
+  RUN_EVENT_TYPE_PLACEMENT_QUEUE_DEPTH = 8;
+  RUN_EVENT_TYPE_NODES_HELD = 12;
+  RUN_EVENT_TYPE_NODES_RELEASED = 13;
+  RUN_EVENT_TYPE_GATE = 15;
+}
+
+// RunEventOrder selects durable journal order.
+enum RunEventOrder {
+  RUN_EVENT_ORDER_UNSPECIFIED = 0;
+  RUN_EVENT_ORDER_ASCENDING = 1;
+  RUN_EVENT_ORDER_DESCENDING = 2;
+}
+
+// LogLevel is the normalized Run log severity.
+enum LogLevel {
+  LOG_LEVEL_UNSPECIFIED = 0;
+  LOG_LEVEL_DEBUG = 1;
+  LOG_LEVEL_INFO = 2;
+  LOG_LEVEL_WARNING = 3;
+  LOG_LEVEL_ERROR = 4;
+}
+
+// GateActionStatus is one persisted gate action outcome.
+enum GateActionStatus {
+  GATE_ACTION_STATUS_UNSPECIFIED = 0;
+  GATE_ACTION_STATUS_PENDING = 1;
+  GATE_ACTION_STATUS_SUCCEEDED = 2;
+  GATE_ACTION_STATUS_SKIPPED = 3;
+  GATE_ACTION_STATUS_FAILED = 4;
+}
+
+// RunEventDisplaySeverity is the server-owned semantic presentation tone.
+enum RunEventDisplaySeverity {
+  RUN_EVENT_DISPLAY_SEVERITY_UNSPECIFIED = 0;
+  RUN_EVENT_DISPLAY_SEVERITY_DEBUG = 1;
+  RUN_EVENT_DISPLAY_SEVERITY_INFO = 2;
+  RUN_EVENT_DISPLAY_SEVERITY_SUCCESS = 3;
+  RUN_EVENT_DISPLAY_SEVERITY_WARNING = 4;
+  RUN_EVENT_DISPLAY_SEVERITY_ERROR = 5;
+}
+
+// RunEventDisplay is the canonical human-readable projection. Browser view
+// models may style it, but never reconstruct its meaning from payload fields.
+message RunEventDisplay {
+  string category = 1;
+  RunEventDisplaySeverity severity = 2;
+  string summary = 3;
+  optional string detail = 4;
+}
+
+// OutputValueKind is the current durable execution-output delivery family.
+enum OutputValueKind {
+  OUTPUT_VALUE_KIND_UNSPECIFIED = 0;
+  OUTPUT_VALUE_KIND_BLOB = 1;
+  OUTPUT_VALUE_KIND_ARTIFACT = 2;
+}
+
+// MetricEvent records one finite metric sample.
+message MetricEvent {
+  double value = 1;
+  optional double step = 2;
+  reserved 3;
+  reserved "labels";
+}
+
+// ProgressEvent records bounded progress.
+message ProgressEvent {
+  uint64 current = 1;
+  uint64 total = 2;
+  optional string message = 3;
+}
+
+// ArtifactWrittenEvent links one durable artifact to the Run journal.
+message ArtifactWrittenEvent {
+  string artifact_id = 1;
+  repeated string tags = 2;
+}
+
+// AttemptOutput names the exact immutable output occurrence recorded by one
+// attempt transition. The occurrence itself carries any prior-output lineage.
+message AttemptOutput {
+  string output_name = 1;
+  string execution_output_id = 2;
+  OutputValueKind value_kind = 3;
+}
+
+// AttemptStatusEvent records one durable execution-attempt transition.
+message AttemptStatusEvent {
+  reserved 6;
+  reserved "source_run_id";
+
+  athena.execution.v1.AttemptStatus status = 1;
+  optional string message = 2;
+  optional athena.execution.v1.OutputResolutionOrigin resolution_origin = 3;
+  optional string effective_cache_key = 4;
+  repeated AttemptOutput outputs = 5;
+}
+
+// PauseGateRef identifies the gate firing currently pausing a Run.
+message PauseGateRef {
+  string gate_id = 1;
+  optional string gate_firing_id = 2;
+}
+
+// RunStatusEvent records one authoritative lifecycle transition projection.
+message RunStatusEvent {
+  RunStatus status = 1;
+  optional string message = 2;
+  bool is_terminal = 3;
+  repeated string held_node_ids = 4;
+  optional PauseGateRef pause_gate = 5;
+  RunCapabilities capabilities = 6;
+  optional string pause_input_schema_json = 7;
+  optional string pause_review_id = 8;
+}
+
+// LogEvent records one normalized textual observation.
+message LogEvent {
+  string message = 1;
+  LogLevel level = 2;
+  optional string source = 3;
+  optional string traceback = 4;
+}
+
+// GateActionResult is the closed public result shape for one gate action.
+message GateActionResult {
+  GateActionKind action = 1;
+  GateActionStatus status = 2;
+  optional string outcome = 3;
+  optional string delivery = 4;
+  optional string reason = 5;
+  repeated string node_ids = 6;
+  // Destination of a delivered wake. Reading this ID grants no Agent authority.
+  optional string agent_id = 7;
+  optional uint32 target_count = 8;
+}
+
+// GateFiredEvent records one firing and its ordered action delivery states.
+message GateFiredEvent {
+  string gate_id = 1;
+  string gate_firing_id = 2;
+  string gate_name = 3;
+  uint64 trigger_event_id = 4;
+  uint64 trigger_run_sequence = 5;
+  GateBudget budget_before = 6;
+  GateBudget budget_after = 7;
+  repeated GateActionResult actions = 8;
+}
+
+// BackendDepth records queue depth for one backend.
+message BackendDepth {
+  athena.execution.v1.ExecutionBackend backend = 1;
+  uint32 depth = 2;
+}
+
+// PlacementQueueDepthEvent records one server-owned queue projection.
+message PlacementQueueDepthEvent {
+  string compute_pool_id = 1;
+  optional string attempt_id = 2;
+  string resource_class = 3;
+  repeated athena.execution.v1.ExecutionBackend backends = 4;
+  uint32 queue_depth = 5;
+  uint32 pool_depth = 6;
+  repeated BackendDepth depth_by_backend = 7;
+  optional google.protobuf.Timestamp enqueued_at = 8;
+  optional google.protobuf.Timestamp queue_expires_at = 9;
+}
+
+// GateCreatedEvent records one runtime-installed gate, including an exact
+// wake target Agent ID when known.
+message GateCreatedEvent {
+  string gate_id = 1;
+  string gate_name = 2;
+  GateSource source = 3;
+  GateBudget budget = 4;
+  repeated GateAction actions = 5;
+}
+
+// GateBudgetSetEvent records one audit-sequenced budget change.
+message GateBudgetSetEvent {
+  string gate_id = 1;
+  string gate_name = 2;
+  GateBudget budget_before = 3;
+  GateBudget budget_after = 4;
+  uint64 active_from_sequence = 5;
+}
+
+// GateRetiredEvent records the exact audit range of a retired gate.
+message GateRetiredEvent {
+  string gate_id = 1;
+  string gate_name = 2;
+  uint64 effective_through_sequence = 3;
+  uint64 retired_from_sequence = 4;
+}
+
+// NodesHeldEvent records node holds applied by one gate firing.
+message NodesHeldEvent {
+  repeated string node_ids = 1;
+  string gate_id = 2;
+  string gate_firing_id = 3;
+  string gate_name = 4;
+}
+
+// NodesReleasedEvent records an explicit or terminal node release.
+message NodesReleasedEvent {
+  repeated string node_ids = 1;
+  optional string released_by_user_id = 2;
+  string source = 3;
+}
+
+// GateErrorEvent records an unrecoverable evaluation failure. An empty gate_ids
+// list attributes a shared processing failure to the enclosing Run.
+message GateErrorEvent {
+  uint64 trigger_event_id = 1;
+  repeated string gate_ids = 2;
+  athena.common.v1.Failure failure = 3;
+}
+
+// GateResolvedEvent records a validated typed HITL resolution payload for a
+// paused or held gate firing.
+message GateResolvedEvent {
+  string gate_id = 1;
+  string gate_firing_id = 2;
+  string gate_name = 3;
+  string payload_json = 4;
+}
+
+// GateEvent is the single gate journal family. Each change owns its fields;
+// action delivery failures remain results of a firing.
+message GateEvent {
+  oneof change {
+    GateCreatedEvent created = 1;
+    GateBudgetSetEvent budget_set = 2;
+    GateFiredEvent fired = 3;
+    GateRetiredEvent retired = 4;
+    GateErrorEvent error = 5;
+    GateResolvedEvent resolved = 6;
+  }
+}
+
+// RunEvent is one ordered durable journal record. Adding a payload requires a
+// new governed oneof arm; there is no generic or custom escape hatch.
+message RunEvent {
+  reserved 14, 16, 17, 18, 22;
+  reserved "gate_fired", "gate_created", "gate_budget_set", "gate_retired", "gate_error";
+
+  uint64 event_id = 1;
+  string run_id = 2;
+  uint64 run_sequence = 3;
+  optional string execution_attempt_id = 4;
+  optional string event_name = 5;
+  optional string node_id = 6;
+  google.protobuf.Timestamp created_at = 7;
+  oneof payload {
+    MetricEvent metric = 8;
+    ProgressEvent progress = 9;
+    ArtifactWrittenEvent artifact_written = 10;
+    AttemptStatusEvent attempt_status = 11;
+    RunStatusEvent run_status = 12;
+    LogEvent log = 13;
+    PlacementQueueDepthEvent placement_queue_depth = 15;
+    NodesHeldEvent nodes_held = 19;
+    NodesReleasedEvent nodes_released = 20;
+    GateEvent gate = 23;
+  }
+  RunEventDisplay display = 21;
+}
+
+// QueryRunEventsRequest is a signed-cursor durable journal query.
+message QueryRunEventsRequest {
+  repeated string run_ids = 1;
+  repeated RunEventType event_types = 2;
+  optional string event_name = 3;
+  optional string node_id = 4;
+  RunEventOrder order = 5;
+  athena.common.v1.PageRequest page = 6;
+}
+
+// RunEventPage is one ordered page and its opaque continuation.
+message RunEventPage {
+  repeated RunEvent events = 1;
+  athena.common.v1.PageResponse page = 2;
+}
+
+// RunEventWatchStart selects the initial journal position when no resume token
+// is supplied. Resume tokens and explicit start positions are mutually
+// exclusive.
+enum RunEventWatchStart {
+  RUN_EVENT_WATCH_START_UNSPECIFIED = 0;
+  RUN_EVENT_WATCH_START_LATEST = 1;
+  RUN_EVENT_WATCH_START_BEGINNING = 2;
+}
+
+// WatchRunEventsRequest resumes an ordered journal watch from an optional
+// signed re1 cursor. The cursor is bound to the complete filter scope.
+message WatchRunEventsRequest {
+  repeated string run_ids = 1;
+  repeated RunEventType event_types = 2;
+  optional string event_name = 3;
+  optional string node_id = 4;
+  optional string resume_token = 5;
+  RunEventWatchStart start = 6;
+}
+
+// WatchRunEventsResponse atomically pairs a visible event, when present, with
+// the durable signed cursor immediately after it. A response without an event
+// advances over filtered records or establishes the initial checkpoint.
+message WatchRunEventsResponse {
+  optional RunEvent event = 1;
+  reserved 2;
+  reserved "checkpoint";
+  string resume_token = 3;
+}

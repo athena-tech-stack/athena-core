@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    SELECT EXISTS (\n                        SELECT 1\n                        FROM note_revision_targets target\n                        JOIN notes source\n                          ON source.id = target.note_id\n                         AND source.current_revision = target.revision\n                        WHERE target.lab_id = $1\n                          AND target.target_type = 'note'\n                          AND target.target_id = $2\n                          AND source.id <> $2\n                          AND source.namespace <> $3\n                    ) AS \"has_cross_namespace_incoming!\"\n                    ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "has_cross_namespace_incoming!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "dd9d38ef7b5d2dbffd22fbe29a32a3c49a46f73670d2e7087ad75fd3c2ce2ecc"
+}

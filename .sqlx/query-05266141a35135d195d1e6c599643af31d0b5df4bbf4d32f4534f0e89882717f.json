@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inference_quota_pools SET scheduler = $1 WHERE key = 'stable-quota'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "05266141a35135d195d1e6c599643af31d0b5df4bbf4d32f4534f0e89882717f"
+}

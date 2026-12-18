@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT runs.id\n            FROM runs\n            LEFT JOIN run_preparations preparation ON preparation.run_id = runs.id\n            WHERE runs.status = 'preparing'\n              AND COALESCE(preparation.updated_at, runs.created_at)\n                    < now() - ($1::bigint * interval '1 second')\n              AND (\n                    preparation.run_id IS NULL\n                    OR preparation.lease_expires_at IS NULL\n                    OR preparation.lease_expires_at <= now()\n                  )\n            ORDER BY COALESCE(preparation.updated_at, runs.created_at) ASC\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d62aaa4e571e4664f96eba826a8ff0599183f12e3acca9aaad04fc33a90db734"
+}

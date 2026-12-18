@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE execution_attempts\n        SET completed_at = $2,\n            dispatch_id = NULL,\n            dispatch_token = NULL,\n            lease_expires_at = NULL,\n            pending_expansion = NULL,\n            last_observed_at = $2\n        WHERE id = $1 AND status IN ('succeeded', 'failed', 'skipped', 'killed')\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e33fef77e2b3ab600c52ea0d338b2428be41cef2efbea2bb57426ebb4d3ed03f"
+}

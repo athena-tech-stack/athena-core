@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET last_observed_at = GREATEST( COALESCE(last_observed_at, statement_timestamp()), statement_timestamp() ) WHERE id = ANY($1) AND status = 'pending_placement'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5542d5f2f9da7e3118741ecbd0c997849ae98f137077eb90096cc3d48c396263"
+}

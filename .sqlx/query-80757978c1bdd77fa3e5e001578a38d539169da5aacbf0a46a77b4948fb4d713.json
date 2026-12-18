@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS( SELECT 1 FROM athena_sessions session JOIN effective_lab_members member ON member.lab_id = session.lab_id AND member.user_id = $3 WHERE session.id = $1 AND session.lab_id = $2 AND session.archived_at IS NULL AND session.archive_operation_id IS NULL ) AS \"value!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "80757978c1bdd77fa3e5e001578a38d539169da5aacbf0a46a77b4948fb4d713"
+}

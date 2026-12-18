@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE athena_sessions SET visible = false, controller_run_id = $2, controller_node_id = 'controller' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9ada5b101a00dc9107ef25a845a60e831d3f2349e6216ae7a3ec03613da6b9b5"
+}

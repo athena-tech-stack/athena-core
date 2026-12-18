@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT firing.id, transcript.id, transcript.model_route_id FROM session_transcripts transcript JOIN session_directives directive ON directive.transcript_id = transcript.id JOIN gate_firings firing ON firing.id = directive.source_gate_firing_id WHERE firing.gate_id = $1 ORDER BY firing.trigger_run_sequence) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ef2a4b2fd59fd735c95f888a8af4938082501d2e3910a0ede34ffbad64287d52"
+}

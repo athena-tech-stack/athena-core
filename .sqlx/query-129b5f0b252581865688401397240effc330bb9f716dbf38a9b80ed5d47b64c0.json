@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE login_sessions SET status = 'expired' WHERE id = $1 AND expires_at <= clock_timestamp()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "129b5f0b252581865688401397240effc330bb9f716dbf38a9b80ed5d47b64c0"
+}

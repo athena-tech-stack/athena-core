@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compute_endpoints SET status = 'disconnected', disconnected_at = $4, connection_owner_id = NULL, connection_lease_expires_at = CASE WHEN kubernetes_config IS NULL THEN NULL ELSE connection_lease_expires_at END WHERE id = $1 AND connection_owner_id = $2 AND connection_generation = $3 AND status = 'connected' AND revoked_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "188a78ba7479395c4a0ac30c5cd8f0bf46d8598868408a3f8bc00ce8c1a8d14c"
+}

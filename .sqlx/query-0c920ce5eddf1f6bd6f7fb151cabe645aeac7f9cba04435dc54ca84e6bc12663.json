@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inspector_bundles SET lease_expires_at = now() - interval '1 minute' WHERE lab_id = $1 AND revision = $2 AND lease_id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0c920ce5eddf1f6bd6f7fb151cabe645aeac7f9cba04435dc54ca84e6bc12663"
+}

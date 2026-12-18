@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT endpoint.id, endpoint.compute_pool_id FROM context_materialization_bindings binding JOIN compute_endpoints endpoint ON endpoint.id = binding.compute_endpoint_id WHERE binding.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "fd85f9184a4d93576abd18fcc9a2f9da68ecbdd464499640f3f11af4539ea6b5"
+}

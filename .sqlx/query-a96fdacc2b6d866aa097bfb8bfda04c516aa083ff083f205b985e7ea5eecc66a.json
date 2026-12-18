@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH ranked AS ( SELECT transcript_id, sequence, created_at, row_number() OVER (PARTITION BY transcript_id ORDER BY sequence DESC) AS age_rank FROM session_stream_events ) DELETE FROM session_stream_events AS event USING ranked WHERE event.transcript_id = ranked.transcript_id AND event.sequence = ranked.sequence AND (ranked.created_at < $1 OR ranked.age_rank > $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a96fdacc2b6d866aa097bfb8bfda04c516aa083ff083f205b985e7ea5eecc66a"
+}

@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO authoring_contexts (id, lab_id, workspace_id, repo_id, repo_url, branch_name, seed_branch_name, display_name, created_at, updated_at) SELECT $1, lab_id, id, $4, repo_url, $5, $6, name, now(), now() FROM workspaces WHERE id = $2 AND lab_id = $3 ON CONFLICT (workspace_id, branch_name) WHERE retired_at IS NULL DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "43f392a99477b51bb31231f8a46441254ce32f80be0f11fcef34b3dbaaf972db"
+}

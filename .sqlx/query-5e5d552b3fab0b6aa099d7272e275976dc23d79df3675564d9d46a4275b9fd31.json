@@ -1,0 +1,96 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO session_process_sessions\n             (id, session_id, transcript_id, attachment_id, start_turn_call_id,\n              compute_endpoint_id, connection_generation, materialization_binding_id,\n              state, tty, created_at, updated_at)\n           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'starting', $9, now(), now())\n           ON CONFLICT (id) DO NOTHING\n           RETURNING id, session_id, transcript_id, attachment_id, start_turn_call_id,\n                     compute_endpoint_id, connection_generation, materialization_binding_id,\n                     state, tty, exit_code, final_projection",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "transcript_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "start_turn_call_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "materialization_binding_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "state",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "tty",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 10,
+        "name": "exit_code",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "final_projection",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "5e5d552b3fab0b6aa099d7272e275976dc23d79df3675564d9d46a4275b9fd31"
+}

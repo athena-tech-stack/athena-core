@@ -1,0 +1,340 @@
+syntax = "proto3";
+
+package athena.run.v1;
+
+import "athena/common/v1/permissions.proto";
+import "athena/execution/v1/attempt.proto";
+import "athena/run/v1/run.proto";
+import "athena/value/v1/value.proto";
+import "athena/workflow/v1/workflow.proto";
+import "google/protobuf/timestamp.proto";
+
+// GateActionKind is the closed set of current gate effects.
+enum GateActionKind {
+  GATE_ACTION_KIND_UNSPECIFIED = 0;
+  GATE_ACTION_KIND_PAUSE = 1;
+  GATE_ACTION_KIND_HOLD = 2;
+  GATE_ACTION_KIND_KILL = 3;
+  GATE_ACTION_KIND_WAKE = 4;
+  GATE_ACTION_KIND_START = 5;
+  GATE_ACTION_KIND_RESUME = 6;
+  GATE_ACTION_KIND_WEBHOOK = 7;
+}
+
+// GateSource identifies the owner that installed a gate.
+enum GateSource {
+  GATE_SOURCE_UNSPECIFIED = 0;
+  GATE_SOURCE_PROFILE = 1;
+  GATE_SOURCE_RUNTIME = 2;
+}
+
+// WakeAgentMode is the privacy-safe target mode.
+enum WakeAgentMode {
+  WAKE_AGENT_MODE_UNSPECIFIED = 0;
+  WAKE_AGENT_MODE_EXACT = 1;
+  WAKE_AGENT_MODE_NEW_ONCE = 2;
+  WAKE_AGENT_MODE_NEW_EACH = 3;
+}
+
+// MetricComparisonOperator is the closed gate metric comparison grammar.
+enum MetricComparisonOperator {
+  METRIC_COMPARISON_OPERATOR_UNSPECIFIED = 0;
+  METRIC_COMPARISON_OPERATOR_LESS_THAN = 1;
+  METRIC_COMPARISON_OPERATOR_LESS_THAN_OR_EQUAL = 2;
+  METRIC_COMPARISON_OPERATOR_GREATER_THAN = 3;
+  METRIC_COMPARISON_OPERATOR_GREATER_THAN_OR_EQUAL = 4;
+  METRIC_COMPARISON_OPERATOR_EQUAL = 5;
+  METRIC_COMPARISON_OPERATOR_NOT_EQUAL = 6;
+}
+
+// MetricReducer is the evidenced bounded-window reduction grammar.
+enum MetricReducer {
+  METRIC_REDUCER_UNSPECIFIED = 0;
+  METRIC_REDUCER_SLOPE = 1;
+  METRIC_REDUCER_MEAN = 2;
+  METRIC_REDUCER_MIN = 3;
+  METRIC_REDUCER_MAX = 4;
+  METRIC_REDUCER_STANDARD_DEVIATION = 5;
+}
+
+// CompoundOperator combines child predicates.
+enum CompoundOperator {
+  COMPOUND_OPERATOR_UNSPECIFIED = 0;
+  COMPOUND_OPERATOR_AND = 1;
+  COMPOUND_OPERATOR_OR = 2;
+}
+
+// AnyStatus explicitly selects every status.
+message AnyStatus {}
+
+// AttemptStatusPredicate matches an event from a node or block target.
+message AttemptStatusPredicate {
+  oneof status_match {
+    athena.execution.v1.AttemptStatus status = 1;
+    AnyStatus any = 2;
+  }
+  reserved 3;
+  reserved "node_id";
+  oneof target {
+    string node = 4;
+    athena.workflow.v1.BlockRef block = 5;
+  }
+}
+
+// RunStatusPredicate matches one Run status.
+message RunStatusPredicate {
+  oneof status_match {
+    RunStatus status = 1;
+    AnyStatus any = 2;
+  }
+}
+
+// MetricThresholdPredicate matches one finite metric sample.
+message MetricThresholdPredicate {
+  string metric_name = 1;
+  MetricComparisonOperator operator = 2;
+  double threshold = 3;
+  reserved 4;
+  reserved "node_id";
+  oneof target {
+    string node = 5;
+    athena.workflow.v1.BlockRef block = 6;
+  }
+}
+
+// MetricWindowPredicate matches a reduction over bounded metric history.
+message MetricWindowPredicate {
+  string metric_name = 1;
+  uint32 window = 2;
+  MetricReducer reducer = 3;
+  MetricComparisonOperator operator = 4;
+  double threshold = 5;
+  reserved 6;
+  reserved "node_id";
+  oneof target {
+    string node = 7;
+    athena.workflow.v1.BlockRef block = 8;
+  }
+}
+
+// GateReferencePredicate matches one gate at the same audit sequence.
+message GateReferencePredicate {
+  string gate_id = 1;
+}
+
+// CompoundPredicate combines one or more child predicates.
+message CompoundPredicate {
+  CompoundOperator operator = 1;
+  repeated GatePredicate predicates = 2;
+}
+
+// NotPredicate negates one child predicate.
+message NotPredicate {
+  GatePredicate predicate = 1;
+}
+
+// GatePredicate is the one canonical recursive gate predicate grammar.
+message GatePredicate {
+  reserved 3;
+  reserved "gate_fired";
+
+  oneof predicate {
+    AttemptStatusPredicate attempt_status = 1;
+    RunStatusPredicate run_status = 2;
+    MetricThresholdPredicate metric_threshold = 4;
+    MetricWindowPredicate metric_window = 5;
+    GateReferencePredicate gate_reference = 6;
+    CompoundPredicate compound = 7;
+    NotPredicate not = 8;
+  }
+}
+
+// Omission targets the source Run. Presence selects 1..100 distinct Run IDs;
+// an explicitly empty set is invalid.
+message GateRunTargets {
+  repeated string run_ids = 1;
+}
+
+message StartGateAction {
+  reserved 1;
+  reserved "run_ids";
+  GateRunTargets runs = 2;
+}
+message ResumeGateAction {
+  reserved 1;
+  reserved "run_ids";
+  GateRunTargets runs = 2;
+}
+message PauseGateAction {
+  reserved 1;
+  reserved "run_ids";
+  GateRunTargets runs = 2;
+}
+
+// HoldGateAction holds matching nodes materialized when the gate fires.
+message HoldGateAction {
+  GateRunTargets runs = 5;
+  reserved 1, 4;
+  reserved "node_ids", "run_ids";
+  oneof target {
+    string node = 2;
+    athena.workflow.v1.BlockRef block = 3;
+  }
+}
+
+// KillGateAction explicitly selects the Run or materialized matching nodes.
+message KillGateAction {
+  GateRunTargets runs = 6;
+  reserved 1, 5;
+  reserved "nodes", "run_ids";
+  oneof target {
+    KillRun run = 2;
+    string node = 3;
+    athena.workflow.v1.BlockRef block = 4;
+  }
+}
+
+message KillRun {}
+
+// WakeModelSelector names one semantic model and its serving connection for a
+// lazily created Agent. Omitted connection_name selects the platform connection.
+message WakeModelSelector {
+  string model_key = 1;
+  optional string connection_name = 2;
+}
+
+// WakeGateAction enqueues private session work. Public projections may identify
+// the target Agent; reading that ID grants no Agent read or control authority.
+message WakeGateAction {
+  string context = 1;
+  oneof target {
+    string agent_id = 2;
+    WakeAgentMode agent_mode = 3;
+  }
+  // Present only for lazy targets. Omission selects the platform default;
+  // an omitted connection_name selects the platform connection for model_key.
+  WakeModelSelector model_selector = 4;
+  // Creation policy for new_once/new_each. Omission selects edits; exact
+  // targets retain their own policy and reject this field.
+  optional athena.common.v1.AgentApprovalMode approval_mode = 5;
+  // Role ceiling for new_once/new_each. Omission inherits the Run's authority
+  // ceiling; exact targets retain their own authority and reject this field.
+  optional athena.common.v1.AgentAuthority authority = 6;
+  reserved 7;
+  // Optional for lazy Agents. Omit for unrestricted memory or supply an empty grant for none.
+  athena.common.v1.MemoryNamespaces memory_namespaces = 8;
+}
+
+// WebhookGateAction dispatches one signed canonical JSON event envelope to an
+// external HTTPS endpoint when the gate fires.
+message WebhookGateAction {
+  string url = 1;
+  // Optional lab secret name used for HMAC-SHA256 signing (X-Athena-Signature).
+  optional string secret_ref = 2;
+}
+
+// GateAction is one typed gate effect.
+message GateAction {
+  oneof action {
+    PauseGateAction pause = 1;
+    HoldGateAction hold = 2;
+    KillGateAction kill = 3;
+    WakeGateAction wake = 4;
+    StartGateAction start = 5;
+    ResumeGateAction resume = 6;
+    WebhookGateAction webhook = 7;
+  }
+}
+
+// UnlimitedGateBudget explicitly selects an unlimited firing budget.
+message UnlimitedGateBudget {}
+
+// GateBudget distinguishes unlimited, exhausted, and positive finite budgets.
+message GateBudget {
+  oneof budget {
+    UnlimitedGateBudget unlimited = 1;
+    uint64 remaining = 2;
+  }
+}
+
+// GateDefinition is canonical gate authoring input.
+message GateDefinition {
+  string name = 1;
+  optional string description = 2;
+  GatePredicate predicate = 3;
+  repeated GateAction actions = 4;
+  // Omission creates the current server-owned default budget of one.
+  optional GateBudget budget = 5;
+  // Optional JSON Schema object requiring a validated resolution payload when
+  // resuming a pause or releasing nodes held by this gate.
+  optional string input_schema_json = 6;
+}
+
+// ConfigOverride merges values into each matching block invocation's config.
+message ConfigOverride {
+  oneof target {
+    string node = 1;
+    athena.workflow.v1.BlockRef block = 2;
+  }
+  athena.value.v1.Value values = 3;
+}
+
+// GatePolicy contains the profile-owned launch gates.
+message GatePolicy {
+  repeated GateDefinition gates = 1;
+}
+
+// RunProfileSpec is workflow-agnostic reusable launch configuration.
+message RunProfileSpec {
+  reserved 1, 5;
+  reserved "node_config", "revision";
+  repeated ConfigOverride config_overrides = 4;
+  optional athena.execution.v1.WorkflowLaunchPolicy execution = 2;
+  GatePolicy gate_policy = 3;
+}
+
+// DefaultRunProfile asks server admission to synthesize its current default.
+message DefaultRunProfile {}
+
+// NoRunProfile explicitly disables profile configuration.
+message NoRunProfile {}
+
+// SavedRunProfile selects one immutable lab resource, with optional inline
+// overrides merged on top of the saved profile (inline always takes priority).
+message SavedRunProfile {
+  string profile_id = 1;
+  optional RunProfileSpec overrides = 2;
+}
+
+// InlineRunProfile supplies one typed profile for this launch only.
+message InlineRunProfile {
+  RunProfileSpec spec = 1;
+}
+
+// RunProfileSelection preserves all four distinct admission states.
+message RunProfileSelection {
+  oneof selection {
+    DefaultRunProfile default_profile = 1;
+    NoRunProfile no_profile = 2;
+    SavedRunProfile saved_profile = 3;
+    InlineRunProfile inline_profile = 4;
+  }
+}
+
+// RunProfile is one immutable lab-owned saved resource.
+message RunProfile {
+  string profile_id = 1;
+  string lab_id = 2;
+  string name = 3;
+  RunProfileSpec spec = 4;
+  google.protobuf.Timestamp created_at = 5;
+  // Canonical authoring document projected for read-only display.
+  string read_only_yaml = 6;
+}
+
+// RunProfileSummary is a compact list projection.
+message RunProfileSummary {
+  string profile_id = 1;
+  string name = 2;
+  google.protobuf.Timestamp created_at = 3;
+}

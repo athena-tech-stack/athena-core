@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT policy.applied_sequence, head.available_sequence FROM run_policy_state policy JOIN run_event_heads head ON head.run_id = policy.run_id WHERE policy.run_id = $1) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d640f925dc67e613aeef4019ec07561a5643d044c8032a887ff1c2b75c371b93"
+}

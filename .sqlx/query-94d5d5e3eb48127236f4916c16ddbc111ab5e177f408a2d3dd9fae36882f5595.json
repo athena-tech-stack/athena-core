@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            gate.id, gate.run_id, gate.created_by, gate.name, gate.description,\n            gate.source, gate.budget, gate.input_schema, gate.active_from_sequence,\n            gate.retired_from_sequence, gate.predicate, gate.actions,\n            target.mode AS \"wake_target_mode?\",\n            target.transcript_id AS \"wake_target_agent_id?\",\n            gate.created_at, gate.updated_at\n        FROM gates gate\n        LEFT JOIN LATERAL (\n            SELECT mode, transcript_id\n            FROM gate_wake_targets\n            WHERE gate_id = gate.id\n            ORDER BY action_index\n            LIMIT 1\n        ) target ON true\n        WHERE gate.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "source",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "budget",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "input_schema",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "active_from_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "retired_from_sequence",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "predicate",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 11,
+        "name": "actions",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 12,
+        "name": "wake_target_mode?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 13,
+        "name": "wake_target_agent_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 14,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "94d5d5e3eb48127236f4916c16ddbc111ab5e177f408a2d3dd9fae36882f5595"
+}

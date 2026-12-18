@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO execution_output_references (execution_output_id, path, content_hash) SELECT id, '', repeat('a', 64) FROM execution_outputs WHERE run_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "468aaba06f7961f2e7c2ba771ef8b22af65a92224938c26b29bc02a4c8eec6e2"
+}

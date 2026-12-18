@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE run_event_heads SET policy_pending = true WHERE run_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d4b8e58e3effc09524dd833208fbf98a52b7e6bf7a095c2bc9ad423169abf033"
+}

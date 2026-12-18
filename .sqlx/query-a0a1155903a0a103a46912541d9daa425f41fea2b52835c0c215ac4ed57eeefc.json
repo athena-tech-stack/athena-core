@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT input_name AS \"input_name!\", value AS \"value!\"\n           FROM runtime_call_inputs WHERE runtime_call_id = $1 ORDER BY input_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "input_name!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "value!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "a0a1155903a0a103a46912541d9daa425f41fea2b52835c0c215ac4ed57eeefc"
+}

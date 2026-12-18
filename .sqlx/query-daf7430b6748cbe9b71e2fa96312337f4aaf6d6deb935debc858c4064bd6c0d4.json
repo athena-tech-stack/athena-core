@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM pg_prepared_statements WHERE position($1 in statement) > 0 AND generic_plans > 1) AS \"reused!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "reused!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "daf7430b6748cbe9b71e2fa96312337f4aaf6d6deb935debc858c4064bd6c0d4"
+}

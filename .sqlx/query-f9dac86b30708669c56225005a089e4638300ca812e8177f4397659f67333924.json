@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE session_turn_calls SET invocation_meta = '{\"read_only\":true,\"mutation_tier\":\"read_only\"}'::jsonb WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f9dac86b30708669c56225005a089e4638300ca812e8177f4397659f67333924"
+}

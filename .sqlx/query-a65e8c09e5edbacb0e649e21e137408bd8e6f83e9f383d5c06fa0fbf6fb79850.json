@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT dispatch_id, dispatch_token, claimed_connection_generation FROM execution_attempts WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "dispatch_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "dispatch_token",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "claimed_connection_generation",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "a65e8c09e5edbacb0e649e21e137408bd8e6f83e9f383d5c06fa0fbf6fb79850"
+}

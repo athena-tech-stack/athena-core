@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH active_session AS ( UPDATE athena_sessions SET archived_at = NULL WHERE id = $1 RETURNING id, lifecycle_generation ) UPDATE session_transcripts transcript SET lifecycle_generation = active_session.lifecycle_generation + 1 FROM active_session WHERE transcript.id = $2 AND transcript.session_id = active_session.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "646db0d17017ce2050113f11fcba18fb06c6a07cfeea2419f51cad736dd82397"
+}

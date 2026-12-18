@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id AS \"id!\", a.session_id AS \"session_id!\", a.parent_agent_id,\n                  CASE WHEN a.id = me.parent_agent_id THEN 'parent'\n                       WHEN a.parent_agent_id = me.id THEN 'child'\n                       ELSE 'sibling' END AS \"relationship!\",\n                  t.ordinal AS \"ordinal!\",\n                  a.display_name AS \"display_name!\",\n                  t.starter_preview AS \"starter_preview?\",\n                  a.status AS \"status!\",\n                  a.pending_directive_count AS \"pending_count!\",\n                  a.activity AS \"activity?\", a.active_tools AS \"active_tools!\"\n           FROM session_transcripts me\n           JOIN agent_activity a ON a.id = me.parent_agent_id\n               OR a.parent_agent_id = me.id OR a.parent_agent_id = me.parent_agent_id\n           JOIN session_transcripts t ON t.id = a.id\n           JOIN athena_sessions s ON s.id = a.session_id\n           WHERE me.id = $1 AND a.id <> me.id AND me.ended_at IS NULL AND a.ended_at IS NULL\n             AND s.archived_at IS NULL AND s.archive_operation_id IS NULL\n           ORDER BY (a.id = me.parent_agent_id) DESC NULLS LAST,\n                    (a.parent_agent_id = me.id), a.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_agent_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "relationship!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "ordinal!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "display_name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "starter_preview?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "status!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "pending_count!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 9,
+        "name": "activity?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "active_tools!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      null,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "5d7aa0b5a682f025eed87b3e739b5d7151759e4454b464298541ffe0686b104c"
+}

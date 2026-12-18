@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM context_materialization_bindings binding JOIN compute_endpoints owner ON owner.id = binding.compute_endpoint_id JOIN compute_endpoints target ON target.id = $1 WHERE binding.materialized_path = $2 AND binding.authoring_context_id <> $3 AND ((binding.compute_endpoint_id = $1 AND binding.binding_state = 'active' AND binding.released_at IS NULL) OR (owner.machine_id = target.machine_id AND binding.retirement_command_id IS NOT NULL AND binding.retirement_cleanup_completed_at IS NULL)) UNION ALL SELECT 1 FROM session_attachment_placement_intents WHERE target_compute_endpoint_id = $1 AND adoption_worktree_path = $2 AND authoring_context_id <> $3 AND status = 'dispatching' AND lease_expires_at > now()) AS \"conflict!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "conflict!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e8021794ea959d34e5a5a5e8feca4a69fa5b8361d88814500a30f8540a3049b9"
+}

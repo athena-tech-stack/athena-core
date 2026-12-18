@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE managed_artifact_blobs SET ref_count = 1 WHERE lab_id = $1 AND content_hash = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d03b0bcb970b286a8d39ff1e728f513339ade4476675f1707225b6cda8e7a0cd"
+}

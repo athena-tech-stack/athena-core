@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE execution_attempts SET system_retry_limit = 1, block_retry_limit = 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "569e4214d9198d4c07b0b45a5f600de49a42aabee6ca3d2656da70f05dd0c20c"
+}

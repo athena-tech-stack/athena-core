@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT run.launch_session_id AS \"session_id!\", CASE WHEN transcript.user_id = $2 AND transcript.session_id = session.id THEN transcript.id ELSE NULL END AS \"agent_id?\" FROM runs run JOIN athena_sessions session ON session.id = run.launch_session_id AND session.lab_id = run.lab_id LEFT JOIN session_transcripts transcript ON transcript.id = run.launch_transcript_id WHERE run.id = $1 AND session.archived_at IS NULL AND session.archive_operation_id IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "session_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "agent_id?",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "7db2cbc203a34f68ebf8a28f35e1bb3854ccd98d037cfd090c486bcb074a4a34"
+}

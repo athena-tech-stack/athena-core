@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE usage_ledger SET usage_budget_status = 'completed', usage_budget_consumed_at = now() WHERE id = $1 AND usage_budget_status = 'processing'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "40d738e5be0fc0fd08abfe49e668486a51b57a094cf143155b81a18d3eda2cc7"
+}

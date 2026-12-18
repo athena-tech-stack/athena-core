@@ -1,0 +1,6 @@
+[run]
+omit =
+    src/athena_runtime_worker/generated/*
+
+[report]
+show_missing = true

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT target.transcript_id AS \"transcript_id?\", target.target_resolved FROM gate_wake_targets target JOIN gates gate ON gate.id = target.gate_id WHERE gate.run_id = $1 AND target.mode = 'new_once' ORDER BY gate.name) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "58838fe13d6c1b20f5457b35bb89edd25755b2b16a8abcdd29e990a62b7f1eff"
+}

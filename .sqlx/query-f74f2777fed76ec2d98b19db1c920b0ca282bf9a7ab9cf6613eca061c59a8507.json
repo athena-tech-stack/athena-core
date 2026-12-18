@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(DISTINCT btrim(node_id)) AS \"count!\" FROM execution_attempts\n           WHERE run_id = $1 AND parent_attempt_id = $2 AND parent_node_id = $3 AND btrim(node_id) <> ''",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f74f2777fed76ec2d98b19db1c920b0ca282bf9a7ab9cf6613eca061c59a8507"
+}

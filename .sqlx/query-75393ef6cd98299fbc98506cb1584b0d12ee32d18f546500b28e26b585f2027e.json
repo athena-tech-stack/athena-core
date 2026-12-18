@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO live_discovery_payloads (materialization_binding_id, authoring_context_id, compute_endpoint_id, connection_generation, observed_head_sha, observed_is_dirty, payload) VALUES ($1, $2, $3, 1, $4, false, $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "75393ef6cd98299fbc98506cb1584b0d12ee32d18f546500b28e26b585f2027e"
+}

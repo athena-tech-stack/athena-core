@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE runs SET parent_run_id = $2, parent_node_id = 'node-a', parent_execution_attempt_id = $3 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "54059da6901710b2b7efcc292300771366843c9dd22ae9fd57acf916861d5692"
+}

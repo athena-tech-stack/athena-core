@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM inference_admission_requests request WHERE request.pool_key = $1 AND (request.admitted_at IS NULL OR request.admitted_at <= $2::timestamptz - interval '60 seconds') AND NOT EXISTS ( SELECT 1 FROM session_transcript_runtime_claims claim JOIN session_transcripts transcript ON transcript.id = claim.transcript_id JOIN athena_sessions session ON session.id = transcript.session_id JOIN session_directives directive ON directive.id = request.directive_id WHERE claim.transcript_id = request.transcript_id AND claim.claim_token = request.claim_token AND claim.lease_expires_at > $2 AND transcript.ended_at IS NULL AND session.archived_at IS NULL AND session.archive_operation_id IS NULL AND transcript.lifecycle_generation = claim.lifecycle_generation AND session.lifecycle_generation = claim.lifecycle_generation AND transcript.model_route_id = request.route_id AND directive.status = 'processing' AND NOT EXISTS (SELECT 1 FROM session_directives interrupt WHERE interrupt.transcript_id = transcript.id AND interrupt.kind = 'interrupt' AND interrupt.status IN ('pending', 'processing')) )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f4ae2ab3645bac0b008a81605ae513d63b06df872924b5717a15731b3634ef70"
+}

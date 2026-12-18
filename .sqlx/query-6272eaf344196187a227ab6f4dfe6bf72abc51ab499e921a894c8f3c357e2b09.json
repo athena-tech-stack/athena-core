@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(usage.managed_blob_bytes, 0) AS \"value!\" FROM labs lab LEFT JOIN team_storage_usage usage ON usage.team_id = lab.team_id WHERE lab.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "6272eaf344196187a227ab6f4dfe6bf72abc51ab499e921a894c8f3c357e2b09"
+}

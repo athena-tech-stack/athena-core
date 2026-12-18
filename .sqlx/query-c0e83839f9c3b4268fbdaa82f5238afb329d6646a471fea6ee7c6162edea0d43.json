@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH _athena_static_check AS (SELECT attachment.id, attachment.workspace_id FROM session_attachments attachment JOIN athena_sessions session ON session.id = attachment.session_id JOIN workspaces workspace ON workspace.id = attachment.workspace_id AND workspace.lab_id = session.lab_id WHERE attachment.id = $1 AND attachment.session_id = $2 AND attachment.user_id = $3 AND session.archived_at IS NULL AND session.archive_operation_id IS NULL) SELECT 1 AS \"checked!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c0e83839f9c3b4268fbdaa82f5238afb329d6646a471fea6ee7c6162edea0d43"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM authoring_context_discovery_refresh_claims WHERE materialization_binding_id = $1 AND claim_token = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d0d0afcaba2195627c24e31d7c1266c79eeb235d83a28ead7251de2b8c2cd9a9"
+}

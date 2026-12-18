@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, value, deleted_at,\n            COALESCE((SELECT jsonb_agg(jsonb_build_object('path', path, 'artifact_id', artifact_id, 'content_hash', content_hash) ORDER BY path)\n                      FROM execution_output_references WHERE execution_output_id = execution_outputs.id), '[]'::jsonb) AS \"references!\"\n        FROM execution_outputs\n        WHERE id = ANY($1)\n        ORDER BY id\n        FOR SHARE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "value",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 2,
+        "name": "deleted_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 3,
+        "name": "references!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "8d27e43ecd873e37238a075bbbb556a209210ffed8f741f59de4e63ae5a62dde"
+}

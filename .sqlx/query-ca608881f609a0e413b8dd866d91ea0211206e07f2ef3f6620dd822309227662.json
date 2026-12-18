@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH runnable_transcripts AS ( SELECT transcript.id AS transcript_id, lab.team_id, transcript.lifecycle_generation, route.adapter, session.last_activity, transcript.ordinal, NOT EXISTS ( SELECT 1 FROM session_directives interrupt WHERE interrupt.transcript_id = transcript.id AND interrupt.kind = 'interrupt' AND interrupt.status IN ('pending', 'processing') ) AS requires_inference_worker FROM session_transcripts transcript JOIN model_routes route ON route.id = transcript.model_route_id JOIN athena_sessions session ON session.id = transcript.session_id JOIN labs lab ON lab.id = session.lab_id WHERE transcript.ended_at IS NULL AND session.archived_at IS NULL AND session.archive_operation_id IS NULL AND transcript.lifecycle_generation = session.lifecycle_generation AND EXISTS ( SELECT 1 FROM session_directives directive LEFT JOIN LATERAL ( SELECT turn.phase FROM session_turns turn WHERE turn.transcript_id = transcript.id AND turn.source_directive_id = directive.id ORDER BY turn.turn_index DESC LIMIT 1 ) latest_turn ON true WHERE directive.transcript_id = transcript.id AND directive.status IN ('pending', 'processing') AND ( (directive.status = 'processing' AND ( directive.kind = 'interrupt' OR COALESCE(latest_turn.phase NOT IN ( 'waiting_approval', 'waiting_session_question' ), true) )) OR (directive.status = 'pending' AND ( directive.kind = 'interrupt' OR (transcript.status = 'waiting' AND directive.kind IN ( 'session_response', 'permission_response' )) OR (transcript.status <> 'waiting' AND ( directive.kind IN ('user_message', 'session_response', 'permission_response', 'system_event') )) )) ) ) ) SELECT EXISTS ( SELECT 1 FROM runnable_transcripts WHERE transcript_id = $1 AND team_id = $2 AND lifecycle_generation = $3 ) AS \"runnable!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "runnable!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ca608881f609a0e413b8dd866d91ea0211206e07f2ef3f6620dd822309227662"
+}

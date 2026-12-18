@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO mcp_oauth_grants (id,user_id,client_id,resource,scope,redirect_uri,code_hash,code_challenge,code_expires_at,code_consumed_at,expires_at,revoked_at) VALUES ($1,$4,$5,'http://127.0.0.1:8000/mcp','athena:tools','http://127.0.0.1:7777/callback',$8,'challenge',now() - interval '2 days',now() - interval '2 days',now() - interval '1 day',NULL), ($2,$4,$6,'http://127.0.0.1:8000/mcp','athena:tools','http://127.0.0.1:7777/callback',$9,'challenge',now() + interval '5 minutes',now(),now() + interval '1 day',now()), ($3,$4,$7,'http://127.0.0.1:8000/mcp','athena:tools','http://127.0.0.1:7777/callback',$10,'challenge',now() + interval '5 minutes',now(),now() + interval '1 day',NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8c199f62dc9eeac27a8faeb4e7cd3e3664383bf103cbd278c490808e9e3d774d"
+}

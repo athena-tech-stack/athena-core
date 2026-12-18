@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT execution_outputs.id AS \"id!\"\n            FROM execution_outputs\n            JOIN execution_attempts\n              ON execution_attempts.id = execution_outputs.execution_attempt_id\n            WHERE execution_outputs.id = $1\n              AND NOT execution_outputs.is_list_page\n              AND execution_outputs.deleted_at IS NULL\n              AND execution_outputs.owner_kind = 'attempt'\n              AND execution_outputs.run_id = $2\n              AND execution_outputs.node_id = $4\n              AND execution_outputs.output_name = $5\n              AND execution_attempts.run_id = $2\n              AND execution_attempts.runtime_call_id = $3\n              AND execution_attempts.node_id = $4\n              AND execution_attempts.status = 'succeeded'\n            FOR UPDATE OF execution_outputs\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fcf8016a3ed58fc283dc347bcfa2878aa123785bffc224faa53fa7f0b6d9c78b"
+}

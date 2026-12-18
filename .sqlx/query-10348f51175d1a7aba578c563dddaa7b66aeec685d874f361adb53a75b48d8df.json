@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO execution_outputs (\n            id, owner_kind, execution_attempt_id, lab_id, run_id, node_id,\n            output_name, resolution_origin, effective_cache_key, output_generation_id,\n            value, name, tags, output_metadata, source_execution_output_id, code_sha, is_list_page\n        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Uuid",
+        "Jsonb",
+        "Varchar",
+        "Jsonb",
+        "Jsonb",
+        "Uuid",
+        "Varchar",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "10348f51175d1a7aba578c563dddaa7b66aeec685d874f361adb53a75b48d8df"
+}

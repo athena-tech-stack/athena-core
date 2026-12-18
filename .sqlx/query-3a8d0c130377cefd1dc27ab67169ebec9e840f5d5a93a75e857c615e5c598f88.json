@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT model.is_active AS model_active, route.is_active AS route_active, connection.is_active AS connection_active FROM models model JOIN model_routes route ON route.model_id = model.id JOIN inference_connections connection ON connection.id = route.inference_connection_id WHERE model.id = $1 AND connection.id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "model_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 1,
+        "name": "route_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "connection_active",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3a8d0c130377cefd1dc27ab67169ebec9e840f5d5a93a75e857c615e5c598f88"
+}

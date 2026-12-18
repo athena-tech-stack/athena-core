@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO artifacts (id, content_hash, lab_id, created_by, name, tags, metadata, source_kind, external_uri) VALUES ($1, $2, $3, $4, 'winner-model', ARRAY[]::varchar[], '{}'::jsonb, 'external_file', 's3://models/winner.bin')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5597d1b110b6ee7f33535154feff017ef0afe9e5cd4b7226584280de56f82c2b"
+}

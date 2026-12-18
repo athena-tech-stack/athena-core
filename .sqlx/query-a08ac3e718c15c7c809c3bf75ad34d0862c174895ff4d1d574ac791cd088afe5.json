@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE kubernetes_dispatches SET cleanup_completed_at = COALESCE(cleanup_completed_at, now()), launch_assignment = NULL WHERE dispatch_id = $1 AND compute_endpoint_id = $2 AND cleanup_requested_at IS NOT NULL AND job_uid IS NOT DISTINCT FROM $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a08ac3e718c15c7c809c3bf75ad34d0862c174895ff4d1d574ac791cd088afe5"
+}

@@ -1,0 +1,570 @@
+syntax = "proto3";
+
+package athena.run.v1;
+
+import "athena/execution/v1/output.proto";
+import "athena/run/v1/event.proto";
+import "athena/run/v1/gate.proto";
+import "athena/run/v1/profile.proto";
+import "athena/run/v1/run.proto";
+import "athena/value/v1/artifact.proto";
+import "athena/value/v1/value.proto";
+import "google/protobuf/timestamp.proto";
+
+// RunService launches, observes, and controls workflow Runs.
+service RunService {
+  rpc PrepareRunInputUpload(PrepareRunInputUploadRequest) returns (PrepareRunInputUploadResponse);
+  rpc CommitRunInputUpload(CommitRunInputUploadRequest) returns (athena.value.v1.BlobRef);
+  rpc LaunchRun(LaunchRunRequest) returns (RunSnapshot);
+  rpc GetRun(GetRunRequest) returns (RunSnapshot);
+  rpc ListRuns(ListRunsRequest) returns (ListRunsResponse);
+  rpc WatchRuns(WatchRunsRequest) returns (stream WatchRunsResponse);
+  rpc GetRunOutput(GetRunOutputRequest) returns (athena.execution.v1.NamedExecutionOutput);
+  rpc ListRunOutputs(ListRunOutputsRequest) returns (RunOutputPage);
+  rpc ReadOutputListPage(ReadOutputListPageRequest) returns (athena.value.v1.ListPage);
+  rpc AcquireOutputDownload(AcquireOutputDownloadRequest) returns (athena.value.v1.TransferCapability);
+  rpc GetRunMetric(GetRunMetricRequest) returns (RunMetric);
+  rpc ListMetricSeries(ListMetricSeriesRequest) returns (ListMetricSeriesResponse);
+  rpc QueryMetricPoints(QueryMetricPointsRequest) returns (QueryMetricPointsResponse);
+  rpc GetLatestProgress(GetLatestProgressRequest) returns (GetLatestProgressResponse);
+  rpc PauseRun(PauseRunRequest) returns (RunSnapshot);
+  rpc ResumeRun(ResumeRunRequest) returns (RunSnapshot);
+  rpc KillRun(KillRunRequest) returns (RunSnapshot);
+  rpc KillNodes(KillNodesRequest) returns (RunSnapshot);
+  rpc ReleaseHeldNodes(ReleaseHeldNodesRequest) returns (RunSnapshot);
+  rpc FailRun(FailRunRequest) returns (RunSnapshot);
+  rpc DeleteRun(DeleteRunRequest) returns (DeleteRunResponse);
+  rpc CreateGate(CreateGateRequest) returns (Gate);
+  rpc ListGates(ListGatesRequest) returns (GateList);
+  rpc GetGate(GetGateRequest) returns (Gate);
+  rpc SetGateBudget(SetGateBudgetRequest) returns (Gate);
+  rpc RetireGate(RetireGateRequest) returns (Gate);
+  rpc ListGateFirings(ListGateFiringsRequest) returns (GateFiringList);
+  rpc ListArtifacts(ListArtifactsRequest) returns (ListArtifactsResponse);
+  rpc GetArtifactMetadata(GetArtifactMetadataRequest) returns (LabArtifact);
+  rpc GetArtifactLineage(GetArtifactLineageRequest) returns (GetArtifactLineageResponse);
+  rpc AcquireArtifactDownload(AcquireArtifactDownloadRequest) returns (athena.value.v1.TransferCapability);
+  rpc ListNotes(ListNotesRequest) returns (ListNotesResponse);
+  rpc GetNote(GetNoteRequest) returns (NoteRecord);
+  rpc SaveNote(SaveNoteRequest) returns (NoteRecord);
+  rpc DeleteNote(DeleteNoteRequest) returns (DeleteNoteResponse);
+  rpc ListNoteHistory(ListNoteHistoryRequest) returns (ListNoteHistoryResponse);
+  rpc GetNoteGraph(GetNoteGraphRequest) returns (GetNoteGraphResponse);
+  rpc ListNoteNamespaces(ListNoteNamespacesRequest) returns (ListNoteNamespacesResponse);
+}
+
+// Stage one opaque input leaf under the authenticated launch caller. The
+// caller-owned blob_id is an upload UUID; launch consumes it atomically.
+message PrepareRunInputUploadRequest {
+  optional string lab_id = 1;
+  athena.value.v1.BlobRef value = 2;
+}
+
+message PrepareRunInputUploadResponse {
+  bool upload_required = 1;
+  athena.value.v1.TransferCapability target = 2;
+}
+
+message CommitRunInputUploadRequest {
+  optional string lab_id = 1;
+  athena.value.v1.BlobRef value = 2;
+}
+
+// RunEventService owns the durable ordered Run journal. It is intentionally
+// separate from authoritative Run state watching.
+service RunEventService {
+  rpc QueryRunEvents(QueryRunEventsRequest) returns (RunEventPage);
+  rpc WatchRunEvents(WatchRunEventsRequest) returns (stream WatchRunEventsResponse);
+}
+
+// RunProfileService owns immutable lab-scoped profile resources.
+service RunProfileService {
+  rpc GetRunProfile(GetRunProfileRequest) returns (RunProfile);
+  rpc ListRunProfiles(ListRunProfilesRequest) returns (ListRunProfilesResponse);
+  rpc CreateRunProfile(CreateRunProfileRequest) returns (RunProfile);
+  rpc ImportRunProfiles(ImportRunProfilesRequest) returns (ImportRunProfilesResponse);
+  rpc CreateRunProfileFromRun(CreateRunProfileFromRunRequest) returns (RunProfile);
+  rpc DeleteRunProfile(DeleteRunProfileRequest) returns (DeleteRunProfileResponse);
+}
+
+// LaunchRunRequest preserves structural source and four-state profile
+// selection. Action callers omit lab_id; the server derives authority from the
+// fenced parent attempt.
+message LaunchRunRequest {
+  optional string lab_id = 1;
+  string workflow_key = 2;
+  RequestedRunSource source = 3;
+  repeated athena.execution.v1.NamedRuntimeInput inputs = 4;
+  RunProfileSelection profile = 5;
+  string idempotency_key = 6;
+}
+
+// GetRunRequest selects one Run.
+message GetRunRequest {
+  string run_id = 1;
+}
+
+// WatchRunsRequest selects one bounded set of authoritative Run states.
+message WatchRunsRequest {
+  repeated string run_ids = 1;
+}
+
+// Select one declared output without retrieving its siblings.
+message GetRunOutputRequest {
+  string run_id = 1;
+  string name = 2;
+}
+
+// Enumerate a terminal Run's outputs in declared interface order.
+message ListRunOutputsRequest {
+  string run_id = 1;
+  uint32 page_size = 2;
+  optional string page_token = 3;
+}
+
+// AcquireOutputDownloadRequest authorizes bulk byte access for one exact
+// blob leaf owned by an exact execution-output occurrence.
+message AcquireOutputDownloadRequest {
+  string execution_output_id = 1;
+  // Exact BlobRef identity from the output's typed value tree.
+  string blob_id = 2;
+  // Exact ownership edges after the authorized output, ending at the blob owner.
+  repeated string value_path = 3;
+}
+
+message ReadOutputListPageRequest {
+  string execution_output_id = 1;
+  // Exact ownership edges after the authorized output, ending at the ListRef root.
+  repeated string value_path = 2;
+  uint64 item_index = 3;
+}
+
+// GetRunMetricRequest selects the latest value for one exact metric name.
+message GetRunMetricRequest {
+  string run_id = 1;
+  string name = 2;
+}
+
+// PauseRunRequest is one idempotent Run pause command.
+message PauseRunRequest {
+  string run_id = 1;
+  string idempotency_key = 2;
+  optional string reason = 3;
+}
+
+// ResumeRunRequest is one idempotent Run resume command with optional HITL input.
+message ResumeRunRequest {
+  string run_id = 1;
+  string idempotency_key = 2;
+  optional string input_json = 3;
+  string expected_review_id = 4;
+}
+
+// KillRunRequest is one idempotent Run kill command.
+message KillRunRequest {
+  string run_id = 1;
+  string idempotency_key = 2;
+}
+
+// KillNodesRequest kills specific active nodes in a Run.
+message KillNodesRequest {
+  string run_id = 1;
+  string idempotency_key = 2;
+  repeated string node_ids = 3;
+}
+
+// ReleaseHeldNodesRequest is one idempotent exact node-release command.
+message ReleaseHeldNodesRequest {
+  string run_id = 1;
+  string idempotency_key = 2;
+  repeated string node_ids = 3;
+  optional string input_json = 4;
+  map<string, string> expected_review_ids = 5;
+}
+
+// GetRunProfileRequest selects one saved profile.
+message GetRunProfileRequest {
+  string profile_id = 1;
+}
+
+// ListRunProfilesRequest selects profiles in one lab.
+message ListRunProfilesRequest {
+  string lab_id = 1;
+}
+
+// ListRunProfilesResponse is ordered by canonical profile name.
+message ListRunProfilesResponse {
+  repeated RunProfileSummary profiles = 1;
+}
+
+// CreateRunProfileRequest creates one normalized immutable saved profile.
+message CreateRunProfileRequest {
+  string lab_id = 1;
+  string name = 2;
+  RunProfileSpec spec = 3;
+}
+
+// RunProfileImport is one entry in an atomic import manifest.
+message RunProfileImport {
+  string name = 1;
+  RunProfileSpec spec = 2;
+}
+
+// ImportRunProfilesRequest creates one non-empty manifest in a lab.
+message ImportRunProfilesRequest {
+  string lab_id = 1;
+  repeated RunProfileImport profiles = 2;
+}
+
+// ImportRunProfilesResponse returns every resource committed by the atomic
+// import, in manifest order.
+message ImportRunProfilesResponse {
+  repeated RunProfile profiles = 1;
+}
+
+// CreateRunProfileFromRunRequest snapshots the profile already admitted for a
+// Run. It never reinterprets transient client configuration.
+message CreateRunProfileFromRunRequest {
+  string lab_id = 1;
+  string run_id = 2;
+  string name = 3;
+}
+
+// DeleteRunProfileRequest removes one saved profile resource.
+message DeleteRunProfileRequest {
+  string profile_id = 1;
+}
+
+// DeleteRunProfileResponse confirms the exact removed profile identity.
+message DeleteRunProfileResponse {
+  string profile_id = 1;
+}
+
+// ListRunsRequest enumerates runs in a lab (optionally filtered by session or status).
+message ListRunsRequest {
+  optional string lab_id = 1;
+  optional string session_id = 2;
+  optional string status = 3;
+  uint32 limit = 4;
+  uint32 offset = 5;
+}
+
+message RunSummary {
+  string run_id = 1;
+  string lab_id = 2;
+  uint64 run_number = 3;
+  optional string name = 4;
+  string workflow_key = 5;
+  RunStatus status = 6;
+  bool is_terminal = 7;
+  optional string session_id = 8;
+  google.protobuf.Timestamp created_at = 9;
+  optional google.protobuf.Timestamp started_at = 10;
+  optional google.protobuf.Timestamp completed_at = 11;
+}
+
+message ListRunsResponse {
+  repeated RunSummary runs = 1;
+  uint64 total = 2;
+  bool has_more = 3;
+}
+
+message FailRunRequest {
+  string run_id = 1;
+  string idempotency_key = 2;
+  optional string error_message = 3;
+}
+
+// Lab scope allows authorized receipt replay after the Run has been removed.
+message DeleteRunRequest {
+  string run_id = 1;
+  string idempotency_key = 2;
+  string lab_id = 3;
+}
+
+message DeleteRunResponse {
+  string run_id = 1;
+}
+
+message CreateGateRequest {
+  string run_id = 1;
+  string idempotency_key = 2;
+  GateDefinition definition = 3;
+}
+
+message ListGatesRequest {
+  string run_id = 1;
+  bool include_retired = 2;
+  uint32 limit = 3;
+  uint32 offset = 4;
+}
+
+message GetGateRequest {
+  string run_id = 1;
+  string gate_id = 2;
+}
+
+message SetGateBudgetRequest {
+  string run_id = 1;
+  string gate_id = 2;
+  string idempotency_key = 3;
+  GateBudget budget = 4;
+}
+
+message RetireGateRequest {
+  string run_id = 1;
+  string gate_id = 2;
+  string idempotency_key = 3;
+}
+
+message ListGateFiringsRequest {
+  string run_id = 1;
+  string gate_id = 2;
+  uint32 limit = 3;
+  optional uint64 before_sequence = 4;
+}
+
+message ListMetricSeriesRequest {
+  repeated string run_ids = 1;
+  optional string node_id = 2;
+  optional string name = 3;
+  uint32 limit = 4;
+}
+
+message MetricSeriesItem {
+  string run_id = 1;
+  optional string node_id = 2;
+  string name = 3;
+  uint64 point_count = 4;
+  optional double latest_value = 5;
+  optional double latest_step = 6;
+  optional google.protobuf.Timestamp latest_at = 7;
+}
+
+message ListMetricSeriesResponse {
+  repeated MetricSeriesItem series = 1;
+}
+
+message QueryMetricPointsRequest {
+  repeated string run_ids = 1;
+  string name = 2;
+  optional string node_id = 3;
+  optional double min_step = 4;
+  optional double max_step = 5;
+  uint32 limit = 6;
+  optional string page_token = 7;
+}
+
+message MetricPointItem {
+  string run_id = 1;
+  optional string node_id = 2;
+  string name = 3;
+  double value = 4;
+  optional double step = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message QueryMetricPointsResponse {
+  repeated MetricPointItem points = 1;
+  bool truncated = 2;
+  optional string next_page_token = 3;
+}
+
+message GetLatestProgressRequest {
+  string run_id = 1;
+  optional string node_id = 2;
+}
+
+message NodeProgressItem {
+  string run_id = 1;
+  optional string node_id = 2;
+  uint64 current = 3;
+  uint64 total = 4;
+  optional string message = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message GetLatestProgressResponse {
+  repeated NodeProgressItem progress = 1;
+}
+
+message ListArtifactsRequest {
+  optional string lab_id = 1;
+  optional string run_id = 2;
+  optional string node_id = 3;
+  optional string kind = 4;
+  optional string query = 5;
+  uint32 limit = 6;
+  uint32 offset = 7;
+}
+
+message LabArtifact {
+  string artifact_id = 1;
+  string lab_id = 2;
+  string kind = 3;
+  optional string name = 4;
+  optional string media_type = 5;
+  optional uint64 size_bytes = 6;
+  optional string content_hash = 7;
+  optional string external_uri = 8;
+  optional string producer_run_id = 9;
+  optional string producer_node_id = 10;
+  optional string metadata_json = 11;
+  google.protobuf.Timestamp created_at = 12;
+}
+
+message ListArtifactsResponse {
+  repeated LabArtifact artifacts = 1;
+  uint64 total = 2;
+  bool has_more = 3;
+}
+
+message GetArtifactMetadataRequest {
+  optional string lab_id = 1;
+  optional string artifact_id = 2;
+  optional string content_hash = 3;
+}
+
+message GetArtifactLineageRequest {
+  optional string lab_id = 1;
+  string artifact_id = 2;
+}
+
+message ArtifactLineageEdge {
+  string source_artifact_id = 1;
+  string target_artifact_id = 2;
+  optional string run_id = 3;
+  optional string node_id = 4;
+  string relation = 5;
+}
+
+message GetArtifactLineageResponse {
+  LabArtifact artifact = 1;
+  repeated LabArtifact upstream = 2;
+  repeated LabArtifact downstream = 3;
+  repeated ArtifactLineageEdge edges = 4;
+}
+
+message AcquireArtifactDownloadRequest {
+  optional string lab_id = 1;
+  string artifact_id = 2;
+}
+
+message ListNotesRequest {
+  optional string lab_id = 1;
+  optional string query = 2;
+  reserved 3, 4;
+  reserved "namespace", "unnamespaced_only";
+  repeated string namespaces = 7;
+  uint32 limit = 5;
+  optional string cursor = 6;
+}
+
+message NoteRecord {
+  string note_id = 1;
+  string lab_id = 2;
+  string title = 3;
+  string body = 4;
+  string namespace = 5;
+  uint32 revision = 6;
+  optional string created_by = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+  repeated string targets = 10;
+}
+
+message NotePreview {
+  string note_id = 1;
+  string lab_id = 2;
+  string title = 3;
+  string body = 4;
+  string namespace = 5;
+  bool body_truncated = 6;
+  google.protobuf.Timestamp updated_at = 9;
+  repeated string targets = 10;
+}
+
+message ListNotesResponse {
+  repeated NotePreview notes = 1;
+  optional string next_cursor = 2;
+}
+
+message GetNoteRequest {
+  optional string lab_id = 1;
+  string note_id = 2;
+  optional uint32 revision = 3;
+}
+
+message SaveNoteRequest {
+  optional string lab_id = 1;
+  optional string note_id = 2;
+  string title = 3;
+  string body = 4;
+  optional string namespace = 5;
+  string idempotency_key = 6;
+}
+
+message DeleteNoteRequest {
+  optional string lab_id = 1;
+  string note_id = 2;
+  string idempotency_key = 3;
+}
+
+message DeleteNoteResponse {
+  string note_id = 1;
+}
+
+message ListNoteHistoryRequest {
+  optional string lab_id = 1;
+  string note_id = 2;
+  uint32 limit = 3;
+  optional string cursor = 4;
+}
+
+message NoteRevisionSummary {
+  string note_id = 1;
+  uint32 revision = 2;
+  string title = 3;
+  string namespace = 4;
+  optional string edited_by = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message ListNoteHistoryResponse {
+  repeated NoteRevisionSummary revisions = 1;
+  optional string next_cursor = 2;
+}
+
+message GetNoteGraphRequest {
+  optional string lab_id = 1;
+  reserved 2, 3;
+  reserved "namespace", "unnamespaced_only";
+  repeated string namespaces = 4;
+}
+
+message NoteGraphNode {
+  string note_id = 1;
+  string lab_id = 2;
+  string title = 3;
+  string namespace = 5;
+}
+
+message NoteGraphEdge {
+  string source_note_id = 1;
+  string target_kind = 2;
+  string target_id = 3;
+}
+
+message GetNoteGraphResponse {
+  repeated NoteGraphNode nodes = 1;
+  repeated NoteGraphEdge edges = 2;
+  bool partial = 3;
+}
+
+message ListNoteNamespacesRequest {
+  optional string lab_id = 1;
+}
+
+message ListNoteNamespacesResponse {
+  repeated string namespaces = 1;
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n            SELECT 1 FROM execution_output_value_links link\n            WHERE link.source_execution_output_id = ANY($1)\n              AND NOT (link.execution_output_id = ANY($1))\n            UNION ALL\n            SELECT 1 FROM execution_output_list_pages page\n            WHERE page.page_output_id = ANY($1)\n              AND NOT (page.list_output_id = ANY($1))\n        ) AS \"retained!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "retained!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "80a2b867ebf2c472e88164eb54e3e34fb7326324ed57f911f204fd2820b10d64"
+}

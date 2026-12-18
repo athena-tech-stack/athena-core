@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE compiled_execution_plans SET payload = 'null'::jsonb WHERE run_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "038bf5f4a5be9e0d7fb23abf23a81865be3af5e2cce407a2b0839d0923b008a0"
+}

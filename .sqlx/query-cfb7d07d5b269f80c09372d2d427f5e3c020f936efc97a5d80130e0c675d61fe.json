@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    UPDATE gate_wake_targets\n                    SET transcript_id = $3,\n                        target_resolved = true\n                    WHERE gate_id = $1\n                      AND action_index = $2\n                      AND mode = 'new_once'\n                      AND NOT target_resolved\n                      AND transcript_id IS NULL\n                    ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cfb7d07d5b269f80c09372d2d427f5e3c020f936efc97a5d80130e0c675d61fe"
+}

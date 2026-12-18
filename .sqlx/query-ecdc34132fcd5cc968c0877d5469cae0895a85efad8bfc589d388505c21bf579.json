@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO runtime_calls (\n            id,\n            parent_execution_attempt_id, run_id,\n            call_key,\n            request_hash,\n            state,\n            source,\n            exact_code_ref,\n            expected_output_names,\n            child_root_node_id,\n            version,\n            created_at,\n            updated_at\n        )\n        VALUES (\n            $1,\n            $2, (SELECT run_id FROM execution_attempts WHERE id = $2),\n            'later-terminal',\n            $3,\n            'running',\n            '{\"kind\":\"block\",\"block_key\":\"blocks/first.py:first\"}'::jsonb,\n            jsonb_build_object('repo_url', $5::text, 'commit_sha', $6::text),\n            '[]'::jsonb,\n            $4,\n            1,\n            now() - interval '30 minutes',\n            now() - interval '30 minutes'\n        )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ecdc34132fcd5cc968c0877d5469cae0895a85efad8bfc589d388505c21bf579"
+}

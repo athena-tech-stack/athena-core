@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO authoring_context_verification_states (id, authoring_context_id, last_verified_snapshot_commit_sha, created_at, updated_at) VALUES ($1, $2, $3, $4, $4) ON CONFLICT (authoring_context_id) DO UPDATE SET last_verified_snapshot_commit_sha = EXCLUDED.last_verified_snapshot_commit_sha, updated_at = EXCLUDED.updated_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3efa1b0dd2db4a62792c5914ffe8b9b98f659cf18c18dd5be226bc4ffe1ff52d"
+}

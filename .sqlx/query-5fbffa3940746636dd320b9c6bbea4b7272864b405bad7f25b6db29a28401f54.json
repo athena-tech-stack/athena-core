@@ -1,0 +1,95 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, run_id, node_id, compute_pool_id, compute_endpoint_id,\n            compute_endpoint_backend_id, started_at, enqueued_at, created_at,\n            priority, node_environment, placement_backends,\n            (status = 'pending_placement') AS \"pending!\"\n        FROM execution_attempts ea\n        WHERE compute_pool_id = ANY($2::uuid[])\n          AND (\n            (status = ANY($1) AND dispatch_id IS NOT NULL)\n            OR (\n              status = 'pending_placement'\n              AND EXISTS (SELECT 1 FROM runs r WHERE r.id = ea.run_id AND r.status = 'running')\n              AND (runtime_call_id IS NULL OR EXISTS (\n                SELECT 1 FROM runtime_calls call WHERE call.id = ea.runtime_call_id\n                  AND call.state IN ('pending', 'running') AND call.cancel_requested_at IS NULL\n              ))\n            )\n          )\n        ORDER BY array_position($2::uuid[], compute_pool_id),\n          (status = 'pending_placement') ASC,\n          CASE WHEN status = 'pending_placement' THEN priority END ASC,\n          CASE WHEN status = 'pending_placement' THEN last_observed_at END ASC NULLS FIRST,\n          CASE WHEN status = 'pending_placement' THEN enqueued_at END ASC,\n          created_at ASC, id ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "compute_endpoint_backend_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "started_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "enqueued_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "priority",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 10,
+        "name": "node_environment",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 11,
+        "name": "placement_backends",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 12,
+        "name": "pending!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "5fbffa3940746636dd320b9c6bbea4b7272864b405bad7f25b6db29a28401f54"
+}

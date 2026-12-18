@@ -1,0 +1,89 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, session_id, user_id, workspace_id, position, seed_branch_name, seed_commit_sha, selected_authoring_context_id, preferred_compute_endpoint_id, version, created_at, updated_at FROM session_attachments WHERE session_id = $1 AND user_id = $2 ORDER BY position ASC, created_at ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "position",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "seed_branch_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "seed_commit_sha",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "selected_authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "preferred_compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 9,
+        "name": "version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "6857d0318b87bcd96d599f670907432c0ed74e095f43868968b3cac2417db6a7"
+}

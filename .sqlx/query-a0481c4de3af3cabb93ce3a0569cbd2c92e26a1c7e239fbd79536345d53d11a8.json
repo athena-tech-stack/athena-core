@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT details FROM audit_logs WHERE resource_type = 'run' AND resource_id = $1 AND action = 'run.pause'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "details",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "a0481c4de3af3cabb93ce3a0569cbd2c92e26a1c7e239fbd79536345d53d11a8"
+}

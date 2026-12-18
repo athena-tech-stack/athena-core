@@ -1,0 +1,118 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT intent.id, intent.claim_token, intent.session_id, intent.attachment_id, intent.user_id, intent.authoring_context_id, context.lab_id, intent.workspace_id, intent.selection_version, intent.authoring_compute_pool_id, intent.authoring_pool_version, intent.target_compute_endpoint_id, intent.connection_generation, intent.target_repository_mount_path, intent.target_repository_remote_name, intent.branch_name, intent.head_sha FROM session_attachment_initialization_intents intent JOIN session_attachment_mutation_claims claim ON claim.id = intent.id AND claim.claim_token = intent.claim_token AND claim.session_id = intent.session_id AND claim.attachment_id = intent.attachment_id AND claim.user_id = intent.user_id AND claim.authoring_context_id = intent.authoring_context_id JOIN authoring_contexts context ON context.id = intent.authoring_context_id WHERE intent.command_id = $1 AND intent.status = 'dispatching' AND intent.lease_expires_at > now() AND claim.status = 'active' AND claim.lease_expires_at > now()",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "claim_token",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "attachment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "authoring_context_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "workspace_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "selection_version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 9,
+        "name": "authoring_compute_pool_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "authoring_pool_version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "target_compute_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 12,
+        "name": "connection_generation",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 13,
+        "name": "target_repository_mount_path",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 14,
+        "name": "target_repository_remote_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 15,
+        "name": "branch_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 16,
+        "name": "head_sha",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "71e0ea6021854b9cd13f4d960f6c158507bd44ac4f0af6fd6479e43baf203403"
+}

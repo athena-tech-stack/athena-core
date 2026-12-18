@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT lab_id,\n               principal_user_id,\n               parent_run_id,\n               parent_node_id,\n               parent_execution_attempt_id\n        FROM runs\n        WHERE id = $1\n        FOR KEY SHARE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "principal_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_run_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "parent_node_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "parent_execution_attempt_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "5796d18be040b89db31a1fb7d61bbce3cd75b0fb67b339e7f85720a3045fd0f5"
+}

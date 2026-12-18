@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT uploads.lab_id,\n               uploads.expected_content_hash AS \"content_hash!\",\n               COUNT(*) AS \"ref_count!\"\n        FROM runtime_call_input_uploads input\n        JOIN artifact_uploads uploads ON uploads.id = input.upload_id\n        JOIN execution_attempts parent\n          ON parent.id = input.parent_execution_attempt_id\n        WHERE parent.run_id = $1\n          AND input.value_ref IS NOT NULL\n          AND uploads.status = 'finalized'\n        GROUP BY uploads.lab_id, uploads.expected_content_hash\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "content_hash!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "ref_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "9a936da26969ba92e9922e418ba775cb4ee790c89401caf9ee244a14f396b541"
+}

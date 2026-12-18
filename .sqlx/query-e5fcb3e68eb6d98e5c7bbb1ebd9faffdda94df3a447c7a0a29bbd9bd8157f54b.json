@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT payload->'facts' FROM session_transcript_items WHERE transcript_id = $1 AND kind = 'session_context' AND visible_to_model AND seq <= $2 ORDER BY seq DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "?column?",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e5fcb3e68eb6d98e5c7bbb1ebd9faffdda94df3a447c7a0a29bbd9bd8157f54b"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO lab_members (id, lab_id, user_id, role) SELECT gen_random_uuid(), lab.id, member.user_id, 'editor' FROM labs lab JOIN team_members member ON member.team_id = lab.team_id WHERE lab.team_id = $1 AND ($2::uuid IS NULL OR lab.id = $2) AND ($3::uuid IS NULL OR member.user_id = $3) ON CONFLICT (lab_id, user_id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d39a4775572206b63bcd523285a7d014cf6f7da410eb2b5ca76518dfc8e4f532"
+}

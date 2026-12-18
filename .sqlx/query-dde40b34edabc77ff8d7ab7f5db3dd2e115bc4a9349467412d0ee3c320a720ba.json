@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO compute_endpoint_outbound_commands (id,compute_endpoint_id,target_connection_generation,payload_proto,payload_digest,expires_at,accepted_at,result_id,result_proto,completed_at) VALUES ($1,$2,$3,$4,$5,now()-interval '1 hour',now(),$6,$7,CASE WHEN $6::uuid IS NOT NULL THEN now() END)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Bytea",
+        "Bytea",
+        "Uuid",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dde40b34edabc77ff8d7ab7f5db3dd2e115bc4a9349467412d0ee3c320a720ba"
+}

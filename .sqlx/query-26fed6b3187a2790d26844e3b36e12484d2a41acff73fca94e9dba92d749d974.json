@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO runtime_calls (\n                id,\n                parent_execution_attempt_id, run_id,\n                call_key,\n                request_hash,\n                state,\n                source,\n                exact_code_ref,\n                expected_output_names\n            )\n            VALUES (\n                $1, $2, (SELECT run_id FROM execution_attempts WHERE id = $2), 'artifact-source', $3, 'pending',\n                '{\"kind\":\"block\",\"block_key\":\"blocks/source.py:source\"}'::jsonb,\n                '{\"repo_url\":\"example.test/store-fixture\",\"commit_sha\":\"abc123\"}'::jsonb,\n                '[\"checkpoint\"]'::jsonb\n            )\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "26fed6b3187a2790d26844e3b36e12484d2a41acff73fca94e9dba92d749d974"
+}

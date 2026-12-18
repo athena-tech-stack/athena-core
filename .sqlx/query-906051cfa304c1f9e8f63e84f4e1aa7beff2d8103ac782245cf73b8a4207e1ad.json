@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT runs.lab_id, runs.status, runs.principal_user_id AS \"principal_user_id?\", plan.id AS \"plan_id?\"\n           FROM runs LEFT JOIN compiled_execution_plans plan ON plan.run_id = runs.id WHERE runs.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lab_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "principal_user_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "plan_id?",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "906051cfa304c1f9e8f63e84f4e1aa7beff2d8103ac782245cf73b8a4207e1ad"
+}

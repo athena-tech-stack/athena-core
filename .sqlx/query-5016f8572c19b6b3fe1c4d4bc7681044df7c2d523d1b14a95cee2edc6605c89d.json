@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE managed_artifact_blobs\n        SET ref_count = ref_count + 1, gc_pending_at = NULL, updated_at = now()\n        WHERE lab_id = $1 AND content_hash = $2\n          AND gc_claim_id IS NULL\n          AND ($3::bigint IS NULL OR size_bytes = $3)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5016f8572c19b6b3fe1c4d4bc7681044df7c2d523d1b14a95cee2edc6605c89d"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COUNT(events.id)::bigint AS \"count!\"\n        FROM runs\n        LEFT JOIN events ON events.run_id = runs.id\n         AND ($2::text[] IS NULL OR events.event_type = ANY($2))\n        WHERE runs.id = $1\n        GROUP BY runs.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "2d01f43f1800bb5226a9a480bb29e14f4c4bcbcd7d904e0ddd853bc924b70020"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT m.role, m.custom_role_id\n                FROM lab_members m\n                WHERE m.lab_id = $1 AND m.user_id = $2 FOR SHARE\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "role",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "custom_role_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "2786a7308d4c40b2c7ebf68c30ee72f1d17dea3393f0b3a8cbe46fb85ec7e3f3"
+}
